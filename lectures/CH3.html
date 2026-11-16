@@ -315,14 +315,38 @@ window.Quarto = {
   </ul></li>
   <li><a href="#application-explaining-wine-prices" id="toc-application-explaining-wine-prices" class="nav-link" data-scroll-target="#application-explaining-wine-prices"><span class="header-section-number">3.3</span> Application: Explaining Wine Prices</a></li>
   </ul></li>
-  <li><a href="#predicting-the-mean-and-predicting-a-new-observation" id="toc-predicting-the-mean-and-predicting-a-new-observation" class="nav-link" data-scroll-target="#predicting-the-mean-and-predicting-a-new-observation"><span class="header-section-number">4</span> Predicting the mean and predicting a new observation</a></li>
+  <li><a href="#prediction-point-predictions-prediction-intervals-and-test-error" id="toc-prediction-point-predictions-prediction-intervals-and-test-error" class="nav-link" data-scroll-target="#prediction-point-predictions-prediction-intervals-and-test-error"><span class="header-section-number">4</span> Prediction: point predictions, prediction intervals, and test error</a>
+  <ul class="collapse">
+  <li><a href="#what-is-a-point-prediction" id="toc-what-is-a-point-prediction" class="nav-link" data-scroll-target="#what-is-a-point-prediction"><span class="header-section-number">4.1</span> What is a point prediction?</a></li>
+  <li><a href="#how-uncertain-is-a-prediction" id="toc-how-uncertain-is-a-prediction" class="nav-link" data-scroll-target="#how-uncertain-is-a-prediction"><span class="header-section-number">4.2</span> How uncertain is a prediction?</a></li>
+  <li><a href="#does-the-model-with-the-best-training-fit-also-predict-best" id="toc-does-the-model-with-the-best-training-fit-also-predict-best" class="nav-link" data-scroll-target="#does-the-model-with-the-best-training-fit-also-predict-best"><span class="header-section-number">4.3</span> Does the model with the best training fit also predict best?</a>
+  <ul class="collapse">
+  <li><a href="#training-and-test-data" id="toc-training-and-test-data" class="nav-link" data-scroll-target="#training-and-test-data"><span class="header-section-number">4.3.1</span> Training and test data</a></li>
+  <li><a href="#measuring-prediction-error" id="toc-measuring-prediction-error" class="nav-link" data-scroll-target="#measuring-prediction-error"><span class="header-section-number">4.3.2</span> Measuring prediction error</a></li>
+  <li><a href="#which-model-should-we-choose" id="toc-which-model-should-we-choose" class="nav-link" data-scroll-target="#which-model-should-we-choose"><span class="header-section-number">4.3.3</span> Which model should we choose?</a></li>
+  </ul></li>
+  </ul></li>
   <li><a href="#troubleshooting-and-diagnostics" id="toc-troubleshooting-and-diagnostics" class="nav-link" data-scroll-target="#troubleshooting-and-diagnostics"><span class="header-section-number">5</span> Troubleshooting and Diagnostics</a>
   <ul class="collapse">
-  <li><a href="#interactions" id="toc-interactions" class="nav-link" data-scroll-target="#interactions"><span class="header-section-number">5.1</span> Interactions</a></li>
-  <li><a href="#nonlinear-conditional-means" id="toc-nonlinear-conditional-means" class="nav-link" data-scroll-target="#nonlinear-conditional-means"><span class="header-section-number">5.2</span> Nonlinear conditional means</a></li>
-  <li><a href="#outliers-leverage-and-influential-vintages" id="toc-outliers-leverage-and-influential-vintages" class="nav-link" data-scroll-target="#outliers-leverage-and-influential-vintages"><span class="header-section-number">5.3</span> Outliers, leverage, and influential vintages</a></li>
-  <li><a href="#collinearity-and-identifiability" id="toc-collinearity-and-identifiability" class="nav-link" data-scroll-target="#collinearity-and-identifiability"><span class="header-section-number">5.4</span> Collinearity and identifiability</a></li>
-  <li><a href="#dependence" id="toc-dependence" class="nav-link" data-scroll-target="#dependence"><span class="header-section-number">5.5</span> Dependence</a></li>
+  <li><a href="#quantitative-and-categorical-predictors" id="toc-quantitative-and-categorical-predictors" class="nav-link" data-scroll-target="#quantitative-and-categorical-predictors"><span class="header-section-number">5.1</span> Quantitative and categorical predictors</a>
+  <ul class="collapse">
+  <li><a href="#binary-categorical-predictors" id="toc-binary-categorical-predictors" class="nav-link" data-scroll-target="#binary-categorical-predictors"><span class="header-section-number">5.1.1</span> Binary categorical predictors</a></li>
+  <li><a href="#more-than-two-categories" id="toc-more-than-two-categories" class="nav-link" data-scroll-target="#more-than-two-categories"><span class="header-section-number">5.1.2</span> More than two categories</a></li>
+  <li><a href="#categorical-predictors-in-the-matrix-model" id="toc-categorical-predictors-in-the-matrix-model" class="nav-link" data-scroll-target="#categorical-predictors-in-the-matrix-model"><span class="header-section-number">5.1.3</span> Categorical predictors in the matrix model</a></li>
+  </ul></li>
+  <li><a href="#interactions" id="toc-interactions" class="nav-link" data-scroll-target="#interactions"><span class="header-section-number">5.2</span> Interactions</a>
+  <ul class="collapse">
+  <li><a href="#interactions-between-quantitative-predictors" id="toc-interactions-between-quantitative-predictors" class="nav-link" data-scroll-target="#interactions-between-quantitative-predictors"><span class="header-section-number">5.2.1</span> Interactions between quantitative predictors</a></li>
+  <li><a href="#example-temperature-and-harvest-rainfall" id="toc-example-temperature-and-harvest-rainfall" class="nav-link" data-scroll-target="#example-temperature-and-harvest-rainfall"><span class="header-section-number">5.2.2</span> Example: Temperature and harvest rainfall</a></li>
+  <li><a href="#testing-the-interaction" id="toc-testing-the-interaction" class="nav-link" data-scroll-target="#testing-the-interaction"><span class="header-section-number">5.2.3</span> Testing the interaction</a></li>
+  <li><a href="#visualizing-the-interaction" id="toc-visualizing-the-interaction" class="nav-link" data-scroll-target="#visualizing-the-interaction"><span class="header-section-number">5.2.4</span> Visualizing the interaction</a></li>
+  <li><a href="#interactions-with-categorical-predictors" id="toc-interactions-with-categorical-predictors" class="nav-link" data-scroll-target="#interactions-with-categorical-predictors"><span class="header-section-number">5.2.5</span> Interactions with categorical predictors</a></li>
+  <li><a href="#why-is-this-still-a-linear-regression-model" id="toc-why-is-this-still-a-linear-regression-model" class="nav-link" data-scroll-target="#why-is-this-still-a-linear-regression-model"><span class="header-section-number">5.2.6</span> Why is this still a linear regression model?</a></li>
+  </ul></li>
+  <li><a href="#nonlinear-conditional-means" id="toc-nonlinear-conditional-means" class="nav-link" data-scroll-target="#nonlinear-conditional-means"><span class="header-section-number">5.3</span> Nonlinear conditional means</a></li>
+  <li><a href="#outliers-leverage-and-influential-vintages" id="toc-outliers-leverage-and-influential-vintages" class="nav-link" data-scroll-target="#outliers-leverage-and-influential-vintages"><span class="header-section-number">5.4</span> Outliers, leverage, and influential vintages</a></li>
+  <li><a href="#collinearity-and-identifiability" id="toc-collinearity-and-identifiability" class="nav-link" data-scroll-target="#collinearity-and-identifiability"><span class="header-section-number">5.5</span> Collinearity and identifiability</a></li>
+  <li><a href="#dependence" id="toc-dependence" class="nav-link" data-scroll-target="#dependence"><span class="header-section-number">5.6</span> Dependence</a></li>
   </ul></li>
   <li><a href="#coding-lab-exercise" id="toc-coding-lab-exercise" class="nav-link" data-scroll-target="#coding-lab-exercise"><span class="header-section-number">6</span> Coding Lab exercise</a></li>
   </ul>
@@ -1163,122 +1187,698 @@ P(\text{at least one false rejection})
 </div>
 </section>
 </section>
-<section id="predicting-the-mean-and-predicting-a-new-observation" class="level1" data-number="4">
-<h1 data-number="4"><span class="header-section-number">4</span> Predicting the mean and predicting a new observation</h1>
-<!--
-Consider a **hypothetical vintage** with growing-season temperature 16.5°C, winter rainfall 600 mm, harvest rainfall 140 mm, and age 12 years—values within the observed ranges. We must distinguish two questions:
+<section id="prediction-point-predictions-prediction-intervals-and-test-error" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Prediction: point predictions, prediction intervals, and test error</h1>
+<p>In our Bordeaux example, inference asks which variables are associated with wine prices. <strong>Prediction asks a different question:</strong> given the characteristics of a vintage whose price we do not yet know, what should we predict, and how accurate will that prediction be? Throughout, the response <span class="math inline">\(Y\)</span> is the <strong>logarithm of the wine-price index</strong>.</p>
+<section id="what-is-a-point-prediction" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="what-is-a-point-prediction"><span class="header-section-number">4.1</span> What is a point prediction?</h2>
+<p>Consider a new vintage, indexed by <span class="math inline">\(0\)</span>. As in the earlier sections, its predictor vector includes the intercept:</p>
+<p><span class="math display">\[
+X_0=\begin{pmatrix}
+1\\ \mathrm{AGST}_0\\ \mathrm{WinterRain}_0\\
+\mathrm{HarvestRain}_0\\ \mathrm{Age}_0
+\end{pmatrix}.
+\]</span></p>
+<p>The unknown outcome is <span class="math inline">\(Y_0\)</span>. Under squared-error loss, Chapter 1 tells us that its <strong>best predictor</strong>, if we knew the population distribution, would be the conditional expectation</p>
+<p><span class="math display">\[
+m(X_0)=\mathbb E[Y_0\mid X_0]=X_0^\top\beta.
+\]</span></p>
+<p>But <span class="math inline">\(\beta\)</span> is unknown. We estimate it from the observed vintages by OLS and obtain the <strong>point prediction</strong></p>
+<p><span class="math display">\[
+\boxed{\widehat Y_0=\widehat m(X_0)=X_0^\top\widehat\beta.}
+\]</span></p>
+<p>A <em>point prediction</em> is a single numerical prediction, rather than a range of possible values. An <strong>estimator</strong> is a rule calculated from random training observations; before observing those data, its result is random. An <strong>estimate</strong> is the numerical value obtained after observing the data. Thus <span class="math inline">\(\widehat m(X_0)\)</span> is a <strong>point estimator of the unknown conditional mean</strong> <span class="math inline">\(m(X_0)\)</span>, and its computed value is a point estimate. We also use this value to predict the <strong>individual outcome</strong> <span class="math inline">\(Y_0\)</span>. The distinction matters: even if we knew <span class="math inline">\(m(X_0)\)</span> exactly, an individual wine price could differ from that mean.</p>
+<p>For example, consider a hypothetical vintage with a growing-season temperature of 16.5°C, winter rainfall of 600 mm, harvest rainfall of 140 mm, and age 12 years. We first use the model fitted to all 27 vintages earlier in this chapter, solely to illustrate how a point prediction is calculated.</p>
+<div id="predictions-ch3" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>new_vintage <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"AGST"</span>: [<span class="fl">16.5</span>],</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"WinterRain"</span>: [<span class="dv">600</span>],</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"HarvestRain"</span>: [<span class="dv">140</span>],</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Age"</span>: [<span class="dv">12</span>]</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>point_prediction <span class="op">=</span> <span class="bu">float</span>(multiple.predict(new_vintage).iloc[<span class="dv">0</span>])</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Predicted log wine-price index: </span><span class="sc">{</span>point_prediction<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Predicted log wine-price index: 6.965</code></pre>
+</div>
+</div>
+<p>This is a predicted <strong>log price</strong>, not a price in euros. In particular, exponentiating the predicted mean of log price does not generally give the arithmetic mean price on the original scale.</p>
+</section>
+<section id="how-uncertain-is-a-prediction" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="how-uncertain-is-a-prediction"><span class="header-section-number">4.2</span> How uncertain is a prediction?</h2>
+<p>Under our linear conditional-mean model, the new observation satisfies</p>
+<p><span class="math display">\[
+Y_0=X_0^\top\beta+\varepsilon_0,
+\qquad \mathbb E[\varepsilon_0\mid X_0]=0.
+\]</span></p>
+<p>Define the <strong>prediction error</strong> as the difference between what happens and what we predicted:</p>
+<p><span class="math display">\[
+\boxed{Y_0-\widehat Y_0
+=\underbrace{\varepsilon_0}_{\text{unpredictable variation}}
++\underbrace{X_0^\top(\beta-\widehat\beta)}_{\text{estimation error}}.}
+\]</span></p>
+<p>The first term is the remaining variation in an individual wine price even if we knew the conditional mean perfectly. The second term arises because we must estimate <span class="math inline">\(\beta\)</span> from a finite sample. <strong>A small standard error for a coefficient does not imply that individual wine prices can be predicted precisely.</strong> And before the new price is observed, its actual prediction error is unknown.</p>
+<p>A point prediction by itself does not describe this uncertainty. We therefore distinguish two kinds of intervals:</p>
+<ul>
+<li>A <strong>confidence interval for the conditional mean</strong> gives a range for the unknown number <span class="math inline">\(m(X_0)=\mathbb E[Y_0\mid X_0]\)</span>. It describes uncertainty from estimating the regression coefficients.</li>
+<li>A <strong>prediction interval for a new observation</strong> gives a range intended to contain the as-yet unobserved outcome <span class="math inline">\(Y_0\)</span>. It must account for both coefficient-estimation uncertainty and the remaining variation <span class="math inline">\(\varepsilon_0\)</span>.</li>
+</ul>
+<p>To derive the classical intervals, assume the same Gaussian, homoskedastic regression model used for our exact <span class="math inline">\(t\)</span>-tests, and assume the new error <span class="math inline">\(\varepsilon_0\)</span> is independent of the training-sample errors (conditional on the predictor values). Write</p>
+<p><span class="math display">\[
+h_0=X_0^\top(\mathbf X^\top\mathbf X)^{-1}X_0,
+\qquad
+\widehat\sigma^2=\frac{\sum_{i=1}^n e_i^2}{n-p-1}.
+\]</span></p>
+<p>Conditional on the predictor values, the variance of our fitted conditional mean is <span class="math inline">\(\sigma^2h_0\)</span>. For a new outcome, the additional error contributes another <span class="math inline">\(\sigma^2\)</span>:</p>
+<p><span class="math display">\[
+\operatorname{Var}(\widehat Y_0\mid\mathbf X,X_0)=\sigma^2h_0,
+\qquad
+\operatorname{Var}(Y_0-\widehat Y_0\mid\mathbf X,X_0)
+=\sigma^2(1+h_0).
+\]</span></p>
+<p>Consequently, with <span class="math inline">\(t_{n-p-1,\,0.975}\)</span> denoting the 97.5th percentile of Student’s <span class="math inline">\(t\)</span>-distribution, the <strong>95% confidence interval for the conditional mean</strong> is</p>
+<p><span class="math display">\[
+\boxed{\widehat Y_0\ \pm\ t_{n-p-1,\,0.975}\widehat\sigma\sqrt{h_0},}
+\]</span></p>
+<p>whereas the <strong>95% prediction interval for one new vintage</strong> is</p>
+<p><span class="math display">\[
+\boxed{\widehat Y_0\ \pm\ t_{n-p-1,\,0.975}\widehat\sigma\sqrt{1+h_0}.}
+\]</span></p>
+<p>The prediction interval is wider because it includes <strong>the extra 1</strong>: the unpredictable variation of an individual vintage. More formally, if <span class="math inline">\(I_{\mathrm{pred}}(X_0)\)</span> denotes the interval calculated from the training data, the classical model implies</p>
+<p><span class="math display">\[
+\mathbb P\bigl(Y_0\in I_{\mathrm{pred}}(X_0)\mid\mathbf X,X_0\bigr)=0.95,
+\]</span></p>
+<p>where the probability refers to repeated training outcomes and an independent new outcome at the specified predictors. Likewise, the confidence-interval procedure covers the <strong>fixed</strong> conditional mean in 95% of repeated samples. This is a <strong>frequentist coverage statement</strong>, not a claim that the unknown parameter is random or that the model assumptions are certainly true.</p>
+<div id="wine-prediction-intervals" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>intervals <span class="op">=</span> multiple.get_prediction(new_vintage).summary_frame(alpha<span class="op">=</span><span class="fl">0.05</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(intervals[[</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"mean"</span>, <span class="st">"mean_ci_lower"</span>, <span class="st">"mean_ci_upper"</span>,</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"obs_ci_lower"</span>, <span class="st">"obs_ci_upper"</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>]].<span class="bu">round</span>(<span class="dv">3</span>).to_string(index<span class="op">=</span><span class="va">False</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> mean  mean_ci_lower  mean_ci_upper  obs_ci_lower  obs_ci_upper
+6.965          6.834          7.095         6.356         7.573</code></pre>
+</div>
+</div>
+<p>Here <code>mean</code> is the point prediction; <code>mean_ci_lower</code> and <code>mean_ci_upper</code> bound the estimated conditional mean; and <code>obs_ci_lower</code> and <code>obs_ci_upper</code> form the prediction interval for <strong>one new log price</strong>. These are <strong>model-based</strong> intervals: if the conditional-mean specification, error distribution, or independence assumptions fail, their nominal 95% coverage need not hold.</p>
+</section>
+<section id="does-the-model-with-the-best-training-fit-also-predict-best" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="does-the-model-with-the-best-training-fit-also-predict-best"><span class="header-section-number">4.3</span> Does the model with the best training fit also predict best?</h2>
+<p>A regression model can fit the observations used to estimate it very well and nevertheless predict new observations less accurately. We can demonstrate this with the Bordeaux data by comparing <strong>two reasonable regression models</strong>, rather than evaluating only one.</p>
+<p>The question for the wine merchant is: <strong>Should we use all four available predictors, or could a simpler model give more reliable predictions for vintages we have not used to estimate it?</strong></p>
+<p>We consider two models:</p>
+<ul>
+<li><strong>Full model:</strong> <code>Price ~ AGST + WinterRain + HarvestRain + Age</code>. It uses all four predictors from our previous analysis.</li>
+<li><strong>Reduced model:</strong> <code>Price ~ AGST + WinterRain</code>. It uses only growing-season temperature and winter rainfall. These are two readily interpretable weather measures. The simpler model estimates fewer coefficients and does not rely on extrapolating the linear age effect to younger vintages, but it also discards potentially useful information.</li>
+</ul>
+<p>For teaching, we focus on <strong>two fixed candidate formulas</strong> rather than introducing an elaborate model-search procedure. Neither is assumed to be the true conditional mean. The comparison is exploratory: it is not a prospectively preregistered evaluation.</p>
+<section id="training-and-test-data" class="level3" data-number="4.3.1">
+<h3 data-number="4.3.1" class="anchored" data-anchor-id="training-and-test-data"><span class="header-section-number">4.3.1</span> Training and test data</h3>
+<p>We divide the vintages chronologically into two non-overlapping sets:</p>
+<ul>
+<li>The <strong>training set</strong> contains the 21 earliest observed vintages (1952–1974). We use these observations to estimate the coefficients of <em>both</em> models.</li>
+<li>The <strong>test set</strong> contains the six later vintages (1975–1980). We leave their prices out of the model fitting and compare the resulting predictions with their actual prices.</li>
+</ul>
+<p>The earlier object <code>multiple</code> was fitted using <strong>all 27 observations</strong>. We must <strong>not</strong> reuse it to assess the held-out vintages. Instead, we fit each model again using only the training data. Both models must be evaluated on the <em>same</em> six test observations for a meaningful comparison.</p>
+<div id="bordeaux-compare-train-test" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>wine_by_year <span class="op">=</span> wine.sort_values(<span class="st">"Year"</span>).reset_index(drop<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>wine_train <span class="op">=</span> wine_by_year.iloc[:<span class="op">-</span><span class="dv">6</span>].copy()</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>wine_test <span class="op">=</span> wine_by_year.iloc[<span class="op">-</span><span class="dv">6</span>:].copy()</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>formulas <span class="op">=</span> {</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Full (4 predictors)"</span>: <span class="st">"Price ~ AGST + WinterRain + HarvestRain + Age"</span>,</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Reduced (2 predictors)"</span>: <span class="st">"Price ~ AGST + WinterRain"</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Neither fit uses the six test outcomes.</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>fitted_models <span class="op">=</span> {</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>    name: smf.ols(formula, data<span class="op">=</span>wine_train).fit()</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> name, formula <span class="kw">in</span> formulas.items()</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Training vintages: </span><span class="sc">{</span><span class="bu">len</span>(wine_train)<span class="sc">}</span><span class="ss">; test vintages: </span><span class="sc">{</span><span class="bu">len</span>(wine_test)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Test years:"</span>, wine_test[<span class="st">"Year"</span>].tolist())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Training vintages: 21; test vintages: 6
+Test years: [1975, 1976, 1977, 1978, 1979, 1980]</code></pre>
+</div>
+</div>
+</section>
+<section id="measuring-prediction-error" class="level3" data-number="4.3.2">
+<h3 data-number="4.3.2" class="anchored" data-anchor-id="measuring-prediction-error"><span class="header-section-number">4.3.2</span> Measuring prediction error</h3>
+<p>For observations whose responses are known, we define the <strong>prediction error</strong> as the observed value minus its prediction, <span class="math inline">\(Y_i-\widehat Y_i\)</span>. For a set of <span class="math inline">\(m\)</span> observations, the <strong>mean squared error</strong> (MSE) and <strong>root mean squared error</strong> (RMSE) are</p>
+<p><span class="math display">\[
+\operatorname{MSE}=\frac{1}{m}\sum_{i=1}^{m}(Y_i-\widehat Y_i)^2,
+\qquad
+\operatorname{RMSE}=\sqrt{\operatorname{MSE}}.
+\]</span></p>
+<p>We can also measure the <strong>mean absolute error</strong> (MAE):</p>
+<p><span class="math display">\[
+\operatorname{MAE}=\frac{1}{m}\sum_{i=1}^{m}|Y_i-\widehat Y_i|.
+\]</span></p>
+<p>All three quantities are computed in the same way on training and test observations. <strong>Only the test error measures performance on outcomes not used in fitting.</strong> Here, RMSE and MAE are measured in <em>log-price units</em>. Training RMSE divides the training residual sum of squares by the number of training observations; this is different from the residual standard error used for coefficient inference, which adjusts for the number of fitted coefficients.</p>
+<div id="bordeaux-compare-accuracy" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>scores <span class="op">=</span> []</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, model <span class="kw">in</span> fitted_models.items():</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    train_errors <span class="op">=</span> (</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>        wine_train[<span class="st">"Price"</span>].to_numpy()</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>        <span class="op">-</span> model.predict(wine_train).to_numpy()</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    test_errors <span class="op">=</span> (</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>        wine_test[<span class="st">"Price"</span>].to_numpy()</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>        <span class="op">-</span> model.predict(wine_test).to_numpy()</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>    scores.append({</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Model"</span>: name,</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Training RMSE"</span>: np.sqrt(np.mean(train_errors<span class="op">**</span><span class="dv">2</span>)),</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Test RMSE"</span>: np.sqrt(np.mean(test_errors<span class="op">**</span><span class="dv">2</span>)),</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Test MAE"</span>: np.mean(np.<span class="bu">abs</span>(test_errors))</span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a>comparison <span class="op">=</span> pd.DataFrame(scores)</span>
+<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(comparison.<span class="bu">round</span>(<span class="dv">3</span>).to_string(index<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a>held_out <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb19-23"><a href="#cb19-23" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Year"</span>: wine_test[<span class="st">"Year"</span>].to_numpy(),</span>
+<span id="cb19-24"><a href="#cb19-24" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Observed log price"</span>: wine_test[<span class="st">"Price"</span>].to_numpy(),</span>
+<span id="cb19-25"><a href="#cb19-25" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Full prediction"</span>: fitted_models[<span class="st">"Full (4 predictors)"</span>].predict(wine_test).to_numpy(),</span>
+<span id="cb19-26"><a href="#cb19-26" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Reduced prediction"</span>: fitted_models[<span class="st">"Reduced (2 predictors)"</span>].predict(wine_test).to_numpy()</span>
+<span id="cb19-27"><a href="#cb19-27" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb19-28"><a href="#cb19-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Predictions for the six held-out vintages:"</span>)</span>
+<span id="cb19-29"><a href="#cb19-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(held_out.<span class="bu">round</span>(<span class="dv">3</span>).to_string(index<span class="op">=</span><span class="va">False</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                 Model  Training RMSE  Test RMSE  Test MAE
+   Full (4 predictors)          0.239       0.38     0.349
+Reduced (2 predictors)          0.422       0.34     0.284
 
-1. What is the **average log price** for vintages with these characteristics? The target is $m(x_0)$.
-2. What might be **one such vintage's realized log price**? The target is the random outcome $Y_0=m(x_0)+\varepsilon_0$.
-
-Both use $\widehat m(x_0)=x_{0*}^\top\widehat\beta$ as point prediction, but their uncertainty differs. Under the classical model and treating $x_0$ as fixed,
-
-$$
-\begin{aligned}
-\widehat{\operatorname{Var}}(\widehat m(x_0)\mid\mathbf X)
-&=\widehat\sigma^2 x_{0*}^\top(\mathbf X^\top\mathbf X)^{-1}x_{0*},\\
-\widehat{\operatorname{Var}}(Y_0-\widehat m(x_0)\mid\mathbf X)
-&=\widehat\sigma^2\left[1+x_{0*}^\top(\mathbf X^\top\mathbf X)^{-1}x_{0*}\right].
-\end{aligned}
-$$
-
-The extra **1** represents the remaining variance in an individual vintage's outcome. Under those assumptions a prediction interval is wider than a confidence interval for the conditional mean.
-
-::: {#predictions-ch3 .cell execution_count=8}
-``` {.python .cell-code}
-new_vintage = pd.DataFrame({
-    "AGST": [16.5], "WinterRain": [600],
-    "HarvestRain": [140], "Age": [12]
-})
-print(multiple.get_prediction(new_vintage).summary_frame(alpha=0.05).round(3).to_string(index=False))
-```
-
-::: {.cell-output .cell-output-stdout}
-```
- mean  mean_se  mean_ci_lower  mean_ci_upper  obs_ci_lower  obs_ci_upper
-6.965    0.063          6.834          7.095         6.356         7.573
-```
-:::
-:::
-
-
-The columns `mean_ci_lower` and `mean_ci_upper` refer to uncertainty about **mean log price**; `obs_ci_lower` and `obs_ci_upper` refer to a **single new log price**. Exponentiating endpoints converts a log-price interval to the original price-index scale, but exponentiating the fitted conditional mean of log price does **not**, in general, give the conditional arithmetic mean price. These model-based intervals also exclude uncertainty about future changes in the wine market and about whether the vintage-to-vintage observations are independent.
-
-## Where does the bias–variance trade-off enter?
-
-For a **new independent** response $Y_0$ at $x_0$, and a prediction rule $\widehat m(x_0)$ learned from random training data, Chapter 2's estimator bias–variance identity combines with Chapter 1's conditional-mean decomposition:
-
-$$
-\boxed{
-\mathbb E_{\mathrm{train},Y_0}\!\left[(Y_0-\widehat m(x_0))^2\mid X_0=x_0\right]
-=\operatorname{Var}(Y_0\mid X_0=x_0)
-+\operatorname{Bias}(\widehat m(x_0))^2
-+\operatorname{Var}(\widehat m(x_0)).
-}
-$$
-
-Here the last two expectations/variances refer to repeated **training samples** and the bias is relative to the true $m(x_0)$. This identity requires an independent test response; it does not describe error evaluated on the same observations used to fit the model.
-
-A more flexible fitted function might reduce approximation bias but raise estimation variance. For this reason a smaller **training** RSS does not establish a smaller **test** error. We return to evaluating this trade-off quantitatively in the next chapter, rather than repeating all of ISLP Chapter 2 here.
-
--->
+Predictions for the six held-out vintages:
+ Year  Observed log price  Full prediction  Reduced prediction
+ 1975               7.292            6.836               7.385
+ 1976               7.121            6.619               7.652
+ 1977               6.259            6.786               6.768
+ 1978               7.186            6.958               6.845
+ 1979               6.954            6.727               7.036
+ 1980               6.498            6.650               6.646</code></pre>
+</div>
+</div>
+<p>The <strong>full model fits the training sample better</strong>, with an RMSE of approximately <strong>0.239</strong>, versus <strong>0.422</strong> for the reduced model. That is expected: the reduced model is nested in the full model, and adding predictors cannot increase the <em>minimized training sum of squared residuals</em>.</p>
+<p><strong>On the six test vintages, the ranking reverses.</strong> The full model has a test RMSE of approximately <strong>0.380</strong>, whereas the reduced model achieves <strong>0.340</strong>. In terms of <em>mean squared error</em>, the reduced model’s value is about 20% lower on these six vintages. The reduced model also has a lower test MAE (approximately <strong>0.284</strong>, compared with <strong>0.349</strong>).</p>
+<div id="cell-bordeaux-compare-plot" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>years <span class="op">=</span> held_out[<span class="st">"Year"</span>].to_numpy()</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>ax.plot(years, held_out[<span class="st">"Observed log price"</span>], <span class="st">"o-"</span>, label<span class="op">=</span><span class="st">"Observed log price"</span>)</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>ax.plot(years, held_out[<span class="st">"Full prediction"</span>], <span class="st">"s--"</span>, label<span class="op">=</span><span class="st">"Full model"</span>)</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>ax.plot(years, held_out[<span class="st">"Reduced prediction"</span>], <span class="st">"^--"</span>, label<span class="op">=</span><span class="st">"Reduced model"</span>)</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>ax.<span class="bu">set</span>(xlabel<span class="op">=</span><span class="st">"Vintage year"</span>, ylabel<span class="op">=</span><span class="st">"Log wine-price index"</span>)</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>ax.set_xticks(years)</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="bordeaux-compare-plot" class="quarto-figure quarto-figure-center anchored">
+<figure class="figure">
+<p><img src="CH3_files/figure-html/bordeaux-compare-plot-output-1.png" width="757" height="372" class="figure-img"></p>
+<figcaption>The model that fits the training data best does not necessarily predict the six held-out vintages best. Both sets of predictions come from models trained on the earlier vintages only.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="which-model-should-we-choose" class="level3" data-number="4.3.3">
+<h3 data-number="4.3.3" class="anchored" data-anchor-id="which-model-should-we-choose"><span class="header-section-number">4.3.3</span> Which model should we choose?</h3>
+<p><strong>For this particular historical backtest, we would tentatively prefer the reduced model for prediction</strong>, because its predictions have lower RMSE and MAE on the six held-out vintages. We should <em>not</em> conclude that the reduced model is universally better or that harvest rainfall and vintage age are irrelevant. Those variables can be scientifically informative even when including them does not improve this small out-of-sample comparison.</p>
+<p>This example demonstrates the distinction between two goals:</p>
+<ul>
+<li><strong>Explaining the observed sample:</strong> The full model has the smaller training RSS, by construction.</li>
+<li><strong>Predicting observations not used for fitting:</strong> A simpler model can perform better. Its fewer estimated coefficients may make predictions less sensitive to noise or extrapolation, but that explanation is a possibility, not a fact established by six test points.</li>
+</ul>
+<div class="callout callout-style-default callout-warning callout-titled" title="What can we conclude from this comparison?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>What can we conclude from this comparison?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>There are only <strong>six</strong> held-out vintages, so the difference in test RMSE is uncertain and could change with another period. Also, <code>Age</code> is smaller in every held-out vintage than in the training vintages: the full model must extrapolate its estimated age relationship. Economic conditions may also change over time.</p>
+<p><strong>Most importantly:</strong> the six held-out observations are being used <strong>to compare and choose between models</strong>. Once we use their outcomes to select the reduced model, these observations are <strong>no longer an untouched final test</strong> of the selected model’s predictive accuracy. An independent evaluation would need additional new observations.</p>
+<p>We do not introduce a third dataset or more advanced validation procedures here; those belong in a later chapter. Moreover, these two specifications were selected for this <em>teaching demonstration</em> after examining the available dataset, and the full dataset has already appeared earlier in the lecture. Thus, this is a retrospective illustration, <strong>not an unbiased estimate of the performance of a model selected independently of the test data</strong>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Exercise: training fit versus prediction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Exercise: training fit versus prediction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Why can the full model never have a larger <em>training</em> RSS than the reduced model?</li>
+<li>Why might the reduced model have a smaller <em>test</em> RMSE even though it has a larger training RMSE?</li>
+<li>Which model would you tentatively use to predict another vintage? What limits the strength of that choice?</li>
+<li>Does lower test RMSE imply narrower, or correctly calibrated, 95% prediction intervals? Explain.</li>
+</ol>
+</div>
+</div>
+</section>
+</section>
 </section>
 <section id="troubleshooting-and-diagnostics" class="level1" data-number="5">
 <h1 data-number="5"><span class="header-section-number">5</span> Troubleshooting and Diagnostics</h1>
-<!--
-## All the main predictors are quantitative
-
-The four principal predictors are temperature, two rainfall measurements, and vintage age. The conditional coefficient of growing-season temperature is interpreted **at fixed rainfall and age**. This is a property of the proposed conditional mean, not a literal experiment in which a winemaker changes the weather.
-
-ISLP also covers categorical predictors: for a binary group indicator $G$, including $\beta_G G$ would shift the conditional mean by $\beta_G$ between groups at the same quantitative predictor values. This dataset contains **no independently recorded categorical factor suitable for that demonstration**, so we do not invent a grape variety, region, or winery label. The general indicator-variable principle needs no second dataset here.
-
--->
-<section id="interactions" class="level2" data-number="5.1">
-<h2 data-number="5.1" class="anchored" data-anchor-id="interactions"><span class="header-section-number">5.1</span> Interactions</h2>
-<!--
-Suppose we want to allow the relationship with temperature to differ depending on harvest rainfall. Consider
-
-$$
-\mathbb E[Y\mid T,W,H,A]
-=\beta_0+\beta_TT+\beta_WW+\beta_HH+\beta_AA+\beta_{TH}(T\cdot H).
-$$
-
-In this model,
-
-$$
-\frac{\partial m(t,w,h,a)}{\partial t}=\beta_T+\beta_{TH}h.
-$$
-
-The coefficient of temperature alone is its slope at **zero harvest rainfall**, not at a typical vintage. We could instead center harvest rainfall to interpret the temperature slope at an observed, representative rainfall level.
-
-::: {#interaction-example .cell execution_count=9}
-``` {.python .cell-code}
-wine["HarvestRain_centered"] = wine["HarvestRain"] - wine["HarvestRain"].mean()
-interaction_fit = smf.ols(
-    "Price ~ AGST * HarvestRain_centered + WinterRain + Age", data=wine
-).fit()
-print(interaction_fit.params.round(5).to_string())
-```
-
-::: {.cell-output .cell-output-stdout}
-```
-Intercept                   -4.32661
-AGST                         0.62468
-HarvestRain_centered         0.00288
-AGST:HarvestRain_centered   -0.00041
-WinterRain                   0.00116
-Age                          0.02289
-```
-:::
-:::
-
-
-The original published benchmark is the **additive** four-predictor model. This interaction is our exploratory extension, not a claim that the original authors estimated it or that it is physically correct. With $n=27$, exploratory specifications and conventional significance tests require particular care.
-
--->
+<section id="quantitative-and-categorical-predictors" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="quantitative-and-categorical-predictors"><span class="header-section-number">5.1</span> Quantitative and categorical predictors</h2>
+<p>So far, all predictors in our Bordeaux example have been <strong>quantitative</strong>: temperature, rainfall, and vintage age. They have a numerical interpretation, and differences between their values are meaningful. However, <strong>linear regression does not require all predictors to be quantitative</strong>. We can also incorporate categorical characteristics, such as membership in one of several groups.</p>
+<section id="binary-categorical-predictors" class="level3" data-number="5.1.1">
+<h3 data-number="5.1.1" class="anchored" data-anchor-id="binary-categorical-predictors"><span class="header-section-number">5.1.1</span> Binary categorical predictors</h3>
+<p>Suppose, in addition to the quantitative predictors <span class="math inline">\(X_i\)</span>, we observe a binary characteristic <span class="math inline">\(G_i\)</span> indicating whether observation <span class="math inline">\(i\)</span> belongs to one of two groups:</p>
+<p><span class="math display">\[
+G_i=
+\begin{cases}
+0 &amp; \text{for group 0},\\
+1 &amp; \text{for group 1}.
+\end{cases}
+\]</span></p>
+<p>Such a variable is called an <strong>indicator variable</strong> (or <em>dummy variable</em>).</p>
+<p>We can extend our conditional-mean model to</p>
+<p><span class="math display">\[
+\boxed{
+\mathbb E[Y_i\mid X_i=x,G_i=g]
+=x^\top\beta+\gamma g.
+}
+\]</span></p>
+<p>Here, <span class="math inline">\(X_i\)</span> contains the intercept and the quantitative predictors, exactly as before. The new coefficient <span class="math inline">\(\gamma\)</span> describes the difference between the two groups.</p>
+<p>To see this, consider the conditional means separately:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb E[Y_i\mid X_i=x,G_i=0]
+&amp;=x^\top\beta,\\
+\mathbb E[Y_i\mid X_i=x,G_i=1]
+&amp;=x^\top\beta+\gamma.
+\end{aligned}
+\]</span></p>
+<p>Subtracting gives</p>
+<p><span class="math display">\[
+\boxed{
+\mathbb E[Y_i\mid X_i=x,G_i=1]
+-
+\mathbb E[Y_i\mid X_i=x,G_i=0]
+=\gamma.
+}
+\]</span></p>
+<p>Thus, <span class="math inline">\(\gamma\)</span> is the <strong>difference in conditional means between the groups, holding all quantitative predictors fixed</strong>.</p>
+<ul>
+<li>If <span class="math inline">\(\gamma&gt;0\)</span>, group 1 has a higher conditional mean.</li>
+<li>If <span class="math inline">\(\gamma&lt;0\)</span>, group 1 has a lower conditional mean.</li>
+<li>If <span class="math inline">\(\gamma=0\)</span>, group membership does not contribute to the specified conditional mean after accounting for the quantitative predictors.</li>
+</ul>
+<p>Notice that we do not need to assume that <span class="math inline">\(G_i\)</span> is independent of <span class="math inline">\(X_i\)</span>. In fact, the distributions of the quantitative predictors may differ substantially between the groups. The coefficient <span class="math inline">\(\gamma\)</span> describes their difference <strong>conditional on the same values of <span class="math inline">\(X_i\)</span></strong>, rather than the difference between their unconditional group means.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="An additional modelling assumption">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>An additional modelling assumption
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The model assumes that the difference <span class="math inline">\(\gamma\)</span> is the <strong>same for every value of <span class="math inline">\(x\)</span></strong>. The two groups therefore have parallel linear conditional-mean functions, differing only in their intercepts.</p>
+<p>If the relationship between a quantitative predictor and the response also depends on group membership, we need an <strong>interaction term</strong>. We will introduce these shortly.</p>
+</div>
+</div>
 </section>
-<section id="nonlinear-conditional-means" class="level2" data-number="5.2">
-<h2 data-number="5.2" class="anchored" data-anchor-id="nonlinear-conditional-means"><span class="header-section-number">5.2</span> Nonlinear conditional means</h2>
+<section id="more-than-two-categories" class="level3" data-number="5.1.2">
+<h3 data-number="5.1.2" class="anchored" data-anchor-id="more-than-two-categories"><span class="header-section-number">5.1.2</span> More than two categories</h3>
+<p>The same idea extends to a categorical variable with <span class="math inline">\(K\)</span> possible categories.</p>
+<p>Suppose <span class="math inline">\(C_i\in\{0,1,\ldots,K-1\}\)</span> describes the category of observation <span class="math inline">\(i\)</span>. We introduce <span class="math inline">\(K-1\)</span> indicator variables:</p>
+<p><span class="math display">\[
+G_{ik}=
+\begin{cases}
+1 &amp; \text{if }C_i=k,\\
+0 &amp; \text{otherwise},
+\end{cases}
+\qquad k=1,\ldots,K-1.
+\]</span></p>
+<p>Our conditional-mean model becomes</p>
+<p><span class="math display">\[
+\boxed{
+\mathbb E[Y_i\mid X_i=x,C_i]
+=
+x^\top\beta+\sum_{k=1}^{K-1}\gamma_kG_{ik}.
+}
+\]</span></p>
+<p>Category 0 is called the <strong>reference category</strong>. Its conditional mean is <span class="math inline">\(x^\top\beta\)</span>, while the conditional mean for category <span class="math inline">\(k\)</span> is <span class="math inline">\(x^\top\beta+\gamma_k\)</span>.</p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+\gamma_k
+=
+\mathbb E[Y_i\mid X_i=x,C_i=k]
+-
+\mathbb E[Y_i\mid X_i=x,C_i=0].
+\]</span></p>
+<p>Each <span class="math inline">\(\gamma_k\)</span> is therefore interpreted relative to the reference category, holding the quantitative predictors fixed.</p>
+<p><strong>Why do we use only <span class="math inline">\(K-1\)</span> indicators?</strong></p>
+<p>If we included indicators for all <span class="math inline">\(K\)</span> categories together with an intercept, then, for every observation,</p>
+<p><span class="math display">\[
+\sum_{k=0}^{K-1}\mathbb{1}\{C_i=k\}=1.
+\]</span></p>
+<p>But the right-hand side is already the intercept column of the design matrix. The columns would be linearly dependent, so <span class="math inline">\(\mathbf X^\top\mathbf X\)</span> would not be invertible.</p>
+<p>This is sometimes called the <strong>dummy-variable trap</strong>. Omitting one category avoids this problem and gives the remaining coefficients a clear interpretation.</p>
+<p>The choice of reference category changes the numerical values and interpretation of individual coefficients, but <strong>not the fitted conditional means</strong>, provided the same model is represented.</p>
+</section>
+<section id="categorical-predictors-in-the-matrix-model" class="level3" data-number="5.1.3">
+<h3 data-number="5.1.3" class="anchored" data-anchor-id="categorical-predictors-in-the-matrix-model"><span class="header-section-number">5.1.3</span> Categorical predictors in the matrix model</h3>
+<p>Importantly, we have not introduced a new statistical estimation method. Indicator variables enter the design matrix just like quantitative variables.</p>
+<p>For example, with four quantitative predictors and one binary indicator, we simply define</p>
+<p><span class="math display">\[
+X_i=
+\begin{pmatrix}
+1\\
+X_{i1}\\
+X_{i2}\\
+X_{i3}\\
+X_{i4}\\
+G_i
+\end{pmatrix},
+\qquad
+\beta=
+\begin{pmatrix}
+\beta_0\\
+\beta_1\\
+\beta_2\\
+\beta_3\\
+\beta_4\\
+\beta_5
+\end{pmatrix}.
+\]</span></p>
+<p>The regression model is still</p>
+<p><span class="math display">\[
+\boxed{
+\mathbf Y=\mathbf X\beta+\boldsymbol\varepsilon,
+\qquad
+\mathbb E[\boldsymbol\varepsilon\mid\mathbf X]=0.
+}
+\]</span></p>
+<p>The OLS estimator, its covariance matrix, and the statistical inference procedures developed earlier apply in exactly the same way, provided their respective assumptions hold.</p>
+<p>For example, we could test whether group membership contributes to the conditional mean using</p>
+<p><span class="math display">\[
+H_0:\beta_5=0
+\qquad\text{versus}\qquad
+H_1:\beta_5\neq0.
+\]</span></p>
+<p>For a categorical variable with several groups, we could test whether all its indicator coefficients are jointly zero using the <span class="math inline">\(F\)</span>-test from the previous section.</p>
+</section>
+</section>
+<section id="interactions" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="interactions"><span class="header-section-number">5.2</span> Interactions</h2>
+<p>So far, our linear regression models have assumed that the contribution of each predictor to the conditional expectation does not depend on the values of the other predictors.</p>
+<p>Consider again our Bordeaux regression:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb E[Y_i\mid X_i]
+={}&amp;\beta_0+\beta_1\mathrm{AGST}_i
++\beta_2\mathrm{WinterRain}_i\\
+&amp;+\beta_3\mathrm{HarvestRain}_i
++\beta_4\mathrm{Age}_i.
+\end{aligned}
+\]</span></p>
+<p>According to this model, increasing growing-season temperature by one degree changes the conditional mean of log wine price by <span class="math inline">\(\beta_1\)</span>, <strong>regardless of how much rainfall occurred during the harvest</strong>.</p>
+<p>But is that assumption reasonable? Perhaps higher temperatures are beneficial when the harvest is relatively dry, while their association with wine prices is different when there is substantial rainfall.</p>
+<p>We can allow for such relationships by introducing <strong>interaction terms</strong>.</p>
+<section id="interactions-between-quantitative-predictors" class="level3" data-number="5.2.1">
+<h3 data-number="5.2.1" class="anchored" data-anchor-id="interactions-between-quantitative-predictors"><span class="header-section-number">5.2.1</span> Interactions between quantitative predictors</h3>
+<p>Consider first a conditional-mean model with two quantitative predictors:</p>
+<p><span class="math display">\[
+m(x_1,x_2)
+=\beta_0+\beta_1x_1+\beta_2x_2.
+\]</span></p>
+<p>The relationship between <span class="math inline">\(X_1\)</span> and the conditional mean is described by the slope <span class="math inline">\(\beta_1\)</span>, independently of <span class="math inline">\(X_2\)</span>.</p>
+<p>We can relax this assumption by adding the product <span class="math inline">\(x_1x_2\)</span>:</p>
+<p><span class="math display">\[
+\boxed{
+m(x_1,x_2)
+=\beta_0+\beta_1x_1+\beta_2x_2
++\beta_3x_1x_2.
+}
+\]</span></p>
+<p>The term <span class="math inline">\(\beta_3x_1x_2\)</span> is called an <strong>interaction term</strong>.</p>
+<p>To interpret it, consider increasing <span class="math inline">\(x_1\)</span> by an amount <span class="math inline">\(\Delta\)</span>, while holding <span class="math inline">\(x_2\)</span> fixed:</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;m(x_1+\Delta,x_2)-m(x_1,x_2)\\
+&amp;\qquad=(\beta_1+\beta_3x_2)\Delta.
+\end{aligned}
+\]</span></p>
+<p>Consequently, the slope with respect to <span class="math inline">\(x_1\)</span> is</p>
+<p><span class="math display">\[
+\boxed{
+\frac{\partial m(x_1,x_2)}{\partial x_1}
+=\beta_1+\beta_3x_2.
+}
+\]</span></p>
+<p><strong>Unlike in the additive model, the slope now depends on the value of the other predictor.</strong></p>
+<p>The interaction coefficient <span class="math inline">\(\beta_3\)</span> describes how the slope of <span class="math inline">\(X_1\)</span> changes when <span class="math inline">\(X_2\)</span> increases by one unit.</p>
+<ul>
+<li>If <span class="math inline">\(\beta_3=0\)</span>, the slope of <span class="math inline">\(X_1\)</span> is constant.</li>
+<li>If <span class="math inline">\(\beta_3&gt;0\)</span>, the slope of <span class="math inline">\(X_1\)</span> increases with <span class="math inline">\(X_2\)</span>.</li>
+<li>If <span class="math inline">\(\beta_3&lt;0\)</span>, the slope of <span class="math inline">\(X_1\)</span> decreases with <span class="math inline">\(X_2\)</span>.</li>
+</ul>
+<p>Notice that the interaction works in both directions:</p>
+<p><span class="math display">\[
+\frac{\partial m(x_1,x_2)}{\partial x_2}
+=\beta_2+\beta_3x_1.
+\]</span></p>
+<p>Hence, an interaction simultaneously allows the relationship with <span class="math inline">\(X_1\)</span> to depend on <span class="math inline">\(X_2\)</span> and the relationship with <span class="math inline">\(X_2\)</span> to depend on <span class="math inline">\(X_1\)</span>.</p>
+</section>
+<section id="example-temperature-and-harvest-rainfall" class="level3" data-number="5.2.2">
+<h3 data-number="5.2.2" class="anchored" data-anchor-id="example-temperature-and-harvest-rainfall"><span class="header-section-number">5.2.2</span> Example: Temperature and harvest rainfall</h3>
+<p>We return to the Bordeaux data and extend our original regression by including an interaction between growing-season temperature and harvest rainfall:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb E[Y_i\mid X_i]
+={}&amp;\beta_0+\beta_1\mathrm{AGST}_i
++\beta_2\mathrm{WinterRain}_i\\
+&amp;+\beta_3\mathrm{HarvestRain}_i
++\beta_4\mathrm{Age}_i\\
+&amp;+\beta_5\mathrm{AGST}_i
+\mathrm{HarvestRain}_i.
+\end{aligned}
+\]</span></p>
+<p>The relationship between temperature and expected log price now depends on harvest rainfall:</p>
+<p><span class="math display">\[
+\boxed{
+\frac{\partial m}{\partial\mathrm{AGST}}
+=\beta_1+\beta_5\mathrm{HarvestRain}.
+}
+\]</span></p>
+<p>Thus, a one-degree increase in temperature is associated with a change of <span class="math inline">\(\beta_1+\beta_5h\)</span> in expected log price when harvest rainfall is <span class="math inline">\(h\)</span> millimetres, keeping winter rainfall and age fixed.</p>
+<p>Similarly,</p>
+<p><span class="math display">\[
+\frac{\partial m}{\partial\mathrm{HarvestRain}}
+=\beta_3+\beta_5\mathrm{AGST}.
+\]</span></p>
+<p>An important consequence is that <strong><span class="math inline">\(\beta_1\)</span> alone is no longer the general temperature slope</strong>. It is the temperature slope when harvest rainfall equals zero. To determine the slope at another rainfall level, we must also use the interaction coefficient <span class="math inline">\(\beta_5\)</span>.</p>
+<p>We estimate the model using OLS:</p>
+<div id="interaction-example" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>interaction_fit <span class="op">=</span> smf.ols(</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Price ~ AGST * HarvestRain + WinterRain + Age"</span>,</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>wine</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>).fit()</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(interaction_fit.params.<span class="bu">round</span>(<span class="dv">5</span>).to_string())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Intercept          -4.74340
+AGST                0.68409
+HarvestRain         0.00288
+AGST:HarvestRain   -0.00041
+WinterRain          0.00116
+Age                 0.02289</code></pre>
+</div>
+</div>
+<p>In <code>statsmodels</code>, the formula <code>AGST * HarvestRain</code> includes the two individual predictors and their product. In other words, it is equivalent to writing <code>AGST + HarvestRain + AGST:HarvestRain</code>.</p>
+<p>The estimated interaction coefficient is approximately</p>
+<p><span class="math display">\[
+\widehat\beta_5=-0.000410.
+\]</span></p>
+<p>According to this fitted model, increasing harvest rainfall by one millimetre decreases the estimated temperature slope by approximately <span class="math inline">\(0.000410\)</span> log-price units per degree Celsius.</p>
+<p>However, the size and sign of an estimated interaction do not tell us whether the corresponding population coefficient is different from zero. For that, we need statistical inference.</p>
+</section>
+<section id="testing-the-interaction" class="level3" data-number="5.2.3">
+<h3 data-number="5.2.3" class="anchored" data-anchor-id="testing-the-interaction"><span class="header-section-number">5.2.3</span> Testing the interaction</h3>
+<p>We can formulate the hypothesis</p>
+<p><span class="math display">\[
+H_0:\beta_5=0
+\qquad\text{versus}\qquad
+H_1:\beta_5\neq0.
+\]</span></p>
+<p>Under the null hypothesis, the interaction disappears and we obtain the original additive regression model.</p>
+<p>We can therefore use either the <span class="math inline">\(t\)</span>-test for the interaction coefficient or the partial <span class="math inline">\(F\)</span>-test comparing the two nested models.</p>
+<div id="interaction-test" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Interaction estimate:"</span>,</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    interaction_fit.params[<span class="st">"AGST:HarvestRain"</span>]</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Interaction p-value:"</span>,</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>    interaction_fit.pvalues[<span class="st">"AGST:HarvestRain"</span>]</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Partial F-test:"</span>)</span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(interaction_fit.compare_f_test(multiple))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Interaction estimate: -0.0004102664768657442
+Interaction p-value: 0.7707705532799765
+
+Partial F-test:
+(np.float64(0.08711906164373015), np.float64(0.7707705532799194), np.float64(1.0))</code></pre>
+</div>
+</div>
+<p>For our Bordeaux sample, the interaction has a p-value of approximately <strong>0.771</strong>. The corresponding partial <span class="math inline">\(F\)</span>-statistic is approximately <strong>0.087</strong>.</p>
+<p>Thus, under the classical regression assumptions, we do not find statistical evidence against the additive specification.</p>
+<p>This does not prove that the population interaction is zero. In particular, with only 27 vintages, our estimates may be too imprecise to detect small interactions reliably.</p>
+</section>
+<section id="visualizing-the-interaction" class="level3" data-number="5.2.4">
+<h3 data-number="5.2.4" class="anchored" data-anchor-id="visualizing-the-interaction"><span class="header-section-number">5.2.4</span> Visualizing the interaction</h3>
+<p>A simple way to understand an interaction is to compare the fitted relationship between temperature and log wine price at two different levels of harvest rainfall.</p>
+<p>For illustration, we choose harvest rainfall of 100 mm and 200 mm, both within the range of the observed data. We hold winter rainfall and vintage age fixed at their sample averages.</p>
+<div id="cell-interaction-plot" class="cell" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>temperatures <span class="op">=</span> np.linspace(</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    wine[<span class="st">"AGST"</span>].<span class="bu">min</span>(),</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    wine[<span class="st">"AGST"</span>].<span class="bu">max</span>(),</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    <span class="dv">100</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">4</span>))</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> rainfall <span class="kw">in</span> [<span class="dv">100</span>, <span class="dv">200</span>]:</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>    new_data <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">"AGST"</span>: temperatures,</span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>        <span class="st">"HarvestRain"</span>: rainfall,</span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">"WinterRain"</span>: wine[<span class="st">"WinterRain"</span>].mean(),</span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Age"</span>: wine[<span class="st">"Age"</span>].mean()</span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a>    predictions <span class="op">=</span> interaction_fit.predict(new_data)</span>
+<span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1"></a>    ax.plot(</span>
+<span id="cb26-20"><a href="#cb26-20" aria-hidden="true" tabindex="-1"></a>        temperatures,</span>
+<span id="cb26-21"><a href="#cb26-21" aria-hidden="true" tabindex="-1"></a>        predictions,</span>
+<span id="cb26-22"><a href="#cb26-22" aria-hidden="true" tabindex="-1"></a>        label<span class="op">=</span><span class="ss">f"Harvest rainfall: </span><span class="sc">{</span>rainfall<span class="sc">}</span><span class="ss"> mm"</span></span>
+<span id="cb26-23"><a href="#cb26-23" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb26-24"><a href="#cb26-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-25"><a href="#cb26-25" aria-hidden="true" tabindex="-1"></a>ax.<span class="bu">set</span>(</span>
+<span id="cb26-26"><a href="#cb26-26" aria-hidden="true" tabindex="-1"></a>    xlabel<span class="op">=</span><span class="st">"Growing-season temperature (°C)"</span>,</span>
+<span id="cb26-27"><a href="#cb26-27" aria-hidden="true" tabindex="-1"></a>    ylabel<span class="op">=</span><span class="st">"Predicted log wine-price index"</span></span>
+<span id="cb26-28"><a href="#cb26-28" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb26-29"><a href="#cb26-29" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
+<span id="cb26-30"><a href="#cb26-30" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb26-31"><a href="#cb26-31" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="interaction-plot" class="quarto-figure quarto-figure-center anchored">
+<figure class="figure">
+<p><img src="CH3_files/figure-html/interaction-plot-output-1.png" width="661" height="372" class="figure-img"></p>
+<figcaption>Estimated relationship between temperature and log wine price for two different levels of harvest rainfall.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The interaction permits the two fitted lines to have different slopes. Without the interaction, they would necessarily be parallel.</p>
+<p>For our Bordeaux data, the estimated interaction is relatively small, so the fitted slopes differ only slightly.</p>
+</section>
+<section id="interactions-with-categorical-predictors" class="level3" data-number="5.2.5">
+<h3 data-number="5.2.5" class="anchored" data-anchor-id="interactions-with-categorical-predictors"><span class="header-section-number">5.2.5</span> Interactions with categorical predictors</h3>
+<p>Interactions can also be introduced between quantitative and categorical predictors.</p>
+<p>Recall the binary indicator <span class="math inline">\(G_i\in\{0,1\}\)</span> from the previous section. Suppose we wish to allow the relationship between a quantitative predictor <span class="math inline">\(X_{i1}\)</span> and the response to differ between the two groups.</p>
+<p>Consider</p>
+<p><span class="math display">\[
+\boxed{
+\mathbb E[Y_i\mid X_{i1},G_i]
+=\beta_0+\beta_1X_{i1}
++\beta_2G_i+\beta_3X_{i1}G_i.
+}
+\]</span></p>
+<p>To understand this model, consider the two groups separately.</p>
+<p>For group 0, <span class="math inline">\(G_i=0\)</span>, so</p>
+<p><span class="math display">\[
+\mathbb E[Y_i\mid X_{i1}=x,G_i=0]
+=\beta_0+\beta_1x.
+\]</span></p>
+<p>For group 1, <span class="math inline">\(G_i=1\)</span>, giving</p>
+<p><span class="math display">\[
+\mathbb E[Y_i\mid X_{i1}=x,G_i=1]
+=(\beta_0+\beta_2)+(\beta_1+\beta_3)x.
+\]</span></p>
+<p>Thus, the two groups may have <strong>different intercepts and different slopes</strong>:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>Group 0</th>
+<th>Group 1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Intercept</td>
+<td><span class="math inline">\(\beta_0\)</span></td>
+<td><span class="math inline">\(\beta_0+\beta_2\)</span></td>
+</tr>
+<tr class="even">
+<td>Slope</td>
+<td><span class="math inline">\(\beta_1\)</span></td>
+<td><span class="math inline">\(\beta_1+\beta_3\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The coefficient <span class="math inline">\(\beta_2\)</span> describes the difference in intercepts, while <span class="math inline">\(\beta_3\)</span> describes the <strong>difference in slopes</strong>.</p>
+<p>In particular, the difference between the conditional means of the two groups is</p>
+<p><span class="math display">\[
+\boxed{
+\mathbb E[Y_i\mid X_{i1}=x,G_i=1]
+-
+\mathbb E[Y_i\mid X_{i1}=x,G_i=0]
+=\beta_2+\beta_3x.
+}
+\]</span></p>
+<p>Without an interaction, the difference between groups is constant. With an interaction, the difference can depend on the quantitative predictor.</p>
+</section>
+<section id="why-is-this-still-a-linear-regression-model" class="level3" data-number="5.2.6">
+<h3 data-number="5.2.6" class="anchored" data-anchor-id="why-is-this-still-a-linear-regression-model"><span class="header-section-number">5.2.6</span> Why is this still a linear regression model?</h3>
+<p>Although the conditional mean now contains products of predictors, it remains <strong>linear in the unknown coefficients</strong>.</p>
+<p>For example, the product <span class="math inline">\(\mathrm{AGST}_i\mathrm{HarvestRain}_i\)</span> is simply another observed quantity. We can therefore include it as an additional column of the design matrix <span class="math inline">\(\mathbf X\)</span>.</p>
+<p>The model retains its familiar form:</p>
+<p><span class="math display">\[
+\boxed{
+\mathbf Y=\mathbf X\beta+\boldsymbol\varepsilon.
+}
+\]</span></p>
+<p>Consequently, the OLS estimator and the inferential procedures developed earlier remain applicable, provided the relevant assumptions hold.</p>
+<div class="callout callout-style-default callout-important callout-titled" title="Interpreting an interaction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Interpreting an interaction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In an additive model, a regression coefficient describes a constant slope, holding the other predictors fixed.</p>
+<p>In a model with interactions, the slope generally depends on other predictors. We therefore need to consider the main-effect and interaction coefficients <strong>together</strong> to interpret the conditional relationship.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="nonlinear-conditional-means" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="nonlinear-conditional-means"><span class="header-section-number">5.3</span> Nonlinear conditional means</h2>
 <!--
 A quadratic response to growing-season temperature might be more plausible than assuming the same marginal association at all temperatures:
 
@@ -1289,7 +1889,7 @@ $$
 
 This mean is nonlinear in $T$ but **linear in the coefficients**. OLS and the same matrix algebra continue to apply if the statistical assumptions are appropriate. It is good practice to center $T$ before squaring it, especially when the observed range is narrow.
 
-::: {#quadratic-example .cell execution_count=10}
+::: {#quadratic-example .cell execution_count=16}
 ``` {.python .cell-code}
 wine["AGST_centered"] = wine["AGST"] - wine["AGST"].mean()
 quadratic_fit = smf.ols(
@@ -1328,7 +1928,7 @@ $$
 
 Then OLS can still be conditionally unbiased, but its conventional covariance estimate $\widehat\sigma^2(\mathbf X^\top\mathbf X)^{-1}$ is generally invalid. Heteroskedasticity-consistent (robust) standard errors are a *large-sample* alternative under appropriate independence and moment assumptions. With **27 vintages**, they are not a guarantee of valid inference.
 
-::: {#compare-standard-errors .cell execution_count=11}
+::: {#compare-standard-errors .cell execution_count=17}
 ``` {.python .cell-code}
 robust = multiple.get_robustcov_results(cov_type="HC3")
 print(pd.DataFrame({
@@ -1354,27 +1954,27 @@ HarvestRain          0.00081 0.00087
 We cannot know whether the assumptions hold just by comparing standard-error estimates in one sample.
 -->
 </section>
-<section id="outliers-leverage-and-influential-vintages" class="level2" data-number="5.3">
-<h2 data-number="5.3" class="anchored" data-anchor-id="outliers-leverage-and-influential-vintages"><span class="header-section-number">5.3</span> Outliers, leverage, and influential vintages</h2>
+<section id="outliers-leverage-and-influential-vintages" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="outliers-leverage-and-influential-vintages"><span class="header-section-number">5.4</span> Outliers, leverage, and influential vintages</h2>
 <!--
 A large residual means the vintage's log price differs considerably from the model prediction. **Leverage** measures how unusual a vintage's predictors are relative to the sample; **influence** asks how substantially an observation changes the estimated fit. High leverage need not imply a large residual. Cook's distance is a useful *screening statistic*, not a mechanical deletion rule.
 
 -->
 </section>
-<section id="collinearity-and-identifiability" class="level2" data-number="5.4">
-<h2 data-number="5.4" class="anchored" data-anchor-id="collinearity-and-identifiability"><span class="header-section-number">5.4</span> Collinearity and identifiability</h2>
+<section id="collinearity-and-identifiability" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="collinearity-and-identifiability"><span class="header-section-number">5.5</span> Collinearity and identifiability</h2>
 <!--
 
 Nearly collinear predictors can make individual coefficient estimates unstable even if fitted predictions remain comparatively stable. The dataset also contains `FrancePop`, which largely tracks historical time, whereas `Age` in this extract decreases as the harvest year increases. Including both may therefore add severe collinearity without adding meaningful information about wine prices. Including `Year` and `Age` together gives **exact** collinearity here because `Age = 1983 - Year`. We keep the published model **without** `FrancePop` as our main specification.
 
 -->
 </section>
-<section id="dependence" class="level2" data-number="5.5">
-<h2 data-number="5.5" class="anchored" data-anchor-id="dependence"><span class="header-section-number">5.5</span> Dependence</h2>
+<section id="dependence" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="dependence"><span class="header-section-number">5.6</span> Dependence</h2>
 <!--
 Our vintages are successive years, **not independent random draws that a researcher deliberately sampled**. Unobserved market trends or persistent weather patterns may induce dependence. In that case, even robust standard errors intended for independent observations may be misleading. Predictions for climates or wine-market regimes outside the historical sample are extrapolations, and model-based intervals cannot capture all such risks.
 
-::: {#cell-diagnostics-ch3 .cell execution_count=12}
+::: {#cell-diagnostics-ch3 .cell execution_count=18}
 ``` {.python .cell-code}
 influence = multiple.get_influence()
 standardized = influence.resid_studentized_internal
@@ -1439,7 +2039,7 @@ $$
 
 with $\beta^*=\widehat\beta_{\mathrm{wine}}$ and $\sigma^*=\widehat\sigma_{\mathrm{wine}}$. Under **this specified simulation**, $\beta_T^*$ is known, so we can check coverage and the variance formula exactly as in Chapter 2.
 
-::: {#cell-monte-carlo-regression-ch3 .cell execution_count=13}
+::: {#cell-monte-carlo-regression-ch3 .cell execution_count=19}
 ``` {.python .cell-code}
 B = 1000
 D = multiple.model.exog          # Real observed 27 x 5 design
