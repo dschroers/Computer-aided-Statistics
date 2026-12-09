@@ -270,31 +270,30 @@ window.Quarto = {
    
   <ul>
   <li><a href="#learning-goals" id="toc-learning-goals" class="nav-link active" data-scroll-target="#learning-goals">Learning goals</a></li>
-  <li><a href="#learning-goals--" id="toc-learning-goals--" class="nav-link" data-scroll-target="#learning-goals--"><span class="header-section-number">1</span> <strong>Learning goals {-}</strong></a></li>
-  <li><a href="#cross-validation" id="toc-cross-validation" class="nav-link" data-scroll-target="#cross-validation"><span class="header-section-number">2</span> <strong>Cross-Validation</strong></a>
+  <li><a href="#cross-validation" id="toc-cross-validation" class="nav-link" data-scroll-target="#cross-validation"><span class="header-section-number">1</span> <strong>Cross-Validation</strong></a>
   <ul class="collapse">
-  <li><a href="#example-the-auto-data-set" id="toc-example-the-auto-data-set" class="nav-link" data-scroll-target="#example-the-auto-data-set"><span class="header-section-number">2.0.1</span> Example: The Auto data set</a></li>
-  <li><a href="#validation-set-approach" id="toc-validation-set-approach" class="nav-link" data-scroll-target="#validation-set-approach"><span class="header-section-number">2.1</span> <strong>Validation set approach</strong></a>
+  <li><a href="#example-the-auto-data-set" id="toc-example-the-auto-data-set" class="nav-link" data-scroll-target="#example-the-auto-data-set"><span class="header-section-number">1.0.1</span> Example: The Auto data set</a></li>
+  <li><a href="#validation-set-approach" id="toc-validation-set-approach" class="nav-link" data-scroll-target="#validation-set-approach"><span class="header-section-number">1.1</span> <strong>Validation set approach</strong></a>
   <ul class="collapse">
-  <li><a href="#example-randomly-splitting-the-auto-data-set" id="toc-example-randomly-splitting-the-auto-data-set" class="nav-link" data-scroll-target="#example-randomly-splitting-the-auto-data-set"><span class="header-section-number">2.1.1</span> Example: Randomly splitting the Auto data set</a></li>
+  <li><a href="#example-randomly-splitting-the-auto-data-set" id="toc-example-randomly-splitting-the-auto-data-set" class="nav-link" data-scroll-target="#example-randomly-splitting-the-auto-data-set"><span class="header-section-number">1.1.1</span> Example: Randomly splitting the Auto data set</a></li>
   </ul></li>
-  <li><a href="#loocv" id="toc-loocv" class="nav-link" data-scroll-target="#loocv"><span class="header-section-number">2.2</span> <strong>LOOCV</strong></a>
+  <li><a href="#loocv" id="toc-loocv" class="nav-link" data-scroll-target="#loocv"><span class="header-section-number">1.2</span> <strong>LOOCV</strong></a>
   <ul class="collapse">
-  <li><a href="#a-shortcut-for-least-squares-regression" id="toc-a-shortcut-for-least-squares-regression" class="nav-link" data-scroll-target="#a-shortcut-for-least-squares-regression"><span class="header-section-number">2.2.1</span> A shortcut for least squares regression</a></li>
-  <li><a href="#example-loocv-for-the-auto-data-set" id="toc-example-loocv-for-the-auto-data-set" class="nav-link" data-scroll-target="#example-loocv-for-the-auto-data-set"><span class="header-section-number">2.2.2</span> Example: LOOCV for the Auto data set</a></li>
+  <li><a href="#a-shortcut-for-least-squares-regression" id="toc-a-shortcut-for-least-squares-regression" class="nav-link" data-scroll-target="#a-shortcut-for-least-squares-regression"><span class="header-section-number">1.2.1</span> A shortcut for least squares regression</a></li>
+  <li><a href="#example-loocv-for-the-auto-data-set" id="toc-example-loocv-for-the-auto-data-set" class="nav-link" data-scroll-target="#example-loocv-for-the-auto-data-set"><span class="header-section-number">1.2.2</span> Example: LOOCV for the Auto data set</a></li>
   </ul></li>
-  <li><a href="#k-fold-cv" id="toc-k-fold-cv" class="nav-link" data-scroll-target="#k-fold-cv"><span class="header-section-number">2.3</span> <strong>K-fold CV</strong></a>
+  <li><a href="#k-fold-cv" id="toc-k-fold-cv" class="nav-link" data-scroll-target="#k-fold-cv"><span class="header-section-number">1.3</span> <strong>K-fold CV</strong></a>
   <ul class="collapse">
-  <li><a href="#example-10-fold-cv-for-the-auto-data-set" id="toc-example-10-fold-cv-for-the-auto-data-set" class="nav-link" data-scroll-target="#example-10-fold-cv-for-the-auto-data-set"><span class="header-section-number">2.3.1</span> Example: 10-fold CV for the Auto data set</a></li>
+  <li><a href="#example-10-fold-cv-for-the-auto-data-set" id="toc-example-10-fold-cv-for-the-auto-data-set" class="nav-link" data-scroll-target="#example-10-fold-cv-for-the-auto-data-set"><span class="header-section-number">1.3.1</span> Example: 10-fold CV for the Auto data set</a></li>
   </ul></li>
-  <li><a href="#theoretical-considerations-of-bias-variance-tradeoff" id="toc-theoretical-considerations-of-bias-variance-tradeoff" class="nav-link" data-scroll-target="#theoretical-considerations-of-bias-variance-tradeoff"><span class="header-section-number">2.4</span> Theoretical considerations of Bias Variance tradeoff</a>
+  <li><a href="#theoretical-considerations-of-bias-variance-tradeoff" id="toc-theoretical-considerations-of-bias-variance-tradeoff" class="nav-link" data-scroll-target="#theoretical-considerations-of-bias-variance-tradeoff"><span class="header-section-number">1.4</span> Theoretical considerations of Bias Variance tradeoff</a>
   <ul class="collapse">
-  <li><a href="#bias-how-many-observations-are-used-for-training" id="toc-bias-how-many-observations-are-used-for-training" class="nav-link" data-scroll-target="#bias-how-many-observations-are-used-for-training"><span class="header-section-number">2.4.1</span> Bias: How many observations are used for training?</a></li>
-  <li><a href="#variance-how-does-the-number-of-folds-affect-estimation-uncertainty" id="toc-variance-how-does-the-number-of-folds-affect-estimation-uncertainty" class="nav-link" data-scroll-target="#variance-how-does-the-number-of-folds-affect-estimation-uncertainty"><span class="header-section-number">2.4.2</span> Variance: How does the number of folds affect estimation uncertainty?</a></li>
+  <li><a href="#bias-how-many-observations-are-used-for-training" id="toc-bias-how-many-observations-are-used-for-training" class="nav-link" data-scroll-target="#bias-how-many-observations-are-used-for-training"><span class="header-section-number">1.4.1</span> Bias: How many observations are used for training?</a></li>
+  <li><a href="#variance-how-does-the-number-of-folds-affect-estimation-uncertainty" id="toc-variance-how-does-the-number-of-folds-affect-estimation-uncertainty" class="nav-link" data-scroll-target="#variance-how-does-the-number-of-folds-affect-estimation-uncertainty"><span class="header-section-number">1.4.2</span> Variance: How does the number of folds affect estimation uncertainty?</a></li>
   </ul></li>
   </ul></li>
-  <li><a href="#model-selection" id="toc-model-selection" class="nav-link" data-scroll-target="#model-selection"><span class="header-section-number">3</span> <strong>Model Selection</strong></a></li>
-  <li><a href="#coding-lab-exercise" id="toc-coding-lab-exercise" class="nav-link" data-scroll-target="#coding-lab-exercise"><span class="header-section-number">4</span> <strong>Coding Lab exercise</strong></a></li>
+  <li><a href="#model-selection" id="toc-model-selection" class="nav-link" data-scroll-target="#model-selection"><span class="header-section-number">2</span> <strong>Model Selection</strong></a></li>
+  <li><a href="#coding-lab-exercise" id="toc-coding-lab-exercise" class="nav-link" data-scroll-target="#coding-lab-exercise"><span class="header-section-number">3</span> <strong>Coding Lab exercise</strong></a></li>
   </ul>
 </nav>
     </div>
@@ -322,9 +321,6 @@ window.Quarto = {
 
 <section id="learning-goals" class="level1 unnumbered">
 <h1 class="unnumbered">Learning goals</h1>
-</section>
-<section id="learning-goals--" class="level1" data-number="1">
-<h1 data-number="1"><span class="header-section-number">1</span> <strong>Learning goals {-}</strong></h1>
 <p>After this chapter, you should be able to:</p>
 <ul>
 <li>distinguish training error from prediction error on new, independent observations;</li>
@@ -343,8 +339,8 @@ window.Quarto = {
 <iframe class="slide-deck" src="../slides/Slide_CH4.html" width="100%" height="500" allowfullscreen="">
 </iframe>
 </section>
-<section id="cross-validation" class="level1" data-number="2">
-<h1 data-number="2"><span class="header-section-number">2</span> <strong>Cross-Validation</strong></h1>
+<section id="cross-validation" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> <strong>Cross-Validation</strong></h1>
 <p>Recall from Chapter 1 that the quality of a prediction function <span class="math inline">\(g\)</span> can be measured by its population mean squared prediction error</p>
 <p><span class="math display">\[
 R(g)=\mathbb E[(Y-g(X))^2].
@@ -386,8 +382,8 @@ R_n=\mathbb E[R(\widehat g_n)]
 </div>
 <p>Ideally, we would collect a second, independent sample to estimate the prediction error of <span class="math inline">\(\widehat g_n\)</span>. Usually, however, we have only one data set. The idea of <strong>cross-validation</strong> is to use parts of the available sample for fitting and other parts for evaluating the resulting predictors.</p>
 <p>Throughout this section we assume i.i.d. observations. For dependent observations, such as successive years or repeated measurements on the same individual, ordinary random splits may give misleading estimates.</p>
-<section id="example-the-auto-data-set" class="level3" data-number="2.0.1">
-<h3 data-number="2.0.1" class="anchored" data-anchor-id="example-the-auto-data-set"><span class="header-section-number">2.0.1</span> Example: The Auto data set</h3>
+<section id="example-the-auto-data-set" class="level3" data-number="1.0.1">
+<h3 data-number="1.0.1" class="anchored" data-anchor-id="example-the-auto-data-set"><span class="header-section-number">1.0.1</span> Example: The Auto data set</h3>
 <p>Throughout this chapter we will work with the <a href="https://islp.readthedocs.io/en/latest/datasets/Auto.html">Auto data set</a> used in ISLP. It contains information on <span class="math inline">\(n=392\)</span> vehicles from the model years 1970–1982, after removing five observations with missing horsepower measurements.</p>
 <p>The data contain the following variables:</p>
 <table class="caption-top table">
@@ -437,7 +433,7 @@ R_n=\mathbb E[R(\widehat g_n)]
 </tbody>
 </table>
 <p>We load the data directly from the <a href="https://github.com/intro-stat-learning/ISLP_labs/blob/main/Auto.csv">official ISLP repository</a> using pandas. There is no need to install the ISLP package or download the CSV file manually; an Internet connection is sufficient. We remove any observations with missing horsepower or fuel economy values.</p>
-<div id="86dc907d" class="cell" data-execution_count="2">
+<div id="320d7f4c" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">"https://raw.githubusercontent.com/intro-stat-learning/ISLP_labs/main/Auto.csv"</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>Auto <span class="op">=</span> pd.read_csv(url, na_values<span class="op">=</span><span class="st">"?"</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>Auto <span class="op">=</span> Auto.dropna(subset<span class="op">=</span>[<span class="st">"horsepower"</span>, <span class="st">"mpg"</span>]).reset_index(drop<span class="op">=</span><span class="va">True</span>)</span>
@@ -595,8 +591,8 @@ Figure&nbsp;1: Fuel economy versus horsepower in the Auto data set, with least s
 <p>The scatter plot suggests a curved relationship between horsepower and fuel economy. But does a polynomial of degree 10 really predict new observations more accurately than a quadratic polynomial? We will investigate this question using different estimators of prediction error.</p>
 <p>The i.i.d. assumption is a working approximation here. These are historical vehicles, not a deliberately randomized sample from today’s car market. Our assessment concerns observations from a comparable distribution, not necessarily predictions for future vehicle technologies.</p>
 </section>
-<section id="validation-set-approach" class="level2" data-number="2.1">
-<h2 data-number="2.1" class="anchored" data-anchor-id="validation-set-approach"><span class="header-section-number">2.1</span> <strong>Validation set approach</strong></h2>
+<section id="validation-set-approach" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="validation-set-approach"><span class="header-section-number">1.1</span> <strong>Validation set approach</strong></h2>
 <p>We randomly divide the indices <span class="math inline">\(\{1,\ldots,n\}\)</span> into two disjoint sets:</p>
 <ul>
 <li>a training set of indices <span class="math inline">\(T\)</span>, with <span class="math inline">\(|T|=t\)</span>;</li>
@@ -646,10 +642,10 @@ Figure&nbsp;1: Fuel economy versus horsepower in the Auto data set, with least s
 \operatorname{Bias}(\widehat R_{\mathrm{val}};R_n)=R_t-R_n.
 \]</span></p>
 <p>For many fitting procedures, the expected prediction error decreases as the training sample size increases. In such cases the validation error tends to overestimate <span class="math inline">\(R_n\)</span>. This is not a universal mathematical property of all fitting procedures.</p>
-<section id="example-randomly-splitting-the-auto-data-set" class="level3" data-number="2.1.1">
-<h3 data-number="2.1.1" class="anchored" data-anchor-id="example-randomly-splitting-the-auto-data-set"><span class="header-section-number">2.1.1</span> Example: Randomly splitting the Auto data set</h3>
+<section id="example-randomly-splitting-the-auto-data-set" class="level3" data-number="1.1.1">
+<h3 data-number="1.1.1" class="anchored" data-anchor-id="example-randomly-splitting-the-auto-data-set"><span class="header-section-number">1.1.1</span> Example: Randomly splitting the Auto data set</h3>
 <p>As in ISLP, let us use 196 observations to fit the model and the other 196 to evaluate it. We consider polynomial degrees from 1 to 10. For a fair comparison, all degrees are evaluated on the <strong>same</strong> split.</p>
-<div id="345a7ebb" class="cell" data-execution_count="4">
+<div id="7c6fb705" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>degrees <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">11</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> validation_errors(train, valid):</span>
@@ -782,8 +778,8 @@ Figure&nbsp;2: Training and validation error for one split (left), and validatio
 <p>Can we use each observation for validation while still ensuring that it has not been used to fit the predictor evaluating it?</p>
 </section>
 </section>
-<section id="loocv" class="level2" data-number="2.2">
-<h2 data-number="2.2" class="anchored" data-anchor-id="loocv"><span class="header-section-number">2.2</span> <strong>LOOCV</strong></h2>
+<section id="loocv" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="loocv"><span class="header-section-number">1.2</span> <strong>LOOCV</strong></h2>
 <p><strong>Leave-one-out cross-validation (LOOCV)</strong> proceeds as follows. For each <span class="math inline">\(i=1,\ldots,n\)</span>:</p>
 <ol type="1">
 <li>Fit the model using all observations except <span class="math inline">\((X_i,Y_i)\)</span>. Denote the resulting predictor by <span class="math inline">\(\widehat g^{(-i)}\)</span>.</li>
@@ -818,8 +814,8 @@ Figure&nbsp;2: Training and validation error for one split (left), and validatio
 \boxed{\mathbb E[\widehat{\mathrm{CV}}_n]=R_{n-1}.}
 \]</span></p>
 <p>If <span class="math inline">\(R_{n-1}\)</span> and <span class="math inline">\(R_n\)</span> are close, LOOCV has small bias as an estimator of <span class="math inline">\(R_n\)</span>. Furthermore, for a deterministic fitting procedure, LOOCV does not depend on a randomly selected partition. However, in general, we must fit the model <span class="math inline">\(n\)</span> times, which may be computationally expensive.</p>
-<section id="a-shortcut-for-least-squares-regression" class="level3" data-number="2.2.1">
-<h3 data-number="2.2.1" class="anchored" data-anchor-id="a-shortcut-for-least-squares-regression"><span class="header-section-number">2.2.1</span> A shortcut for least squares regression</h3>
+<section id="a-shortcut-for-least-squares-regression" class="level3" data-number="1.2.1">
+<h3 data-number="1.2.1" class="anchored" data-anchor-id="a-shortcut-for-least-squares-regression"><span class="header-section-number">1.2.1</span> A shortcut for least squares regression</h3>
 <p>For ordinary least squares, it is not necessary to fit the model <span class="math inline">\(n\)</span> times. Recall from Chapter 3 the design matrix <span class="math inline">\(\mathbf X\)</span>, with row <span class="math inline">\(X_i^\top\)</span>, where <span class="math inline">\(X_i\)</span> here denotes the augmented predictor vector (including the intercept and, for polynomial regression, powers of the scalar predictor). Define the hat matrix</p>
 <p><span class="math display">\[
 \mathbf H=\mathbf X(\mathbf X^\top\mathbf X)^{-1}\mathbf X^\top.
@@ -871,9 +867,9 @@ e_i
 <p>The factor <span class="math inline">\(1/(1-h_{ii})\)</span> corrects for the fact that an observation with high leverage may substantially influence its own fitted value. The difference between its ordinary residual and its leave-one-out prediction error can therefore be quite large.</p>
 <p>This identity is specific to ordinary least squares with a fixed regression basis; the general LOOCV definition applies to many other fitting procedures as well.</p>
 </section>
-<section id="example-loocv-for-the-auto-data-set" class="level3" data-number="2.2.2">
-<h3 data-number="2.2.2" class="anchored" data-anchor-id="example-loocv-for-the-auto-data-set"><span class="header-section-number">2.2.2</span> Example: LOOCV for the Auto data set</h3>
-<div id="927df197" class="cell" data-execution_count="6">
+<section id="example-loocv-for-the-auto-data-set" class="level3" data-number="1.2.2">
+<h3 data-number="1.2.2" class="anchored" data-anchor-id="example-loocv-for-the-auto-data-set"><span class="header-section-number">1.2.2</span> Example: LOOCV for the Auto data set</h3>
+<div id="41c58327" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> loocv_ols(x, y, d):</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    X <span class="op">=</span> design(x, d)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    beta <span class="op">=</span> fit_polynomial(x, y, d)</span>
@@ -960,8 +956,8 @@ e_i
 <p>For each degree we have computed the LOOCV error using a single least squares fit. The QR decomposition avoids forming the inverse of <span class="math inline">\(\mathbf X^\top\mathbf X\)</span> explicitly. We will compare the resulting curve to <span class="math inline">\(K\)</span>-fold cross-validation below.</p>
 </section>
 </section>
-<section id="k-fold-cv" class="level2" data-number="2.3">
-<h2 data-number="2.3" class="anchored" data-anchor-id="k-fold-cv"><span class="header-section-number">2.3</span> <strong>K-fold CV</strong></h2>
+<section id="k-fold-cv" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="k-fold-cv"><span class="header-section-number">1.3</span> <strong>K-fold CV</strong></h2>
 <p>Instead of holding out one observation at a time, we divide <span class="math inline">\(\{1,\ldots,n\}\)</span> randomly into <span class="math inline">\(K\)</span> disjoint, nonempty sets (called <strong>folds</strong>) of approximately equal size,</p>
 <p><span class="math display">\[
 I_1,\ldots,I_K,\qquad
@@ -1019,10 +1015,10 @@ L_k=\frac{1}{n_k}\sum_{i\in I_k}(Y_i-\widehat g^{(-k)}(X_i))^2
 \]</span></p>
 <p>For unequal fold sizes, the expectation is <span class="math inline">\(\sum_{k=1}^K(n_k/n)R_{n-n_k}\)</span>.</p>
 <p>In practice, <span class="math inline">\(K=5\)</span> and <span class="math inline">\(K=10\)</span> are common choices. For example, with <span class="math inline">\(K=10\)</span>, we perform only ten fits and each uses approximately 90% of our observations.</p>
-<section id="example-10-fold-cv-for-the-auto-data-set" class="level3" data-number="2.3.1">
-<h3 data-number="2.3.1" class="anchored" data-anchor-id="example-10-fold-cv-for-the-auto-data-set"><span class="header-section-number">2.3.1</span> Example: 10-fold CV for the Auto data set</h3>
+<section id="example-10-fold-cv-for-the-auto-data-set" class="level3" data-number="1.3.1">
+<h3 data-number="1.3.1" class="anchored" data-anchor-id="example-10-fold-cv-for-the-auto-data-set"><span class="header-section-number">1.3.1</span> Example: 10-fold CV for the Auto data set</h3>
 <p>We implement the algorithm explicitly. In particular, we use the <strong>same folds for all polynomial degrees</strong> so that differences in the CV errors are not attributable to different partitions.</p>
-<div id="ba40825e" class="cell" data-execution_count="8">
+<div id="b59a6202" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> kfold_errors(K, rng):</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    folds <span class="op">=</span> np.array_split(rng.permutation(n), K)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    errors <span class="op">=</span> np.zeros((K, <span class="bu">len</span>(degrees)))</span>
@@ -1153,8 +1149,8 @@ Figure&nbsp;4: LOOCV (left), and ten repetitions of ten-fold cross-validation on
 <p>An important practical detail: any data-dependent preprocessing, such as estimating scaling parameters, imputing missing values, or selecting predictor variables, must itself be performed on the training observations in each fold. The validation observations may only be used to evaluate the resulting predictor.</p>
 </section>
 </section>
-<section id="theoretical-considerations-of-bias-variance-tradeoff" class="level2" data-number="2.4">
-<h2 data-number="2.4" class="anchored" data-anchor-id="theoretical-considerations-of-bias-variance-tradeoff"><span class="header-section-number">2.4</span> Theoretical considerations of Bias Variance tradeoff</h2>
+<section id="theoretical-considerations-of-bias-variance-tradeoff" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="theoretical-considerations-of-bias-variance-tradeoff"><span class="header-section-number">1.4</span> Theoretical considerations of Bias Variance tradeoff</h2>
 <p>In Chapter 2, we studied the MSE of an estimator. We can now apply precisely this idea to the estimator <span class="math inline">\(\widehat{\mathrm{CV}}_K\)</span> itself. In this subsection the parameter we are interested in estimating is <span class="math inline">\(R_n\)</span>, the expected prediction error of a predictor fitted on <span class="math inline">\(n\)</span> observations.</p>
 <p>Assuming equal-sized folds and finite second moments of the CV estimator, we have</p>
 <p><span class="math display">\[
@@ -1166,8 +1162,8 @@ Figure&nbsp;4: LOOCV (left), and ten repetitions of ten-fold cross-validation on
 \end{aligned}
 \]</span></p>
 <p><strong>Important:</strong> This is the bias–variance decomposition of an <em>estimator of prediction error</em>, not the bias–variance decomposition of the prediction function itself.</p>
-<section id="bias-how-many-observations-are-used-for-training" class="level3" data-number="2.4.1">
-<h3 data-number="2.4.1" class="anchored" data-anchor-id="bias-how-many-observations-are-used-for-training"><span class="header-section-number">2.4.1</span> Bias: How many observations are used for training?</h3>
+<section id="bias-how-many-observations-are-used-for-training" class="level3" data-number="1.4.1">
+<h3 data-number="1.4.1" class="anchored" data-anchor-id="bias-how-many-observations-are-used-for-training"><span class="header-section-number">1.4.1</span> Bias: How many observations are used for training?</h3>
 <p>To demonstrate how the bias of <span class="math inline">\(K\)</span>-fold cross-validation depends on <span class="math inline">\(K\)</span>, we consider the classical linear regression model</p>
 <p><span class="math display">\[
 Y_i=X_i^\top\beta+\varepsilon_i,
@@ -1305,8 +1301,8 @@ R_t=\sigma^2+\frac{(p+1)\sigma^2}{t}+o(t^{-1}).
 </div>
 </div>
 </section>
-<section id="variance-how-does-the-number-of-folds-affect-estimation-uncertainty" class="level3" data-number="2.4.2">
-<h3 data-number="2.4.2" class="anchored" data-anchor-id="variance-how-does-the-number-of-folds-affect-estimation-uncertainty"><span class="header-section-number">2.4.2</span> Variance: How does the number of folds affect estimation uncertainty?</h3>
+<section id="variance-how-does-the-number-of-folds-affect-estimation-uncertainty" class="level3" data-number="1.4.2">
+<h3 data-number="1.4.2" class="anchored" data-anchor-id="variance-how-does-the-number-of-folds-affect-estimation-uncertainty"><span class="header-section-number">1.4.2</span> Variance: How does the number of folds affect estimation uncertainty?</h3>
 <p>Unlike the bias, the variance of cross-validation is generally difficult to calculate explicitly.</p>
 <p>In the correctly specified classical linear regression model, for fixed <span class="math inline">\(p\)</span>, fixed <span class="math inline">\(K\)</span> and suitable moment and regularity conditions, it can be shown that</p>
 <p><span class="math display">\[
@@ -1332,8 +1328,8 @@ R_t=\sigma^2+\frac{(p+1)\sigma^2}{t}+o(t^{-1}).
 \]</span></p>
 <p>Interestingly, the leading term does not depend on <span class="math inline">\(K\)</span>. To understand how the variance depends on the number of folds, we therefore require a more detailed analysis.</p>
 <p>Various studies have shown that this dependence is strongly related to the underlying statistical model and the stability of the fitting procedure. In particular, the variance need not increase with the number of folds; see <a href="https://doi.org/10.1093/biomet/76.3.503">Burman (1989)</a> and <a href="https://doi.org/10.1214/09-SS054">Arlot and Celisse (2010, Section 5.2.2)</a>.</p>
-<section id="the-role-of-model-complexity" class="level4" data-number="2.4.2.1">
-<h4 data-number="2.4.2.1" class="anchored" data-anchor-id="the-role-of-model-complexity"><span class="header-section-number">2.4.2.1</span> The role of model complexity</h4>
+<section id="the-role-of-model-complexity" class="level4" data-number="1.4.2.1">
+<h4 data-number="1.4.2.1" class="anchored" data-anchor-id="the-role-of-model-complexity"><span class="header-section-number">1.4.2.1</span> The role of model complexity</h4>
 <p>The choice of <span class="math inline">\(K\)</span> becomes particularly relevant when the number of regression coefficients is large relative to the sample size.</p>
 <p>Recall that the training sample size within each fold is</p>
 <p><span class="math display">\[
@@ -1354,11 +1350,11 @@ t=n\left(1-\frac1K\right).
 </section>
 </section>
 </section>
-<section id="model-selection" class="level1" data-number="3">
-<h1 data-number="3"><span class="header-section-number">3</span> <strong>Model Selection</strong></h1>
+<section id="model-selection" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> <strong>Model Selection</strong></h1>
 </section>
-<section id="coding-lab-exercise" class="level1" data-number="4">
-<h1 data-number="4"><span class="header-section-number">4</span> <strong>Coding Lab exercise</strong></h1>
+<section id="coding-lab-exercise" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> <strong>Coding Lab exercise</strong></h1>
 
 
 </section>
