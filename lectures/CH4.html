@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Model selection, Regularization and Cross-Validation – Computer-aided statistical analysis</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-5a69534754b34dc075d7f980428dccec.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/CH3.html">Part II — Linear models</a></li><li class="breadcrumb-item"><a href="../lectures/CH4.html">Ch. 4 — Model selection, Regularization and Cross-Validation</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Computer-aided statistical analysis</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Course overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Statistical foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/CH0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ch. 0 — Computation and statistics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/CH1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ch. 1 — Probability essentials</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/CH2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ch. 2 — Estimation and Monte Carlo</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Linear models</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/CH3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ch. 3 — Linear Regression</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/CH4.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Ch. 4 — Model selection, Regularization and Cross-Validation</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — GLMs and integration</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+ <span class="menu-text">Ch. 10 — GLMs and logistic regression</span>
+  </li>
+          <li class="sidebar-item">
+ <span class="menu-text">Ch. 11 — Classification</span>
+  </li>
+          <li class="sidebar-item">
+ <span class="menu-text">Ch. 12 — Count regression and diagnostics</span>
+  </li>
+          <li class="sidebar-item">
+ <span class="menu-text">Ch. 13 — Integration and review</span>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#learning-goals" id="toc-learning-goals" class="nav-link active" data-scroll-target="#learning-goals">Learning goals</a></li>
+  <li><a href="#learning-goals--" id="toc-learning-goals--" class="nav-link" data-scroll-target="#learning-goals--"><span class="header-section-number">1</span> <strong>Learning goals {-}</strong></a></li>
+  <li><a href="#cross-validation" id="toc-cross-validation" class="nav-link" data-scroll-target="#cross-validation"><span class="header-section-number">2</span> <strong>Cross-Validation</strong></a>
+  <ul class="collapse">
+  <li><a href="#example-the-auto-data-set" id="toc-example-the-auto-data-set" class="nav-link" data-scroll-target="#example-the-auto-data-set"><span class="header-section-number">2.0.1</span> Example: The Auto data set</a></li>
+  <li><a href="#validation-set-approach" id="toc-validation-set-approach" class="nav-link" data-scroll-target="#validation-set-approach"><span class="header-section-number">2.1</span> <strong>Validation set approach</strong></a>
+  <ul class="collapse">
+  <li><a href="#example-randomly-splitting-the-auto-data-set" id="toc-example-randomly-splitting-the-auto-data-set" class="nav-link" data-scroll-target="#example-randomly-splitting-the-auto-data-set"><span class="header-section-number">2.1.1</span> Example: Randomly splitting the Auto data set</a></li>
+  </ul></li>
+  <li><a href="#loocv" id="toc-loocv" class="nav-link" data-scroll-target="#loocv"><span class="header-section-number">2.2</span> <strong>LOOCV</strong></a>
+  <ul class="collapse">
+  <li><a href="#a-shortcut-for-least-squares-regression" id="toc-a-shortcut-for-least-squares-regression" class="nav-link" data-scroll-target="#a-shortcut-for-least-squares-regression"><span class="header-section-number">2.2.1</span> A shortcut for least squares regression</a></li>
+  <li><a href="#example-loocv-for-the-auto-data-set" id="toc-example-loocv-for-the-auto-data-set" class="nav-link" data-scroll-target="#example-loocv-for-the-auto-data-set"><span class="header-section-number">2.2.2</span> Example: LOOCV for the Auto data set</a></li>
+  </ul></li>
+  <li><a href="#k-fold-cv" id="toc-k-fold-cv" class="nav-link" data-scroll-target="#k-fold-cv"><span class="header-section-number">2.3</span> <strong>K-fold CV</strong></a>
+  <ul class="collapse">
+  <li><a href="#example-10-fold-cv-for-the-auto-data-set" id="toc-example-10-fold-cv-for-the-auto-data-set" class="nav-link" data-scroll-target="#example-10-fold-cv-for-the-auto-data-set"><span class="header-section-number">2.3.1</span> Example: 10-fold CV for the Auto data set</a></li>
+  </ul></li>
+  <li><a href="#theoretical-considerations-of-bias-variance-tradeoff" id="toc-theoretical-considerations-of-bias-variance-tradeoff" class="nav-link" data-scroll-target="#theoretical-considerations-of-bias-variance-tradeoff"><span class="header-section-number">2.4</span> Theoretical considerations of Bias Variance tradeoff</a>
+  <ul class="collapse">
+  <li><a href="#bias-how-many-observations-are-used-for-training" id="toc-bias-how-many-observations-are-used-for-training" class="nav-link" data-scroll-target="#bias-how-many-observations-are-used-for-training"><span class="header-section-number">2.4.1</span> Bias: How many observations are used for training?</a></li>
+  <li><a href="#variance-how-does-the-number-of-folds-affect-estimation-uncertainty" id="toc-variance-how-does-the-number-of-folds-affect-estimation-uncertainty" class="nav-link" data-scroll-target="#variance-how-does-the-number-of-folds-affect-estimation-uncertainty"><span class="header-section-number">2.4.2</span> Variance: How does the number of folds affect estimation uncertainty?</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#model-selection" id="toc-model-selection" class="nav-link" data-scroll-target="#model-selection"><span class="header-section-number">3</span> <strong>Model Selection</strong></a></li>
+  <li><a href="#coding-lab-exercise" id="toc-coding-lab-exercise" class="nav-link" data-scroll-target="#coding-lab-exercise"><span class="header-section-number">4</span> <strong>Coding Lab exercise</strong></a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/CH3.html">Part II — Linear models</a></li><li class="breadcrumb-item"><a href="../lectures/CH4.html">Ch. 4 — Model selection, Regularization and Cross-Validation</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Model selection, Regularization and Cross-Validation</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="learning-goals" class="level1 unnumbered">
+<h1 class="unnumbered">Learning goals</h1>
+</section>
+<section id="learning-goals--" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> <strong>Learning goals {-}</strong></h1>
+<p>After this chapter, you should be able to:</p>
+<ul>
+<li>distinguish training error from prediction error on new, independent observations;</li>
+<li>explain and implement the validation set approach, leave-one-out cross-validation (LOOCV), and <span class="math inline">\(K\)</span>-fold cross-validation;</li>
+<li>assess the statistical properties of cross-validation estimators, particularly their bias and variance;</li>
+<li>understand the objectives of model selection and the trade-off between predictive accuracy and model complexity;</li>
+<li>explain and implement best subset selection, forward selection, and backward selection;</li>
+<li>compare model selection criteria, including adjusted <span class="math inline">\(R^2\)</span>, Mallows’ <span class="math inline">\(C_p\)</span>, AIC, BIC, and cross-validation;</li>
+<li>understand the mathematical principles of regularization and explain how ridge regression and the LASSO modify ordinary least squares estimation;</li>
+<li>select regularization parameters using cross-validation;</li>
+<li>explain the principles of dimension reduction through principal components regression (PCR) and partial least squares (PLS);</li>
+<li>understand the challenges of high-dimensional regression and the role of regularization in addressing them.</li>
+</ul>
+<p><strong>Reading:</strong> James et al.&nbsp;(2023), <em>An Introduction to Statistical Learning: with Applications in Python</em> (ISLP), Section 5.1 and Chapter 6 in full. <a href="https://www.statlearning.com">Official book website</a>.</p>
+<p><a href="../slides/Slide_CH4.html">View slides in full screen</a></p>
+<iframe class="slide-deck" src="../slides/Slide_CH4.html" width="100%" height="500" allowfullscreen="">
+</iframe>
+</section>
+<section id="cross-validation" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> <strong>Cross-Validation</strong></h1>
+<p>Recall from Chapter 1 that the quality of a prediction function <span class="math inline">\(g\)</span> can be measured by its population mean squared prediction error</p>
+<p><span class="math display">\[
+R(g)=\mathbb E[(Y-g(X))^2].
+\]</span></p>
+<p>The conditional expectation <span class="math inline">\(m(X)=\mathbb E[Y\mid X]\)</span> minimizes this criterion over all square-integrable prediction functions. In practice, however, <span class="math inline">\(m\)</span> is unknown and we construct a predictor <span class="math inline">\(\widehat g\)</span> from observed data.</p>
+<p>Suppose that we observe a random sample</p>
+<p><span class="math display">\[
+\mathcal D_n=((X_1,Y_1),\ldots,(X_n,Y_n))
+\]</span></p>
+<p>of i.i.d. pairs with the same distribution as <span class="math inline">\((X,Y)\)</span>. We use the notation <span class="math inline">\(\widehat g_n\)</span> for a prediction function constructed from this sample (for example, by least squares). Its training error is</p>
+<p><span class="math display">\[
+\widehat R_n(\widehat g_n)
+=\frac1n\sum_{i=1}^n(Y_i-\widehat g_n(X_i))^2.
+\]</span></p>
+<p>But the observations used to evaluate <span class="math inline">\(\widehat g_n\)</span> here are precisely those used to construct it! As we have seen, increasing the flexibility of a least squares regression model cannot increase its training error, but it may lead to overfitting and hence worse predictions on new observations.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Definition: prediction error of a fitted model and of a fitting procedure">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition: prediction error of a fitted model and of a fitting procedure
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Let <span class="math inline">\((X_0,Y_0)\)</span> be a new observation, independent of <span class="math inline">\(\mathcal D_n\)</span>, with the same distribution as <span class="math inline">\((X,Y)\)</span>.</p>
+<p>The <strong>prediction error of the fitted model</strong> (also called its test error) is</p>
+<p><span class="math display">\[
+R(\widehat g_n)
+=\mathbb E[(Y_0-\widehat g_n(X_0))^2\mid\mathcal D_n].
+\]</span></p>
+<p>This quantity is itself random before observing <span class="math inline">\(\mathcal D_n\)</span>. Averaging over the possible training samples gives the <strong>expected prediction error of the fitting procedure</strong>,</p>
+<p><span class="math display">\[
+R_n=\mathbb E[R(\widehat g_n)]
+=\mathbb E[(Y_0-\widehat g_n(X_0))^2].
+\]</span></p>
+<p>The subscript in <span class="math inline">\(R_n\)</span> indicates the number of observations used to construct the predictor. The expectation here is with respect to both the training sample and the new observation.</p>
+</div>
+</div>
+<p>Ideally, we would collect a second, independent sample to estimate the prediction error of <span class="math inline">\(\widehat g_n\)</span>. Usually, however, we have only one data set. The idea of <strong>cross-validation</strong> is to use parts of the available sample for fitting and other parts for evaluating the resulting predictors.</p>
+<p>Throughout this section we assume i.i.d. observations. For dependent observations, such as successive years or repeated measurements on the same individual, ordinary random splits may give misleading estimates.</p>
+<section id="example-the-auto-data-set" class="level3" data-number="2.0.1">
+<h3 data-number="2.0.1" class="anchored" data-anchor-id="example-the-auto-data-set"><span class="header-section-number">2.0.1</span> Example: The Auto data set</h3>
+<p>Throughout this chapter we will work with the <a href="https://islp.readthedocs.io/en/latest/datasets/Auto.html">Auto data set</a> used in ISLP. It contains information on <span class="math inline">\(n=392\)</span> vehicles from the model years 1970–1982, after removing five observations with missing horsepower measurements.</p>
+<p>The data contain the following variables:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>mpg</code></td>
+<td>Fuel economy (miles per gallon)</td>
+</tr>
+<tr class="even">
+<td><code>cylinders</code></td>
+<td>Number of engine cylinders</td>
+</tr>
+<tr class="odd">
+<td><code>displacement</code></td>
+<td>Engine displacement (cubic inches)</td>
+</tr>
+<tr class="even">
+<td><code>horsepower</code></td>
+<td>Engine horsepower</td>
+</tr>
+<tr class="odd">
+<td><code>weight</code></td>
+<td>Vehicle weight (pounds)</td>
+</tr>
+<tr class="even">
+<td><code>acceleration</code></td>
+<td>Time from 0 to 60 mph (seconds)</td>
+</tr>
+<tr class="odd">
+<td><code>year</code></td>
+<td>Model year, recorded with two digits</td>
+</tr>
+<tr class="even">
+<td><code>origin</code></td>
+<td>Vehicle origin (1 = American, 2 = European, 3 = Japanese)</td>
+</tr>
+<tr class="odd">
+<td><code>name</code></td>
+<td>Vehicle name</td>
+</tr>
+</tbody>
+</table>
+<p>We load the data directly from the <a href="https://github.com/intro-stat-learning/ISLP_labs/blob/main/Auto.csv">official ISLP repository</a> using pandas. There is no need to install the ISLP package or download the CSV file manually; an Internet connection is sufficient. We remove any observations with missing horsepower or fuel economy values.</p>
+<div id="86dc907d" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">"https://raw.githubusercontent.com/intro-stat-learning/ISLP_labs/main/Auto.csv"</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>Auto <span class="op">=</span> pd.read_csv(url, na_values<span class="op">=</span><span class="st">"?"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>Auto <span class="op">=</span> Auto.dropna(subset<span class="op">=</span>[<span class="st">"horsepower"</span>, <span class="st">"mpg"</span>]).reset_index(drop<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(Auto.shape)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>Auto.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(392, 9)</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="2">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">mpg</th>
+<th data-quarto-table-cell-role="th">cylinders</th>
+<th data-quarto-table-cell-role="th">displacement</th>
+<th data-quarto-table-cell-role="th">horsepower</th>
+<th data-quarto-table-cell-role="th">weight</th>
+<th data-quarto-table-cell-role="th">acceleration</th>
+<th data-quarto-table-cell-role="th">year</th>
+<th data-quarto-table-cell-role="th">origin</th>
+<th data-quarto-table-cell-role="th">name</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>18.0</td>
+<td>8</td>
+<td>307.0</td>
+<td>130</td>
+<td>3504</td>
+<td>12.0</td>
+<td>70</td>
+<td>1</td>
+<td>chevrolet chevelle malibu</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>15.0</td>
+<td>8</td>
+<td>350.0</td>
+<td>165</td>
+<td>3693</td>
+<td>11.5</td>
+<td>70</td>
+<td>1</td>
+<td>buick skylark 320</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>18.0</td>
+<td>8</td>
+<td>318.0</td>
+<td>150</td>
+<td>3436</td>
+<td>11.0</td>
+<td>70</td>
+<td>1</td>
+<td>plymouth satellite</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>16.0</td>
+<td>8</td>
+<td>304.0</td>
+<td>150</td>
+<td>3433</td>
+<td>12.0</td>
+<td>70</td>
+<td>1</td>
+<td>amc rebel sst</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>17.0</td>
+<td>8</td>
+<td>302.0</td>
+<td>140</td>
+<td>3449</td>
+<td>10.5</td>
+<td>70</td>
+<td>1</td>
+<td>ford torino</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>For now we restrict ourselves to a simple prediction problem:</p>
+<p><span class="math display">\[
+X=\text{horsepower},\qquad Y=\text{mpg}.
+\]</span></p>
+<p>How accurately can we predict a vehicle’s fuel economy from its engine horsepower alone? Consider the following sequence of regression models:</p>
+<p><span class="math display">\[
+Y_i=\beta_0+\beta_1X_i+\cdots+\beta_dX_i^d+\varepsilon_i,
+\qquad d=1,\ldots,10.
+\]</span></p>
+<p>For each degree <span class="math inline">\(d\)</span>, the least squares predictor fitted to all <span class="math inline">\(n\)</span> observations is</p>
+<p><span class="math display">\[
+\widehat g_{n,d}(x)
+=\widehat\beta_0+\widehat\beta_1x+\cdots+\widehat\beta_dx^d.
+\]</span></p>
+<p>Although this function is nonlinear in <span class="math inline">\(x\)</span> for <span class="math inline">\(d\geq 2\)</span>, the model is linear in the coefficients <span class="math inline">\(\beta_0,\ldots,\beta_d\)</span> and can thus be fitted by ordinary least squares. We do not assume that any of these polynomial models is the true conditional expectation.</p>
+<div id="cell-fig-auto-polynomials" class="cell" data-fig-height="4.5" data-fig-width="8" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> Auto[<span class="st">"horsepower"</span>].to_numpy(dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> Auto[<span class="st">"mpg"</span>].to_numpy(dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="bu">len</span>(y)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Design matrix: columns 1, z, z^2, ..., z^d.</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Fixed rescaling for numerical stability (same polynomial function class).</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> design(x, d):</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    z <span class="op">=</span> (np.asarray(x) <span class="op">-</span> <span class="dv">150</span>) <span class="op">/</span> <span class="dv">100</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.polynomial.polynomial.polyvander(z, d)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fit_polynomial(x, y, d):</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    beta, <span class="op">*</span>_ <span class="op">=</span> np.linalg.lstsq(design(x, d), y, rcond<span class="op">=</span><span class="va">None</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> beta</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> predict_polynomial(x, beta):</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> design(x, <span class="bu">len</span>(beta) <span class="op">-</span> <span class="dv">1</span>) <span class="op">@</span> beta</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>grid <span class="op">=</span> np.linspace(x.<span class="bu">min</span>(), x.<span class="bu">max</span>(), <span class="dv">400</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="fl">4.5</span>))</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>ax.scatter(x, y, s<span class="op">=</span><span class="dv">15</span>, color<span class="op">=</span><span class="st">"black"</span>, alpha<span class="op">=</span><span class="fl">0.35</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> d <span class="kw">in</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">10</span>]:</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    beta <span class="op">=</span> fit_polynomial(x, y, d)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    ax.plot(grid, predict_polynomial(grid, beta), lw<span class="op">=</span><span class="dv">2</span>,</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>            label<span class="op">=</span><span class="ss">f"Degree </span><span class="sc">{</span>d<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>ax.<span class="bu">set</span>(xlabel<span class="op">=</span><span class="st">"Horsepower"</span>, ylabel<span class="op">=</span><span class="st">"Fuel economy (mpg)"</span>)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="fig-auto-polynomials" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-auto-polynomials-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="CH4_files/figure-html/fig-auto-polynomials-output-1.png" width="757" height="420" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-auto-polynomials-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Fuel economy versus horsepower in the Auto data set, with least squares polynomial fits of degrees 1, 2, and 10.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The rescaling <span class="math inline">\(z=(x-150)/100\)</span> in the code avoids taking high powers of large horsepower values. This changes the representation of the coefficients, but not the space of polynomials over which least squares is minimized.</p>
+<p>The scatter plot suggests a curved relationship between horsepower and fuel economy. But does a polynomial of degree 10 really predict new observations more accurately than a quadratic polynomial? We will investigate this question using different estimators of prediction error.</p>
+<p>The i.i.d. assumption is a working approximation here. These are historical vehicles, not a deliberately randomized sample from today’s car market. Our assessment concerns observations from a comparable distribution, not necessarily predictions for future vehicle technologies.</p>
+</section>
+<section id="validation-set-approach" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="validation-set-approach"><span class="header-section-number">2.1</span> <strong>Validation set approach</strong></h2>
+<p>We randomly divide the indices <span class="math inline">\(\{1,\ldots,n\}\)</span> into two disjoint sets:</p>
+<ul>
+<li>a training set of indices <span class="math inline">\(T\)</span>, with <span class="math inline">\(|T|=t\)</span>;</li>
+<li>a validation set of indices <span class="math inline">\(V\)</span>, with <span class="math inline">\(|V|=v=n-t\)</span>.</li>
+</ul>
+<p>The partition is generated independently of the observed values. We construct the prediction function <span class="math inline">\(\widehat g_T\)</span> using only the observations with indices in <span class="math inline">\(T\)</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Definition: validation error">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition: validation error
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The <strong>validation error</strong> is</p>
+<p><span class="math display">\[
+\boxed{
+\widehat R_{\mathrm{val}}
+=\frac{1}{v}\sum_{i\in V}(Y_i-\widehat g_T(X_i))^2.
+}
+\]</span></p>
+<p>Each observation contributing to this sum was excluded from the construction of <span class="math inline">\(\widehat g_T\)</span>.</p>
+</div>
+</div>
+<p><strong>What does this quantity estimate?</strong> Conditional on the training sample <span class="math inline">\(\mathcal D_T\)</span> and the partition <span class="math inline">\((T,V)\)</span>, the validation observations are i.i.d. and independent of the fitted predictor. Therefore</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb E[\widehat R_{\mathrm{val}}\mid\mathcal D_T,T,V]
+&amp;=\frac1v\sum_{i\in V}
+\mathbb E[(Y_i-\widehat g_T(X_i))^2\mid\mathcal D_T,T,V]\\
+&amp;=R(\widehat g_T).
+\end{aligned}
+\]</span></p>
+<p>Thus, for a fixed fitting procedure, the validation error is an unbiased estimator of the prediction error of the predictor trained on <span class="math inline">\(T\)</span>. If the squared prediction loss has finite variance, its conditional variance is</p>
+<p><span class="math display">\[
+\operatorname{Var}(\widehat R_{\mathrm{val}}\mid\mathcal D_T,T,V)
+=\frac{1}{v}\operatorname{Var}\big((Y_0-\widehat g_T(X_0))^2\mid\mathcal D_T,T,V\big).
+\]</span></p>
+<p>Averaging also over the training sample, we obtain</p>
+<p><span class="math display">\[
+\boxed{\mathbb E[\widehat R_{\mathrm{val}}]=R_t.}
+\]</span></p>
+<p>Note the subscript <span class="math inline">\(t\)</span>, not <span class="math inline">\(n\)</span>. If our goal is to assess the expected prediction error <span class="math inline">\(R_n\)</span> of a procedure trained on all available observations, we have</p>
+<p><span class="math display">\[
+\operatorname{Bias}(\widehat R_{\mathrm{val}};R_n)=R_t-R_n.
+\]</span></p>
+<p>For many fitting procedures, the expected prediction error decreases as the training sample size increases. In such cases the validation error tends to overestimate <span class="math inline">\(R_n\)</span>. This is not a universal mathematical property of all fitting procedures.</p>
+<section id="example-randomly-splitting-the-auto-data-set" class="level3" data-number="2.1.1">
+<h3 data-number="2.1.1" class="anchored" data-anchor-id="example-randomly-splitting-the-auto-data-set"><span class="header-section-number">2.1.1</span> Example: Randomly splitting the Auto data set</h3>
+<p>As in ISLP, let us use 196 observations to fit the model and the other 196 to evaluate it. We consider polynomial degrees from 1 to 10. For a fair comparison, all degrees are evaluated on the <strong>same</strong> split.</p>
+<div id="345a7ebb" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>degrees <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">11</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> validation_errors(train, valid):</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    errors <span class="op">=</span> []</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> d <span class="kw">in</span> degrees:</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>        beta <span class="op">=</span> fit_polynomial(x[train], y[train], d)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>        y_hat <span class="op">=</span> predict_polynomial(x[valid], beta)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>        errors.append(np.mean((y[valid] <span class="op">-</span> y_hat)<span class="op">**</span><span class="dv">2</span>))</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array(errors)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>indices <span class="op">=</span> rng.permutation(n)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>train, valid <span class="op">=</span> indices[:n <span class="op">//</span> <span class="dv">2</span>], indices[n <span class="op">//</span> <span class="dv">2</span>:]</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>val_errors <span class="op">=</span> validation_errors(train, valid)</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({<span class="st">"Degree"</span>: degrees,</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>              <span class="st">"Validation MSE"</span>: val_errors}).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="4">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Degree</th>
+<th data-quarto-table-cell-role="th">Validation MSE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>1</td>
+<td>25.470</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>2</td>
+<td>19.303</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>3</td>
+<td>19.251</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>4</td>
+<td>19.203</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>5</td>
+<td>18.586</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>6</td>
+<td>18.337</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>7</td>
+<td>18.241</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>8</td>
+<td>18.846</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>9</td>
+<td>18.859</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9</th>
+<td>10</td>
+<td>19.908</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>What happens if we divide the same observations differently?</p>
+<div id="cell-fig-auto-validation" class="cell" data-fig-height="4" data-fig-width="10" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>train_errors <span class="op">=</span> np.array([</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    np.mean((y[train] <span class="op">-</span> predict_polynomial(</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>        x[train], fit_polynomial(x[train], y[train], d)))<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> d <span class="kw">in</span> degrees</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">4</span>))</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].plot(degrees, train_errors, <span class="st">"o-"</span>, label<span class="op">=</span><span class="st">"Training"</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].plot(degrees, val_errors, <span class="st">"o-"</span>, label<span class="op">=</span><span class="st">"Validation"</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].legend()</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].plot(degrees, val_errors, <span class="st">"o-"</span>, alpha<span class="op">=</span><span class="fl">0.7</span>)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">9</span>):</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    indices <span class="op">=</span> rng.permutation(n)</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    errors <span class="op">=</span> validation_errors(indices[:n <span class="op">//</span> <span class="dv">2</span>], indices[n <span class="op">//</span> <span class="dv">2</span>:])</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    axes[<span class="dv">1</span>].plot(degrees, errors, <span class="st">"o-"</span>, alpha<span class="op">=</span><span class="fl">0.55</span>)</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax <span class="kw">in</span> axes:</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    ax.<span class="bu">set</span>(xlabel<span class="op">=</span><span class="st">"Polynomial degree"</span>, ylabel<span class="op">=</span><span class="st">"Mean squared error"</span>,</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>           xticks<span class="op">=</span>degrees)</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_title(<span class="st">"One split"</span>)</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_title(<span class="st">"Ten different splits"</span>)</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="fig-auto-validation" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-auto-validation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="CH4_files/figure-html/fig-auto-validation-output-1.png" width="949" height="372" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-auto-validation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Training and validation error for one split (left), and validation errors for ten different splits of the same Auto data set (right).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The training error decreases as we increase the polynomial degree. The validation error need not. In particular, we expect a substantial improvement when moving from degree 1 to degree 2; the subsequent comparisons are less clear and may depend on the partition.</p>
+<p>There are two main disadvantages of the validation set approach:</p>
+<ul>
+<li>The estimate can depend substantially on the particular choice of the training and validation sets.</li>
+<li>We use only a fraction <span class="math inline">\(t/n\)</span> of the observations for fitting. Increasing <span class="math inline">\(t\)</span> reduces this loss of training information, but leaves fewer observations for estimating the prediction error.</li>
+</ul>
+<p>Can we use each observation for validation while still ensuring that it has not been used to fit the predictor evaluating it?</p>
+</section>
+</section>
+<section id="loocv" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="loocv"><span class="header-section-number">2.2</span> <strong>LOOCV</strong></h2>
+<p><strong>Leave-one-out cross-validation (LOOCV)</strong> proceeds as follows. For each <span class="math inline">\(i=1,\ldots,n\)</span>:</p>
+<ol type="1">
+<li>Fit the model using all observations except <span class="math inline">\((X_i,Y_i)\)</span>. Denote the resulting predictor by <span class="math inline">\(\widehat g^{(-i)}\)</span>.</li>
+<li>Predict <span class="math inline">\(Y_i\)</span> by <span class="math inline">\(\widehat g^{(-i)}(X_i)\)</span> and calculate the squared prediction error.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Definition: LOOCV estimator">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition: LOOCV estimator
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The LOOCV estimator of the prediction error is</p>
+<p><span class="math display">\[
+\boxed{
+\widehat{\mathrm{CV}}_n
+=\frac1n\sum_{i=1}^n(Y_i-\widehat g^{(-i)}(X_i))^2.
+}
+\]</span></p>
+<p>Every observation is used exactly once for validation, and every predictor is fitted on <span class="math inline">\(n-1\)</span> observations.</p>
+</div>
+</div>
+<p>As <span class="math inline">\((X_i,Y_i)\)</span> is independent of the data used to construct <span class="math inline">\(\widehat g^{(-i)}\)</span>,</p>
+<p><span class="math display">\[
+\mathbb E[(Y_i-\widehat g^{(-i)}(X_i))^2]=R_{n-1}.
+\]</span></p>
+<p>By linearity of expectation, we therefore obtain</p>
+<p><span class="math display">\[
+\boxed{\mathbb E[\widehat{\mathrm{CV}}_n]=R_{n-1}.}
+\]</span></p>
+<p>If <span class="math inline">\(R_{n-1}\)</span> and <span class="math inline">\(R_n\)</span> are close, LOOCV has small bias as an estimator of <span class="math inline">\(R_n\)</span>. Furthermore, for a deterministic fitting procedure, LOOCV does not depend on a randomly selected partition. However, in general, we must fit the model <span class="math inline">\(n\)</span> times, which may be computationally expensive.</p>
+<section id="a-shortcut-for-least-squares-regression" class="level3" data-number="2.2.1">
+<h3 data-number="2.2.1" class="anchored" data-anchor-id="a-shortcut-for-least-squares-regression"><span class="header-section-number">2.2.1</span> A shortcut for least squares regression</h3>
+<p>For ordinary least squares, it is not necessary to fit the model <span class="math inline">\(n\)</span> times. Recall from Chapter 3 the design matrix <span class="math inline">\(\mathbf X\)</span>, with row <span class="math inline">\(X_i^\top\)</span>, where <span class="math inline">\(X_i\)</span> here denotes the augmented predictor vector (including the intercept and, for polynomial regression, powers of the scalar predictor). Define the hat matrix</p>
+<p><span class="math display">\[
+\mathbf H=\mathbf X(\mathbf X^\top\mathbf X)^{-1}\mathbf X^\top.
+\]</span></p>
+<p>Let <span class="math inline">\(h_{ii}\)</span> be its <span class="math inline">\(i\)</span>th diagonal element (the <strong>leverage</strong> of observation <span class="math inline">\(i\)</span>), and let <span class="math inline">\(\widehat Y_i\)</span> and <span class="math inline">\(e_i=Y_i-\widehat Y_i\)</span> denote the fitted value and residual from the regression using all observations.</p>
+<p>Provided that the design matrix and the design matrices obtained by deleting any one row have full column rank,</p>
+<p><span class="math display">\[
+\boxed{
+Y_i-\widehat g^{(-i)}(X_i)
+=\frac{e_i}{1-h_{ii}}.
+}
+\]</span></p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+\boxed{
+\widehat{\mathrm{CV}}_n
+=\frac1n\sum_{i=1}^n\left(\frac{e_i}{1-h_{ii}}\right)^2.
+}
+\]</span></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Derivation">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Derivation
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Write <span class="math inline">\(\widehat\beta\)</span> for the full-sample least squares estimator and <span class="math inline">\(\widehat\beta^{(-i)}\)</span> for the estimator without observation <span class="math inline">\(i\)</span>. Subtracting the corresponding normal equations gives</p>
+<p><span class="math display">\[
+\mathbf X^\top\mathbf X
+(\widehat\beta-\widehat\beta^{(-i)})
+=X_i\big(Y_i-X_i^\top\widehat\beta^{(-i)}\big).
+\]</span></p>
+<p>Multiplying from the left by <span class="math inline">\(X_i^\top(\mathbf X^\top\mathbf X)^{-1}\)</span> yields</p>
+<p><span class="math display">\[
+\widehat Y_i-\widehat g^{(-i)}(X_i)
+=h_{ii}(Y_i-\widehat g^{(-i)}(X_i)).
+\]</span></p>
+<p>Subtracting this identity from <span class="math inline">\(Y_i-\widehat g^{(-i)}(X_i)\)</span> yields</p>
+<p><span class="math display">\[
+e_i
+=(1-h_{ii})(Y_i-\widehat g^{(-i)}(X_i)).
+\]</span></p>
+<p>The result follows since <span class="math inline">\(h_{ii}&lt;1\)</span> under the stated rank assumptions.</p>
+</div>
+</div>
+<p>The factor <span class="math inline">\(1/(1-h_{ii})\)</span> corrects for the fact that an observation with high leverage may substantially influence its own fitted value. The difference between its ordinary residual and its leave-one-out prediction error can therefore be quite large.</p>
+<p>This identity is specific to ordinary least squares with a fixed regression basis; the general LOOCV definition applies to many other fitting procedures as well.</p>
+</section>
+<section id="example-loocv-for-the-auto-data-set" class="level3" data-number="2.2.2">
+<h3 data-number="2.2.2" class="anchored" data-anchor-id="example-loocv-for-the-auto-data-set"><span class="header-section-number">2.2.2</span> Example: LOOCV for the Auto data set</h3>
+<div id="927df197" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> loocv_ols(x, y, d):</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    X <span class="op">=</span> design(x, d)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    beta <span class="op">=</span> fit_polynomial(x, y, d)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    residuals <span class="op">=</span> y <span class="op">-</span> X <span class="op">@</span> beta</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># H = Q @ Q.T for a reduced QR decomposition X = Q @ R.</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    Q, _ <span class="op">=</span> np.linalg.qr(X, mode<span class="op">=</span><span class="st">"reduced"</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    h <span class="op">=</span> np.<span class="bu">sum</span>(Q<span class="op">**</span><span class="dv">2</span>, axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.mean((residuals <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> h))<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>loo_errors <span class="op">=</span> np.array([loocv_ols(x, y, d) <span class="cf">for</span> d <span class="kw">in</span> degrees])</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({<span class="st">"Degree"</span>: degrees, <span class="st">"LOOCV MSE"</span>: loo_errors}).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="6">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Degree</th>
+<th data-quarto-table-cell-role="th">LOOCV MSE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>1</td>
+<td>24.232</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>2</td>
+<td>19.248</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>3</td>
+<td>19.335</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>4</td>
+<td>19.424</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>5</td>
+<td>19.033</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>6</td>
+<td>18.979</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>7</td>
+<td>18.833</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>8</td>
+<td>18.961</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>9</td>
+<td>19.069</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9</th>
+<td>10</td>
+<td>19.491</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>For each degree we have computed the LOOCV error using a single least squares fit. The QR decomposition avoids forming the inverse of <span class="math inline">\(\mathbf X^\top\mathbf X\)</span> explicitly. We will compare the resulting curve to <span class="math inline">\(K\)</span>-fold cross-validation below.</p>
+</section>
+</section>
+<section id="k-fold-cv" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="k-fold-cv"><span class="header-section-number">2.3</span> <strong>K-fold CV</strong></h2>
+<p>Instead of holding out one observation at a time, we divide <span class="math inline">\(\{1,\ldots,n\}\)</span> randomly into <span class="math inline">\(K\)</span> disjoint, nonempty sets (called <strong>folds</strong>) of approximately equal size,</p>
+<p><span class="math display">\[
+I_1,\ldots,I_K,\qquad
+\bigcup_{k=1}^K I_k=\{1,\ldots,n\}.
+\]</span></p>
+<p>Here <span class="math inline">\(2\leq K\leq n\)</span>. For each <span class="math inline">\(k=1,\ldots,K\)</span>, we fit the model using the observations outside <span class="math inline">\(I_k\)</span> and denote the resulting predictor by <span class="math inline">\(\widehat g^{(-k)}\)</span>. The observations in <span class="math inline">\(I_k\)</span> are then used to evaluate this predictor.</p>
+<div id="cell-fig-cv-folds" class="cell" data-fig-height="3" data-fig-width="8" data-execution_count="7">
+<div class="cell-output cell-output-display">
+<div id="fig-cv-folds" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cv-folds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="CH4_files/figure-html/fig-cv-folds-output-1.png" width="759" height="270" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cv-folds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Schematic representation of five-fold cross-validation. Each row corresponds to a new fit; the blue observations in that row are excluded from fitting and used for validation.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Definition: K-fold cross-validation estimator">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition: K-fold cross-validation estimator
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Let <span class="math inline">\(n_k=|I_k|\)</span> and let</p>
+<p><span class="math display">\[
+L_k=\frac{1}{n_k}\sum_{i\in I_k}(Y_i-\widehat g^{(-k)}(X_i))^2
+\]</span></p>
+<p>be the mean squared error on fold <span class="math inline">\(k\)</span>. The <span class="math inline">\(K\)</span>-fold cross-validation estimator is</p>
+<p><span class="math display">\[
+\boxed{
+\widehat{\mathrm{CV}}_K
+=\sum_{k=1}^K\frac{n_k}{n}L_k
+=\frac1n\sum_{k=1}^K\sum_{i\in I_k}
+(Y_i-\widehat g^{(-k)}(X_i))^2.
+}
+\]</span></p>
+<p>If all folds have equal size <span class="math inline">\(n/K\)</span>, this simplifies to</p>
+<p><span class="math display">\[
+\widehat{\mathrm{CV}}_K=\frac1K\sum_{k=1}^K L_k.
+\]</span></p>
+<p>For unequal fold sizes, the weighted version gives every observation the same weight.</p>
+</div>
+</div>
+<p>In particular, LOOCV is <span class="math inline">\(K\)</span>-fold CV with <span class="math inline">\(K=n\)</span>.</p>
+<p>For equal-sized folds, each model is fitted using <span class="math inline">\(t=n(1-1/K)\)</span> observations. With the same argument as before,</p>
+<p><span class="math display">\[
+\boxed{\mathbb E[\widehat{\mathrm{CV}}_K]=R_{n(1-1/K)}.}
+\]</span></p>
+<p>For unequal fold sizes, the expectation is <span class="math inline">\(\sum_{k=1}^K(n_k/n)R_{n-n_k}\)</span>.</p>
+<p>In practice, <span class="math inline">\(K=5\)</span> and <span class="math inline">\(K=10\)</span> are common choices. For example, with <span class="math inline">\(K=10\)</span>, we perform only ten fits and each uses approximately 90% of our observations.</p>
+<section id="example-10-fold-cv-for-the-auto-data-set" class="level3" data-number="2.3.1">
+<h3 data-number="2.3.1" class="anchored" data-anchor-id="example-10-fold-cv-for-the-auto-data-set"><span class="header-section-number">2.3.1</span> Example: 10-fold CV for the Auto data set</h3>
+<p>We implement the algorithm explicitly. In particular, we use the <strong>same folds for all polynomial degrees</strong> so that differences in the CV errors are not attributable to different partitions.</p>
+<div id="ba40825e" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> kfold_errors(K, rng):</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    folds <span class="op">=</span> np.array_split(rng.permutation(n), K)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    errors <span class="op">=</span> np.zeros((K, <span class="bu">len</span>(degrees)))</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> k, valid <span class="kw">in</span> <span class="bu">enumerate</span>(folds):</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>        train <span class="op">=</span> np.concatenate([folds[j] <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(K) <span class="cf">if</span> j <span class="op">!=</span> k])</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>        errors[k] <span class="op">=</span> validation_errors(train, valid)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Weight each fold by its number of observations.</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.average(errors, axis<span class="op">=</span><span class="dv">0</span>,</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>                      weights<span class="op">=</span>[<span class="bu">len</span>(fold) <span class="cf">for</span> fold <span class="kw">in</span> folds])</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>cv10_errors <span class="op">=</span> kfold_errors(<span class="dv">10</span>, rng)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({<span class="st">"Degree"</span>: degrees,</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>              <span class="st">"LOOCV MSE"</span>: loo_errors,</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>              <span class="st">"10-fold CV MSE"</span>: cv10_errors}).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="8">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Degree</th>
+<th data-quarto-table-cell-role="th">LOOCV MSE</th>
+<th data-quarto-table-cell-role="th">10-fold CV MSE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>1</td>
+<td>24.232</td>
+<td>24.194</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>2</td>
+<td>19.248</td>
+<td>19.328</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>3</td>
+<td>19.335</td>
+<td>19.466</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>4</td>
+<td>19.424</td>
+<td>19.540</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>5</td>
+<td>19.033</td>
+<td>19.226</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>6</td>
+<td>18.979</td>
+<td>19.201</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>7</td>
+<td>18.833</td>
+<td>19.032</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>8</td>
+<td>18.961</td>
+<td>19.173</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>9</td>
+<td>19.069</td>
+<td>19.334</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9</th>
+<td>10</td>
+<td>19.491</td>
+<td>19.643</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>As with the validation set approach, we may repeat the procedure for several randomly generated partitions.</p>
+<div id="cell-fig-auto-cv" class="cell" data-fig-height="4" data-fig-width="10" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">4</span>), sharey<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].plot(degrees, loo_errors, <span class="st">"o-"</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_title(<span class="st">"LOOCV"</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].plot(degrees, cv10_errors, <span class="st">"o-"</span>, alpha<span class="op">=</span><span class="fl">0.6</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">9</span>):</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    axes[<span class="dv">1</span>].plot(degrees, kfold_errors(<span class="dv">10</span>, rng), <span class="st">"o-"</span>, alpha<span class="op">=</span><span class="fl">0.55</span>)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_title(<span class="st">"10-fold CV (ten partitions)"</span>)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax <span class="kw">in</span> axes:</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    ax.<span class="bu">set</span>(xlabel<span class="op">=</span><span class="st">"Polynomial degree"</span>, ylabel<span class="op">=</span><span class="st">"Mean squared error"</span>,</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>           xticks<span class="op">=</span>degrees)</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="fig-auto-cv" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-auto-cv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="CH4_files/figure-html/fig-auto-cv-output-1.png" width="949" height="372" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-auto-cv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: LOOCV (left), and ten repetitions of ten-fold cross-validation on the same Auto data (right). A common vertical scale allows comparison of the curves.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The main improvement in predictive performance is typically obtained when including the quadratic term. Increasing the degree further need not improve prediction much. This provides an important motivation for <strong>model selection</strong>.</p>
+<p>The variation across partitions shown in the right panel is not the sampling variability of cross-validation across independent data sets: all these curves are based on exactly the same 392 observations.</p>
+<p>An important practical detail: any data-dependent preprocessing, such as estimating scaling parameters, imputing missing values, or selecting predictor variables, must itself be performed on the training observations in each fold. The validation observations may only be used to evaluate the resulting predictor.</p>
+</section>
+</section>
+<section id="theoretical-considerations-of-bias-variance-tradeoff" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="theoretical-considerations-of-bias-variance-tradeoff"><span class="header-section-number">2.4</span> Theoretical considerations of Bias Variance tradeoff</h2>
+<p>In Chapter 2, we studied the MSE of an estimator. We can now apply precisely this idea to the estimator <span class="math inline">\(\widehat{\mathrm{CV}}_K\)</span> itself. In this subsection the parameter we are interested in estimating is <span class="math inline">\(R_n\)</span>, the expected prediction error of a predictor fitted on <span class="math inline">\(n\)</span> observations.</p>
+<p>Assuming equal-sized folds and finite second moments of the CV estimator, we have</p>
+<p><span class="math display">\[
+\begin{aligned}
+\operatorname{MSE}(\widehat{\mathrm{CV}}_K;R_n)
+&amp;=\mathbb E[(\widehat{\mathrm{CV}}_K-R_n)^2]\\
+&amp;=\underbrace{(R_{n(1-1/K)}-R_n)^2}_{\text{Squared bias}}
++\underbrace{\operatorname{Var}(\widehat{\mathrm{CV}}_K)}_{\text{Variance}}.
+\end{aligned}
+\]</span></p>
+<p><strong>Important:</strong> This is the bias–variance decomposition of an <em>estimator of prediction error</em>, not the bias–variance decomposition of the prediction function itself.</p>
+<section id="bias-how-many-observations-are-used-for-training" class="level3" data-number="2.4.1">
+<h3 data-number="2.4.1" class="anchored" data-anchor-id="bias-how-many-observations-are-used-for-training"><span class="header-section-number">2.4.1</span> Bias: How many observations are used for training?</h3>
+<p>To demonstrate how the bias of <span class="math inline">\(K\)</span>-fold cross-validation depends on <span class="math inline">\(K\)</span>, we consider the classical linear regression model</p>
+<p><span class="math display">\[
+Y_i=X_i^\top\beta+\varepsilon_i,
+\qquad
+\mathbb E[\varepsilon_i\mid X_i]=0,
+\qquad
+\operatorname{Var}(\varepsilon_i\mid X_i)=\sigma^2,
+\]</span></p>
+<p>where the observation pairs are i.i.d. and <span class="math inline">\(X_i=(1,X_{i1},\ldots,X_{ip})^\top\)</span>.</p>
+<p>Suppose we estimate <span class="math inline">\(\beta\)</span> by OLS using <span class="math inline">\(t\)</span> training observations. We denote the corresponding design matrix by <span class="math inline">\(\mathbf X_t\)</span>. Recall from Chapter 3 that</p>
+<p><span class="math display">\[
+\mathbb E[\widehat\beta\mid\mathbf X_t]=\beta
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\operatorname{Var}(\widehat\beta\mid\mathbf X_t)
+=\sigma^2(\mathbf X_t^\top\mathbf X_t)^{-1}.
+\]</span></p>
+<p>For a new, independent observation <span class="math inline">\((X_0,Y_0)\)</span>, the prediction error is</p>
+<p><span class="math display">\[
+\begin{aligned}
+Y_0-\widehat g_t(X_0)
+&amp;=X_0^\top\beta+\varepsilon_0-X_0^\top\widehat\beta\\
+&amp;=\varepsilon_0+X_0^\top(\beta-\widehat\beta).
+\end{aligned}
+\]</span></p>
+<p>Since the new observation is independent of the training sample, the cross-term vanishes when taking expectations. Moreover, the conditional unbiasedness of the OLS estimator implies</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\mathbb E[(Y_0-\widehat g_t(X_0))^2
+\mid\mathbf X_t,X_0]\\
+&amp;=\sigma^2+
+X_0^\top\operatorname{Var}(\widehat\beta\mid\mathbf X_t)X_0\\
+&amp;=\sigma^2+
+\sigma^2X_0^\top(\mathbf X_t^\top\mathbf X_t)^{-1}X_0.
+\end{aligned}
+\]</span></p>
+<p>By the law of iterated expectations, we obtain the exact expression</p>
+<p><span class="math display">\[
+R_t=\sigma^2+
+\sigma^2\mathbb E\left[
+X_0^\top(\mathbf X_t^\top\mathbf X_t)^{-1}X_0
+\right].
+\]</span></p>
+<p>Calculating this expectation explicitly is generally difficult. However, we can use the law of large numbers from Chapter 1 to derive an asymptotic approximation.</p>
+<p>Define the population second-moment matrix</p>
+<p><span class="math display">\[
+\Sigma=\mathbb E[X_iX_i^\top],
+\]</span></p>
+<p>which we assume to be invertible. By applying the law of large numbers to each entry of the matrix, we obtain</p>
+<p><span class="math display">\[
+\frac{1}{t}\mathbf X_t^\top\mathbf X_t
+=\frac{1}{t}\sum_{i=1}^t X_iX_i^\top
+\xrightarrow{\mathbb P}\Sigma.
+\]</span></p>
+<p>Since matrix inversion is continuous at invertible matrices,</p>
+<p><span class="math display">\[
+\left(\frac{1}{t}\mathbf X_t^\top\mathbf X_t\right)^{-1}
+\xrightarrow{\mathbb P}\Sigma^{-1}.
+\]</span></p>
+<p>Now recall the identity</p>
+<p><span class="math display">\[
+x^\top A x=\operatorname{tr}(Axx^\top),
+\]</span></p>
+<p>where <span class="math inline">\(\operatorname{tr}(A)\)</span> denotes the sum of the diagonal elements of a square matrix.</p>
+<p>Using the independence of <span class="math inline">\(X_0\)</span> and <span class="math inline">\(\mathbf X_t\)</span>, we can rewrite the expected prediction error as</p>
+<p><span class="math display">\[
+\begin{aligned}
+R_t
+&amp;=\sigma^2+\frac{\sigma^2}{t}
+\mathbb E\left[
+\operatorname{tr}\left(
+\left(\frac{1}{t}\mathbf X_t^\top\mathbf X_t\right)^{-1}
+X_0X_0^\top
+\right)
+\right]\\
+&amp;=\sigma^2+\frac{\sigma^2}{t}
+\mathbb E\left[
+\operatorname{tr}\left(
+\left(\frac{1}{t}\mathbf X_t^\top\mathbf X_t\right)^{-1}
+\Sigma
+\right)
+\right].
+\end{aligned}
+\]</span></p>
+<p>The convergence established above implies that</p>
+<p><span class="math display">\[
+\operatorname{tr}\left(
+\left(\frac{1}{t}\mathbf X_t^\top\mathbf X_t\right)^{-1}
+\Sigma
+\right)
+\xrightarrow{\mathbb P}
+\operatorname{tr}(\Sigma^{-1}\Sigma)
+=p+1.
+\]</span></p>
+<p>Under additional integrability conditions ensuring convergence of expectations, we therefore obtain, for fixed <span class="math inline">\(p\)</span>,</p>
+<p><span class="math display">\[
+\boxed{
+R_t=\sigma^2+\frac{(p+1)\sigma^2}{t}+o(t^{-1}).
+}
+\]</span></p>
+<p>The first term, <span class="math inline">\(\sigma^2\)</span>, represents the irreducible prediction error. The second term represents the additional prediction error due to estimating the <span class="math inline">\(p+1\)</span> regression coefficients.</p>
+<p>Recall that in equal-sized <span class="math inline">\(K\)</span>-fold cross-validation, each predictor is fitted using <span class="math inline">\(t=n(1-1/K)\)</span> observations. Consequently, for fixed <span class="math inline">\(K\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\operatorname{Bias}(\widehat{\mathrm{CV}}_K;R_n)
+&amp;=\mathbb E[\widehat{\mathrm{CV}}_K]-R_n\\
+&amp;=R_{n(1-1/K)}-R_n\\
+&amp;=\frac{(p+1)\sigma^2}{n(1-1/K)}
+-\frac{(p+1)\sigma^2}{n}
++o(n^{-1})\\
+&amp;=\boxed{
+\frac{(p+1)\sigma^2}{n(K-1)}+o(n^{-1}).
+}
+\end{aligned}
+\]</span></p>
+<p>Thus, under our assumptions, the leading term of the bias is</p>
+<ul>
+<li>decreasing in the number of folds <span class="math inline">\(K\)</span>;</li>
+<li>decreasing in the sample size <span class="math inline">\(n\)</span>;</li>
+<li>increasing in the number of regression coefficients <span class="math inline">\(p+1\)</span>.</li>
+</ul>
+<p>In particular, using only a fraction of the available observations for training can be especially problematic when estimating many regression coefficients.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="A technical remark">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A technical remark
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Convergence in probability does not, by itself, imply convergence of expectations. To obtain the asymptotic expansion above, we additionally assume that the squared norm of the inverse empirical second-moment matrix has uniformly bounded expectation for all sufficiently large training sample sizes. This is one sufficient condition; we do not investigate it further here.</p>
+</div>
+</div>
+</section>
+<section id="variance-how-does-the-number-of-folds-affect-estimation-uncertainty" class="level3" data-number="2.4.2">
+<h3 data-number="2.4.2" class="anchored" data-anchor-id="variance-how-does-the-number-of-folds-affect-estimation-uncertainty"><span class="header-section-number">2.4.2</span> Variance: How does the number of folds affect estimation uncertainty?</h3>
+<p>Unlike the bias, the variance of cross-validation is generally difficult to calculate explicitly.</p>
+<p>In the correctly specified classical linear regression model, for fixed <span class="math inline">\(p\)</span>, fixed <span class="math inline">\(K\)</span> and suitable moment and regularity conditions, it can be shown that</p>
+<p><span class="math display">\[
+\widehat{\mathrm{CV}}_K
+=\frac1n\sum_{i=1}^n\varepsilon_i^2+D_n,
+\qquad
+\mathbb E[D_n^2]=O(n^{-2}).
+\]</span></p>
+<p>Consequently, the leading asymptotic term of the variance is</p>
+<p><span class="math display">\[
+\boxed{
+\operatorname{Var}(\widehat{\mathrm{CV}}_K)
+=\frac{\operatorname{Var}(\varepsilon_i^2)}{n}
++o(n^{-1}).
+}
+\]</span></p>
+<p>In particular, under normally distributed errors,</p>
+<p><span class="math display">\[
+\boxed{
+\operatorname{Var}(\widehat{\mathrm{CV}}_K)
+=\frac{2\sigma^4}{n}+o(n^{-1}).
+}
+\]</span></p>
+<p>Interestingly, the leading term does not depend on <span class="math inline">\(K\)</span>. To understand how the variance depends on the number of folds, we therefore require a more detailed analysis.</p>
+<p>Various studies have shown that this dependence is strongly related to the underlying statistical model and the stability of the fitting procedure. In particular, the variance need not increase with the number of folds; see <a href="https://doi.org/10.1093/biomet/76.3.503">Burman (1989)</a> and <a href="https://doi.org/10.1214/09-SS054">Arlot and Celisse (2010, Section 5.2.2)</a>.</p>
+<section id="the-role-of-model-complexity" class="level4" data-number="2.4.2.1">
+<h4 data-number="2.4.2.1" class="anchored" data-anchor-id="the-role-of-model-complexity"><span class="header-section-number">2.4.2.1</span> The role of model complexity</h4>
+<p>The choice of <span class="math inline">\(K\)</span> becomes particularly relevant when the number of regression coefficients is large relative to the sample size.</p>
+<p>Recall that the training sample size within each fold is</p>
+<p><span class="math display">\[
+t=n\left(1-\frac1K\right).
+\]</span></p>
+<p>Thus, the ratio of the number of regression coefficients to the effective training sample size is</p>
+<p><span class="math display">\[
+\boxed{
+\frac{p+1}{t}
+=\frac{p+1}{n}\frac{K}{K-1}.
+}
+\]</span></p>
+<p>For small <span class="math inline">\(K\)</span>, this ratio can become substantially larger than <span class="math inline">\((p+1)/n\)</span>. Consequently, OLS estimation may become unstable or even impossible due to a lack of full column rank.</p>
+<p>In high-dimensional regression, prediction risk can increase dramatically as the ratio of the number of predictors to the training sample size approaches one; see <a href="https://doi.org/10.1214/21-AOS2133">Hastie et al.&nbsp;(2022)</a>.</p>
+<p>Our previous asymptotic results, which assume fixed <span class="math inline">\(p\)</span>, do not directly apply in this setting.</p>
+<p>Overall, there is no universally optimal choice of <span class="math inline">\(K\)</span>. Five-fold and ten-fold cross-validation are common practical choices, but the appropriate number of folds depends on the sample size, model complexity, stability of the fitting procedure and computational cost.</p>
+</section>
+</section>
+</section>
+</section>
+<section id="model-selection" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> <strong>Model Selection</strong></h1>
+</section>
+<section id="coding-lab-exercise" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> <strong>Coding Lab exercise</strong></h1>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
