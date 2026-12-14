@@ -1309,7 +1309,7 @@ R_n=\mathbb E[R(\widehat g_n)]
 <section id="idea-of-cross-validation-ctn.-3" class="slide level2 center">
 <h2>Idea of Cross-Validation (ctn.)</h2>
 <h3 id="example-the-auto-data-set-ctn.-2">Example: The Auto data set (ctn.)</h3>
-<div id="22113378" class="cell" data-execution_count="2">
+<div id="ac465ce2" class="cell" data-execution_count="2">
 <details open class="code-fold">
 <summary>Python code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href aria-label="1"></a>url <span class="op">=</span> <span class="st">&quot;https://raw.githubusercontent.com/intro-stat-learning/ISLP_labs/main/Auto.csv&quot;</span></span>
@@ -1322,7 +1322,7 @@ R_n=\mathbb E[R(\widehat g_n)]
 <div class="cell-output cell-output-stdout">
 <pre><code>(392, 9)</code></pre>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="2">
 <div>
 <style scoped>
 .dataframe tbody tr th:only-of-type {
@@ -1574,7 +1574,7 @@ Figure 1: Fuel economy versus horsepower in the Auto data set, with least squar
 <section id="validation-set-approach-ctn.-4" class="slide level2 center">
 <h2>Validation set approach (ctn.)</h2>
 <h3 id="example-randomly-splitting-the-auto-data-set-ctn.">Example: Randomly splitting the Auto data set (ctn.)</h3>
-<div id="82f7c5f6" class="cell" data-execution_count="4">
+<div id="d5b99bcd" class="cell" data-execution_count="4">
 <details open class="code-fold">
 <summary>Python code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href aria-label="1"></a>degrees <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">11</span>)</span>
@@ -1594,7 +1594,7 @@ Figure 1: Fuel economy versus horsepower in the Auto data set, with least squar
 <span id="cb4-15"><a href aria-label="15"></a>pd.DataFrame({<span class="st">&quot;Degree&quot;</span>: degrees,</span>
 <span id="cb4-16"><a href aria-label="16"></a>              <span class="st">&quot;Validation MSE&quot;</span>: val_errors}).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="6">
+<div class="cell-output cell-output-display" data-execution_count="4">
 <div>
 <style scoped>
 .dataframe tbody tr th:only-of-type {
@@ -1847,7 +1847,7 @@ e_i
 <section id="loocv-ctn.-5" class="slide level2 center">
 <h2>LOOCV (ctn.)</h2>
 <h3 id="example-loocv-for-the-auto-data-set">Example: LOOCV for the Auto data set</h3>
-<div id="4c01de85" class="cell" data-execution_count="6">
+<div id="2d82a9d3" class="cell" data-execution_count="6">
 <details open class="code-fold">
 <summary>Python code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href aria-label="1"></a><span class="kw">def</span> loocv_ols(x, y, d):</span>
@@ -1865,7 +1865,7 @@ e_i
 <span id="cb6-13"><a href aria-label="13"></a></span>
 <span id="cb6-14"><a href aria-label="14"></a>pd.DataFrame({<span class="st">&quot;Degree&quot;</span>: degrees, <span class="st">&quot;LOOCV MSE&quot;</span>: loo_errors}).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="8">
+<div class="cell-output cell-output-display" data-execution_count="6">
 <div>
 <style scoped>
 .dataframe tbody tr th:only-of-type {
@@ -2022,7 +2022,7 @@ L_k=\frac{1}{n_k}\sum_{i\in I_k}(Y_i-\widehat g^{(-k)}(X_i))^2
 <section id="k-fold-cv-ctn.-3" class="slide level2 center">
 <h2>K-fold CV (ctn.)</h2>
 <h3 id="example-10-fold-cv-for-the-auto-data-set-ctn.">Example: 10-fold CV for the Auto data set (ctn.)</h3>
-<div id="65500597" class="cell" data-execution_count="8">
+<div id="ee67ea4a" class="cell" data-execution_count="8">
 <details open class="code-fold">
 <summary>Python code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href aria-label="1"></a><span class="kw">def</span> kfold_errors(K, rng):</span>
@@ -2042,7 +2042,7 @@ L_k=\frac{1}{n_k}\sum_{i\in I_k}(Y_i-\widehat g^{(-k)}(X_i))^2
 <span id="cb7-15"><a href aria-label="15"></a>              <span class="st">&quot;LOOCV MSE&quot;</span>: loo_errors,</span>
 <span id="cb7-16"><a href aria-label="16"></a>              <span class="st">&quot;10-fold CV MSE&quot;</span>: cv10_errors}).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="10">
+<div class="cell-output cell-output-display" data-execution_count="8">
 <div>
 <style scoped>
 .dataframe tbody tr th:only-of-type {
@@ -2448,11 +2448,1251 @@ t=n\left(1-\frac1K\right).
 <p>Our previous asymptotic results, which assume fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>, do not directly apply in this setting.</p>
 <p>Overall, there is no universally optimal choice of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>. Five-fold and ten-fold cross-validation are common practical choices, but the appropriate number of folds depends on the sample size, model complexity, stability of the fitting procedure and computational cost.</p>
 </section></section>
+<section>
 <section id="model-selection" class="title-slide slide level1 center">
 <h1>Model Selection</h1>
 
 </section>
+<section id="model-selection-1" class="slide level2 center">
+<h2>Model Selection</h2>
+<p>So far, we have used cross-validation to estimate the prediction error of a given fitting procedure. For the Auto data, however, we have already encountered a further question: should we use a linear, a quadratic, or a more flexible polynomial regression to predict fuel economy? More generally, which explanatory variables should enter the regression, and how should we estimate their coefficients?</p>
+<p>Recall from Chapter 3 that adding regressors cannot increase the residual sum of squares. But estimating additional coefficients may increase the prediction error on new observations. In this section, our primary objective is therefore <strong>prediction</strong>, rather than finding statistically significant individual coefficients.</p>
+</section>
+<section id="model-selection-ctn." class="slide level2 center">
+<h2>Model Selection (ctn.)</h2>
+<p>Following ISLP, Chapter 6, we consider three ways of controlling the flexibility of a linear regression:</p>
+<ul>
+<li>select a subset of the available predictors;</li>
+<li>shrink the estimated coefficients by regularization;</li>
+<li>replace the original predictors by a smaller number of linear combinations.</li>
+</ul>
+<p>In all three cases, we use cross-validation as our main tool for choosing the degree of model flexibility.</p>
+</section>
+<section id="model-selection-as-a-statistical-problem" class="slide level2 center">
+<h2>Model selection as a statistical problem</h2>
+<p>Suppose we have a family of candidate prediction procedures indexed by a model specification <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∈</mo><mi mathvariant="script">𝒜</mi></mrow><annotation encoding="application/x-tex">a\in\mathcal A</annotation></semantics></math>. For example, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> might describe the degree of a polynomial, the subset of regressors included in a linear model, or the value of a regularization parameter.</p>
+<p>Using the notation from the previous section, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>g</mi><mo accent="true">̂</mo></mover><mrow><mi>n</mi><mo>,</mo><mi>a</mi></mrow></msub><annotation encoding="application/x-tex">\widehat g_{n,a}</annotation></semantics></math> denote the predictor fitted on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> observations using specification <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>. The expected prediction error of that procedure is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mn>0</mn></msub><mo>−</mo><msub><mover><mi>g</mi><mo accent="true">̂</mo></mover><mrow><mi>n</mi><mo>,</mo><mi>a</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+R_n(a)=\mathbb E[(Y_0-\widehat g_{n,a}(X_0))^2].
+</annotation></semantics></math></p>
+<p>Ideally, we would choose</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>a</mi><mi>n</mi><mo>*</mo></msubsup><mo>∈</mo><munder><mrow><mrow><mi mathvariant="normal">arg</mi><mo>⁡</mo></mrow><mi mathvariant="normal">min</mi></mrow><mrow><mi>a</mi><mo>∈</mo><mi mathvariant="script">𝒜</mi></mrow></munder><mspace width="0.278em"></mspace><msub><mi>R</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+a_n^*\in\underset{a\in\mathcal A}{\arg\min}\;R_n(a).
+</annotation></semantics></math></p>
+</section>
+<section id="model-selection-as-a-statistical-problem-ctn." class="slide level2 center">
+<h2>Model selection as a statistical problem (ctn.)</h2>
+<p>Since the population distribution is unknown, we cannot calculate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">R_n(a)</annotation></semantics></math> directly. Instead, we estimate it by cross-validation and choose</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mover><mi>a</mi><mo accent="true">̂</mo></mover><mo>∈</mo><munder><mrow><mrow><mi mathvariant="normal">arg</mi><mo>⁡</mo></mrow><mi mathvariant="normal">min</mi></mrow><mrow><mi>a</mi><mo>∈</mo><mi mathvariant="script">𝒜</mi></mrow></munder><mspace width="0.278em"></mspace><msub><mover><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">V</mi></mrow><mo accent="true">̂</mo></mover><mi>K</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{
+\widehat a\in\underset{a\in\mathcal A}{\arg\min}\;
+\widehat{\mathrm{CV}}_K(a).
+}
+</annotation></semantics></math></p>
+<p>For a fixed specification and equal-sized folds, recall that <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mover><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">V</mi></mrow><mo accent="true">̂</mo></mover><mi>K</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><msub><mi>R</mi><mrow><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>K</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathbb E[\widehat{\mathrm{CV}}_K(a)]=R_{n(1-1/K)}(a)</annotation></semantics></math>, so that the estimate concerns a somewhat smaller training sample. The selected specification <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>a</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\widehat a</annotation></semantics></math> is itself random, since it depends on the observed data. After choosing it, we refit the corresponding predictor using all available observations.</p>
+</section>
+<section id="model-selection-as-a-statistical-problem-ctn.-1" class="slide level2 center">
+<h2>Model selection as a statistical problem (ctn.)</h2>
+<p><strong>Example: polynomial regression.</strong> In the previous section, we evaluated polynomial degrees <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">d=1,\ldots,10</annotation></semantics></math> for the regression of fuel economy on horsepower. Choosing the degree by ten-fold cross-validation is already an example of model selection.</p>
+<div id="10f4dbfa" class="cell" data-execution_count="10">
+<details open class="code-fold">
+<summary>Python code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href aria-label="1"></a>selected_degree <span class="op">=</span> degrees[np.argmin(cv10_errors)]</span>
+<span id="cb9-2"><a href aria-label="2"></a><span class="bu">print</span>(<span class="st">&quot;Polynomial degree selected by CV:&quot;</span>, selected_degree)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Polynomial degree selected by CV: 7</code></pre>
+</div>
+</div>
+<p>The degree selected in this way need not coincide with that obtained under another random partition. In particular, when several candidate models have very similar CV errors, a small difference between those estimates is not compelling evidence that one model predicts better than the others.</p>
+</section>
+<section id="model-selection-as-a-statistical-problem-ctn.-2" class="slide level2 center">
+<h2>Model selection as a statistical problem (ctn.)</h2>
+<div title="Model selection versus model assessment">
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Model selection versus model assessment</strong></p>
+</div>
+<div class="callout-content">
+<p>We must distinguish the CV error used to <strong>choose</strong> a model from an independent estimate of the prediction error of the <strong>selected</strong> model.</p>
+<p>For example, if the set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒜</mi><annotation encoding="application/x-tex">\mathcal A</annotation></semantics></math> is finite, then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><munder><mi mathvariant="normal">min</mi><mrow><mi>a</mi><mo>∈</mo><mi mathvariant="script">𝒜</mi></mrow></munder><msub><mover><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">V</mi></mrow><mo accent="true">̂</mo></mover><mi>K</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow><mo>≤</mo><munder><mi mathvariant="normal">min</mi><mrow><mi>a</mi><mo>∈</mo><mi mathvariant="script">𝒜</mi></mrow></munder><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mover><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">V</mi></mrow><mo accent="true">̂</mo></mover><mi>K</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathbb E\left[\min_{a\in\mathcal A}
+\widehat{\mathrm{CV}}_K(a)\right]
+\leq
+\min_{a\in\mathcal A}
+\mathbb E[\widehat{\mathrm{CV}}_K(a)].
+</annotation></semantics></math></p>
+<p>This follows because the minimum of the realized CV errors is no larger than any individual CV error. The inequality illustrates the optimism that can result from selecting the smallest of many noisy estimates; it does not imply that this minimum must underestimate the full-sample risk.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="subset-selection" class="slide level2 center">
+<h2>Subset selection</h2>
+<p>Return to our multiple linear regression notation from Chapter 3,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>i</mi></msub><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>p</mi></munderover><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>β</mi><mi>j</mi></msub><mo>+</mo><msub><mi>ε</mi><mi>i</mi></msub><mo>=</mo><msubsup><mi>X</mi><mi>i</mi><mi>⊤</mi></msubsup><mi>β</mi><mo>+</mo><msub><mi>ε</mi><mi>i</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">
+Y_i=\beta_0+\sum_{j=1}^p X_{ij}\beta_j+\varepsilon_i
+=X_i^\top\beta+\varepsilon_i,
+</annotation></semantics></math></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><msub><mi>X</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>p</mi></mrow></msub><msup><mo stretchy="false" form="postfix">)</mo><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">X_i=(1,X_{i1},\ldots,X_{ip})^\top</annotation></semantics></math>. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>⊆</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>p</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">S\subseteq\{1,\ldots,p\}</annotation></semantics></math> denote a subset of the available predictor indices. The corresponding restricted regression model has the form</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>S</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi>S</mi></mrow></munder><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>β</mi><mi>j</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+g_S(X_i)=\beta_0+\sum_{j\in S}X_{ij}\beta_j.
+</annotation></semantics></math></p>
+<p>All coefficients with indices outside <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> are set to zero. The intercept is always included.</p>
+</section>
+<section id="subset-selection-ctn." class="slide level2 center">
+<h2>Subset selection (ctn.)</h2>
+<p>Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>g</mi><mo accent="true">̂</mo></mover><mrow><mi>n</mi><mo>,</mo><mi>S</mi></mrow></msub><annotation encoding="application/x-tex">\widehat g_{n,S}</annotation></semantics></math> for the corresponding OLS predictor and</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">RSS</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>Y</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>g</mi><mo accent="true">̂</mo></mover><mrow><mi>n</mi><mo>,</mo><mi>S</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\operatorname{RSS}(S)=\sum_{i=1}^n
+\big(Y_i-\widehat g_{n,S}(X_i)\big)^2.
+</annotation></semantics></math></p>
+<p>There are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>p</mi><mi>s</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\binom ps</annotation></semantics></math> possible subsets containing exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> predictors. In total, we have</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>s</mi><mo>=</mo><mn>0</mn></mrow><mi>p</mi></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>p</mi><mi>s</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mn>2</mn><mi>p</mi></msup></mrow><annotation encoding="application/x-tex">
+\sum_{s=0}^p\binom ps=2^p
+</annotation></semantics></math></p>
+<p>possible models, including the intercept-only model <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">S=\varnothing</annotation></semantics></math>.</p>
+</section>
+<section id="subset-selection-ctn.-1" class="slide level2 center">
+<h2>Subset selection (ctn.)</h2>
+<h3 id="best-subset-selection">Best subset selection</h3>
+<p>Best subset selection proceeds in two stages:</p>
+<ol type="1">
+<li>For each model size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">s=0,\ldots,p</annotation></semantics></math>, find the subset having the smallest training RSS,</li>
+</ol>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>S</mi><mo accent="true">̂</mo></mover><mi>s</mi></msub><mo>∈</mo><munder><mrow><mrow><mi mathvariant="normal">arg</mi><mo>⁡</mo></mrow><mi mathvariant="normal">min</mi></mrow><mrow><mi>S</mi><mo>:</mo><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>s</mi></mrow></munder><mspace width="0.278em"></mspace><mrow><mi mathvariant="normal">RSS</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\widehat S_s\in\underset{S:\,|S|=s}{\arg\min}\;
+\operatorname{RSS}(S).
+</annotation></semantics></math></p>
+<ol start="2" type="1">
+<li>Use cross-validation to choose the model size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>. Refit the best subset of the selected size on the full sample.</li>
+</ol>
+<p>The first stage alone cannot determine the appropriate size, since</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">RSS</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>S</mi><mo accent="true">̂</mo></mover><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mrow><mi mathvariant="normal">RSS</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>S</mi><mo accent="true">̂</mo></mover><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\operatorname{RSS}(\widehat S_{s+1})
+\leq\operatorname{RSS}(\widehat S_s).
+</annotation></semantics></math></p>
+<p>Indeed, the unrestricted model is always at least as good in terms of training RSS. Importantly, the best subset of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> need not be contained in the best subset of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s+1</annotation></semantics></math>.</p>
+<p>The main disadvantage of best subset selection is computational: e.g. for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">p=30</annotation></semantics></math>, there are already <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>30</mn></msup><mo>=</mo><mn>1</mn><mo>,</mo><mn>073</mn><mo>,</mo><mn>741</mn><mo>,</mo><mn>824</mn></mrow><annotation encoding="application/x-tex">2^{30}=1,073,741,824</annotation></semantics></math> possible models.</p>
+</section>
+<section id="subset-selection-ctn.-2" class="slide level2 center">
+<h2>Subset selection (ctn.)</h2>
+<h3 id="forward-and-backward-stepwise-selection">Forward and backward stepwise selection</h3>
+<p>Instead of examining all subsets, we can construct a sequence of nested models.</p>
+<p><strong>Forward selection.</strong> Begin with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>S</mi><mo accent="true">̂</mo></mover><mn>0</mn></msub><mo>=</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">\widehat S_0=\varnothing</annotation></semantics></math>. At step <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>, add the variable which gives the largest improvement in training RSS:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msup><mi>j</mi><mo>*</mo></msup></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>∈</mo><munder><mrow><mrow><mi mathvariant="normal">arg</mi><mo>⁡</mo></mrow><mi mathvariant="normal">min</mi></mrow><mrow><mi>j</mi><mo>∉</mo><msub><mover><mi>S</mi><mo accent="true">̂</mo></mover><mrow><mi>s</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></munder><mrow><mi mathvariant="normal">RSS</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>S</mi><mo accent="true">̂</mo></mover><mrow><mi>s</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>j</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mover><mi>S</mi><mo accent="true">̂</mo></mover><mi>s</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msub><mover><mi>S</mi><mo accent="true">̂</mo></mover><mrow><mi>s</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><msup><mi>j</mi><mo>*</mo></msup><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+j^*&amp;\in\underset{j\notin\widehat S_{s-1}}{\arg\min}
+\operatorname{RSS}(\widehat S_{s-1}\cup\{j\}),\\
+\widehat S_s&amp;=\widehat S_{s-1}\cup\{j^*\}.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>Continue until all predictors have been included.</p>
+</section>
+<section id="subset-selection-ctn.-3" class="slide level2 center">
+<h2>Subset selection (ctn.)</h2>
+<h3 id="forward-and-backward-stepwise-selection-ctn.">Forward and backward stepwise selection (ctn.)</h3>
+<p><strong>Backward selection.</strong> Begin with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>S</mi><mo accent="true">̂</mo></mover><mi>p</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>p</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\widehat S_p=\{1,\ldots,p\}</annotation></semantics></math>. At each step, remove the variable whose exclusion leads to the smallest training RSS among all one-variable deletions:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msup><mi>j</mi><mo>*</mo></msup></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>∈</mo><munder><mrow><mrow><mi mathvariant="normal">arg</mi><mo>⁡</mo></mrow><mi mathvariant="normal">min</mi></mrow><mrow><mi>j</mi><mo>∈</mo><msub><mover><mi>S</mi><mo accent="true">̂</mo></mover><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow></munder><mrow><mi mathvariant="normal">RSS</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>S</mi><mo accent="true">̂</mo></mover><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mi>j</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mover><mi>S</mi><mo accent="true">̂</mo></mover><mi>s</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msub><mover><mi>S</mi><mo accent="true">̂</mo></mover><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>\</mo><mo stretchy="false" form="prefix">{</mo><msup><mi>j</mi><mo>*</mo></msup><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+j^*&amp;\in\underset{j\in\widehat S_{s+1}}{\arg\min}
+\operatorname{RSS}(\widehat S_{s+1}\setminus\{j\}),\\
+\widehat S_s&amp;=\widehat S_{s+1}\setminus\{j^*\}.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>Backward selection requires that the full OLS model can initially be fitted (in our setting, full column rank and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&gt;</mo><mi>p</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n&gt;p+1</annotation></semantics></math>).</p>
+</section>
+<section id="subset-selection-ctn.-4" class="slide level2 center">
+<h2>Subset selection (ctn.)</h2>
+<h3 id="forward-and-backward-stepwise-selection-ctn.-1">Forward and backward stepwise selection (ctn.)</h3>
+<p>Both algorithms require at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>p</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>⋯</mi><mo>+</mo><mn>1</mn><mo>=</mo><mn>1</mn><mo>+</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1+p+(p-1)+\cdots+1=1+p(p+1)/2</annotation></semantics></math> candidate fits along a complete path, rather than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>p</mi></msup><annotation encoding="application/x-tex">2^p</annotation></semantics></math>. They are greedy search procedures, however, and need not find the best subset of a given size. In both cases, the final size remains to be chosen.</p>
+</section>
+<section id="subset-selection-ctn.-5" class="slide level2 center">
+<h2>Subset selection (ctn.)</h2>
+<h3 id="example-predicting-fuel-economy-using-several-variables">Example: Predicting fuel economy using several variables</h3>
+<p>We continue using the Auto data set already loaded above. To keep the example simple, consider six quantitative predictors: <code>cylinders</code>, <code>displacement</code>, <code>horsepower</code>, <code>weight</code>, <code>acceleration</code> and <code>year</code>. The latter is treated as a numerical predictor representing the model year. We omit the categorical variable <code>origin</code> and the vehicle identifier <code>name</code>. Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">p=6</annotation></semantics></math> and best subset selection requires examining just <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>6</mn></msup><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">2^6=64</annotation></semantics></math> models.</p>
+</section>
+<section id="subset-selection-ctn.-6" class="slide level2 center">
+<h2>Subset selection (ctn.)</h2>
+<h3 id="example-predicting-fuel-economy-using-several-variables-ctn.">Example: Predicting fuel economy using several variables (ctn.)</h3>
+<div id="auto-subset-design" class="cell" data-execution_count="11">
+<details open class="code-fold">
+<summary>Python code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href aria-label="1"></a><span class="im">from</span> itertools <span class="im">import</span> combinations</span>
+<span id="cb11-2"><a href aria-label="2"></a></span>
+<span id="cb11-3"><a href aria-label="3"></a>predictor_names <span class="op">=</span> [<span class="st">&quot;cylinders&quot;</span>, <span class="st">&quot;displacement&quot;</span>, <span class="st">&quot;horsepower&quot;</span>,</span>
+<span id="cb11-4"><a href aria-label="4"></a>                   <span class="st">&quot;weight&quot;</span>, <span class="st">&quot;acceleration&quot;</span>, <span class="st">&quot;year&quot;</span>]</span>
+<span id="cb11-5"><a href aria-label="5"></a></span>
+<span id="cb11-6"><a href aria-label="6"></a><span class="co"># Keep the already loaded Auto data unmodified.</span></span>
+<span id="cb11-7"><a href aria-label="7"></a>X_auto <span class="op">=</span> Auto[predictor_names].to_numpy(dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb11-8"><a href aria-label="8"></a>y_auto <span class="op">=</span> Auto[<span class="st">&quot;mpg&quot;</span>].to_numpy(dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb11-9"><a href aria-label="9"></a>n_auto, p_auto <span class="op">=</span> X_auto.shape</span>
+<span id="cb11-10"><a href aria-label="10"></a></span>
+<span id="cb11-11"><a href aria-label="11"></a><span class="co"># All three procedures use the same OLS fitting criterion.</span></span>
+<span id="cb11-12"><a href aria-label="12"></a><span class="kw">def</span> subset_design(X, S):</span>
+<span id="cb11-13"><a href aria-label="13"></a>    <span class="cf">return</span> np.column_stack((np.ones(<span class="bu">len</span>(X)), X[:, <span class="bu">list</span>(S)]))</span>
+<span id="cb11-14"><a href aria-label="14"></a></span>
+<span id="cb11-15"><a href aria-label="15"></a><span class="kw">def</span> fit_subset(X, y, S):</span>
+<span id="cb11-16"><a href aria-label="16"></a>    <span class="cf">return</span> np.linalg.lstsq(subset_design(X, S), y, rcond<span class="op">=</span><span class="va">None</span>)[<span class="dv">0</span>]</span>
+<span id="cb11-17"><a href aria-label="17"></a></span>
+<span id="cb11-18"><a href aria-label="18"></a><span class="kw">def</span> rss_subset(X, y, S):</span>
+<span id="cb11-19"><a href aria-label="19"></a>    beta <span class="op">=</span> fit_subset(X, y, S)</span>
+<span id="cb11-20"><a href aria-label="20"></a>    <span class="cf">return</span> np.<span class="bu">sum</span>((y <span class="op">-</span> subset_design(X, S) <span class="op">@</span> beta)<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb11-21"><a href aria-label="21"></a></span>
+<span id="cb11-22"><a href aria-label="22"></a><span class="kw">def</span> subset_path(X, y, method<span class="op">=</span><span class="st">&quot;best&quot;</span>):</span>
+<span id="cb11-23"><a href aria-label="23"></a>    p <span class="op">=</span> X.shape[<span class="dv">1</span>]</span>
+<span id="cb11-24"><a href aria-label="24"></a></span>
+<span id="cb11-25"><a href aria-label="25"></a>    <span class="cf">if</span> method <span class="op">==</span> <span class="st">&quot;best&quot;</span>:</span>
+<span id="cb11-26"><a href aria-label="26"></a>        <span class="cf">return</span> [<span class="bu">min</span>(combinations(<span class="bu">range</span>(p), s),</span>
+<span id="cb11-27"><a href aria-label="27"></a>                    key<span class="op">=</span><span class="kw">lambda</span> S: rss_subset(X, y, S))</span>
+<span id="cb11-28"><a href aria-label="28"></a>                <span class="cf">for</span> s <span class="kw">in</span> <span class="bu">range</span>(p <span class="op">+</span> <span class="dv">1</span>)]</span>
+<span id="cb11-29"><a href aria-label="29"></a></span>
+<span id="cb11-30"><a href aria-label="30"></a>    <span class="cf">if</span> method <span class="op">==</span> <span class="st">&quot;forward&quot;</span>:</span>
+<span id="cb11-31"><a href aria-label="31"></a>        path <span class="op">=</span> [()]</span>
+<span id="cb11-32"><a href aria-label="32"></a>        <span class="cf">for</span> s <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, p <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb11-33"><a href aria-label="33"></a>            S <span class="op">=</span> path[<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb11-34"><a href aria-label="34"></a>            candidates <span class="op">=</span> [<span class="bu">tuple</span>(<span class="bu">sorted</span>(S <span class="op">+</span> (j,)))</span>
+<span id="cb11-35"><a href aria-label="35"></a>                          <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(p) <span class="cf">if</span> j <span class="kw">not</span> <span class="kw">in</span> S]</span>
+<span id="cb11-36"><a href aria-label="36"></a>            path.append(<span class="bu">min</span>(candidates,</span>
+<span id="cb11-37"><a href aria-label="37"></a>                            key<span class="op">=</span><span class="kw">lambda</span> S: rss_subset(X, y, S)))</span>
+<span id="cb11-38"><a href aria-label="38"></a>        <span class="cf">return</span> path</span>
+<span id="cb11-39"><a href aria-label="39"></a></span>
+<span id="cb11-40"><a href aria-label="40"></a>    <span class="cf">if</span> method <span class="op">==</span> <span class="st">&quot;backward&quot;</span>:</span>
+<span id="cb11-41"><a href aria-label="41"></a>        path <span class="op">=</span> [<span class="bu">tuple</span>(<span class="bu">range</span>(p))]</span>
+<span id="cb11-42"><a href aria-label="42"></a>        <span class="cf">for</span> s <span class="kw">in</span> <span class="bu">range</span>(p <span class="op">-</span> <span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>):</span>
+<span id="cb11-43"><a href aria-label="43"></a>            S <span class="op">=</span> path[<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb11-44"><a href aria-label="44"></a>            candidates <span class="op">=</span> [<span class="bu">tuple</span>(j <span class="cf">for</span> j <span class="kw">in</span> S <span class="cf">if</span> j <span class="op">!=</span> removed)</span>
+<span id="cb11-45"><a href aria-label="45"></a>                          <span class="cf">for</span> removed <span class="kw">in</span> S]</span>
+<span id="cb11-46"><a href aria-label="46"></a>            path.append(<span class="bu">min</span>(candidates,</span>
+<span id="cb11-47"><a href aria-label="47"></a>                            key<span class="op">=</span><span class="kw">lambda</span> S: rss_subset(X, y, S)))</span>
+<span id="cb11-48"><a href aria-label="48"></a>        <span class="cf">return</span> path[::<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb11-49"><a href aria-label="49"></a></span>
+<span id="cb11-50"><a href aria-label="50"></a>    <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">&quot;Unknown selection method&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="subset-selection-ctn.-7" class="slide level2 center">
+<h2>Subset selection (ctn.)</h2>
+<h3 id="example-predicting-fuel-economy-using-several-variables-ctn.-1">Example: Predicting fuel economy using several variables (ctn.)</h3>
+<p>Let us first examine the subsets found by best subset selection on the full data.</p>
+<div id="9b23f2a8" class="cell" data-execution_count="12">
+<details open class="code-fold">
+<summary>Python code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href aria-label="1"></a>best_path <span class="op">=</span> subset_path(X_auto, y_auto, method<span class="op">=</span><span class="st">&quot;best&quot;</span>)</span>
+<span id="cb12-2"><a href aria-label="2"></a></span>
+<span id="cb12-3"><a href aria-label="3"></a>pd.DataFrame({</span>
+<span id="cb12-4"><a href aria-label="4"></a>    <span class="st">&quot;Number of predictors&quot;</span>: <span class="bu">range</span>(p_auto <span class="op">+</span> <span class="dv">1</span>),</span>
+<span id="cb12-5"><a href aria-label="5"></a>    <span class="st">&quot;Best subset&quot;</span>: [<span class="st">&quot;, &quot;</span>.join(predictor_names[j] <span class="cf">for</span> j <span class="kw">in</span> S)</span>
+<span id="cb12-6"><a href aria-label="6"></a>                    <span class="kw">or</span> <span class="st">&quot;Intercept only&quot;</span> <span class="cf">for</span> S <span class="kw">in</span> best_path],</span>
+<span id="cb12-7"><a href aria-label="7"></a>    <span class="st">&quot;Training MSE&quot;</span>: [rss_subset(X_auto, y_auto, S) <span class="op">/</span> n_auto</span>
+<span id="cb12-8"><a href aria-label="8"></a>                     <span class="cf">for</span> S <span class="kw">in</span> best_path]</span>
+<span id="cb12-9"><a href aria-label="9"></a>}).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="12">
+<div>
+<style scoped>
+.dataframe tbody tr th:only-of-type {
+vertical-align: middle;
+}
+.dataframe tbody tr th {
+vertical-align: top;
+}
+.dataframe thead th {
+text-align: right;
+}
+</style>
 
+<table class="dataframe caption-top" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Number of predictors</th>
+<th data-quarto-table-cell-role="th">Best subset</th>
+<th data-quarto-table-cell-role="th">Training MSE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>0</td>
+<td>Intercept only</td>
+<td>60.763</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>1</td>
+<td>weight</td>
+<td>18.677</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>2</td>
+<td>weight, year</td>
+<td>11.655</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>3</td>
+<td>weight, acceleration, year</td>
+<td>11.629</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>4</td>
+<td>displacement, weight, acceleration, year</td>
+<td>11.620</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>5</td>
+<td>cylinders, displacement, weight, acceleration,...</td>
+<td>11.590</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>6</td>
+<td>cylinders, displacement, horsepower, weight, a...</td>
+<td>11.590</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="subset-selection-ctn.-8" class="slide level2 center">
+<h2>Subset selection (ctn.)</h2>
+<h3 id="choosing-the-number-of-predictors-by-cross-validation">Choosing the number of predictors by cross-validation</h3>
+<p>There is an important subtlety here. If we first identify the best subset of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> using the complete data set and then simply cross-validate that subset, the validation observations have already influenced the choice of predictors.</p>
+<p>Instead, define the fitting procedure for a fixed size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> to include both the subset search and the OLS fit. For each fold <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mi>k</mi></msub><annotation encoding="application/x-tex">I_k</annotation></semantics></math>, we must recompute the subset <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mover><mi>S</mi><mo accent="true">̂</mo></mover><mi>s</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><annotation encoding="application/x-tex">\widehat S_s^{(-k)}</annotation></semantics></math> using only the training observations. We then assess the resulting predictor by</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mover><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">V</mi></mrow><mo accent="true">̂</mo></mover><mi>K</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><msub><mi>I</mi><mi>k</mi></msub></mrow></munder><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>Y</mi><mi>i</mi></msub><mo>−</mo><msubsup><mover><mi>g</mi><mo accent="true">̂</mo></mover><msubsup><mover><mi>S</mi><mo accent="true">̂</mo></mover><mi>s</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{
+\widehat{\mathrm{CV}}_K(s)
+=\frac1n\sum_{k=1}^K\sum_{i\in I_k}
+\left(Y_i-\widehat g_{\widehat S_s^{(-k)}}^{(-k)}(X_i)\right)^2.
+}
+</annotation></semantics></math></p>
+</section>
+<section id="subset-selection-ctn.-9" class="slide level2 center">
+<h2>Subset selection (ctn.)</h2>
+<h3 id="choosing-the-number-of-predictors-by-cross-validation-ctn.">Choosing the number of predictors by cross-validation (ctn.)</h3>
+<p>The subsets found in different folds may differ. This is intentional: we are evaluating the predictive performance of the <strong>selection procedure</strong> at a given size, rather than that of one prespecified subset of variables.</p>
+</section>
+<section id="subset-selection-ctn.-10" class="slide level2 center">
+<h2>Subset selection (ctn.)</h2>
+<h3 id="choosing-the-number-of-predictors-by-cross-validation-ctn.-1">Choosing the number of predictors by cross-validation (ctn.)</h3>
+<p>The same applies to forward and backward selection.</p>
+<div id="cell-fig-auto-subset-cv" class="cell" data-fig-height="4.2" data-fig-width="8" data-execution_count="13">
+<details open class="code-fold">
+<summary>Python code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href aria-label="1"></a><span class="co"># One partition will be used throughout the model-selection section.</span></span>
+<span id="cb13-2"><a href aria-label="2"></a>rng_select <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
+<span id="cb13-3"><a href aria-label="3"></a>K_select <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb13-4"><a href aria-label="4"></a>folds_select <span class="op">=</span> np.array_split(rng_select.permutation(n_auto), K_select)</span>
+<span id="cb13-5"><a href aria-label="5"></a></span>
+<span id="cb13-6"><a href aria-label="6"></a>splits_select <span class="op">=</span> [(np.concatenate([folds_select[j]</span>
+<span id="cb13-7"><a href aria-label="7"></a>                                  <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(K_select) <span class="cf">if</span> j <span class="op">!=</span> k]),</span>
+<span id="cb13-8"><a href aria-label="8"></a>                  valid)</span>
+<span id="cb13-9"><a href aria-label="9"></a>                 <span class="cf">for</span> k, valid <span class="kw">in</span> <span class="bu">enumerate</span>(folds_select)]</span>
+<span id="cb13-10"><a href aria-label="10"></a></span>
+<span id="cb13-11"><a href aria-label="11"></a>methods <span class="op">=</span> [<span class="st">&quot;best&quot;</span>, <span class="st">&quot;forward&quot;</span>, <span class="st">&quot;backward&quot;</span>]</span>
+<span id="cb13-12"><a href aria-label="12"></a>cv_subset <span class="op">=</span> {}</span>
+<span id="cb13-13"><a href aria-label="13"></a></span>
+<span id="cb13-14"><a href aria-label="14"></a><span class="cf">for</span> method <span class="kw">in</span> methods:</span>
+<span id="cb13-15"><a href aria-label="15"></a>    squared_errors <span class="op">=</span> np.zeros(p_auto <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb13-16"><a href aria-label="16"></a></span>
+<span id="cb13-17"><a href aria-label="17"></a>    <span class="cf">for</span> train_idx, valid_idx <span class="kw">in</span> splits_select:</span>
+<span id="cb13-18"><a href aria-label="18"></a>        X_tr, y_tr <span class="op">=</span> X_auto[train_idx], y_auto[train_idx]</span>
+<span id="cb13-19"><a href aria-label="19"></a>        X_va, y_va <span class="op">=</span> X_auto[valid_idx], y_auto[valid_idx]</span>
+<span id="cb13-20"><a href aria-label="20"></a></span>
+<span id="cb13-21"><a href aria-label="21"></a>        <span class="co"># The entire search is performed anew on the training data.</span></span>
+<span id="cb13-22"><a href aria-label="22"></a>        path <span class="op">=</span> subset_path(X_tr, y_tr, method)</span>
+<span id="cb13-23"><a href aria-label="23"></a></span>
+<span id="cb13-24"><a href aria-label="24"></a>        <span class="cf">for</span> s, S <span class="kw">in</span> <span class="bu">enumerate</span>(path):</span>
+<span id="cb13-25"><a href aria-label="25"></a>            beta <span class="op">=</span> fit_subset(X_tr, y_tr, S)</span>
+<span id="cb13-26"><a href aria-label="26"></a>            prediction <span class="op">=</span> subset_design(X_va, S) <span class="op">@</span> beta</span>
+<span id="cb13-27"><a href aria-label="27"></a>            squared_errors[s] <span class="op">+=</span> np.<span class="bu">sum</span>((y_va <span class="op">-</span> prediction)<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb13-28"><a href aria-label="28"></a></span>
+<span id="cb13-29"><a href aria-label="29"></a>    cv_subset[method] <span class="op">=</span> squared_errors <span class="op">/</span> n_auto</span>
+<span id="cb13-30"><a href aria-label="30"></a></span>
+<span id="cb13-31"><a href aria-label="31"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="fl">4.2</span>))</span>
+<span id="cb13-32"><a href aria-label="32"></a><span class="cf">for</span> method <span class="kw">in</span> methods:</span>
+<span id="cb13-33"><a href aria-label="33"></a>    ax.plot(<span class="bu">range</span>(p_auto <span class="op">+</span> <span class="dv">1</span>), cv_subset[method], <span class="st">&quot;o-&quot;</span>, label<span class="op">=</span>method)</span>
+<span id="cb13-34"><a href aria-label="34"></a>ax.<span class="bu">set</span>(xlabel<span class="op">=</span><span class="st">&quot;Number of included predictors&quot;</span>, ylabel<span class="op">=</span><span class="st">&quot;CV MSE&quot;</span>,</span>
+<span id="cb13-35"><a href aria-label="35"></a>       xticks<span class="op">=</span><span class="bu">range</span>(p_auto <span class="op">+</span> <span class="dv">1</span>))</span>
+<span id="cb13-36"><a href aria-label="36"></a>ax.legend()</span>
+<span id="cb13-37"><a href aria-label="37"></a>fig.tight_layout()</span>
+<span id="cb13-38"><a href aria-label="38"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-auto-subset-cv" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-auto-subset-cv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img role="img" data-src="data:image/png;base64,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LHINwZx7rl7IOZT3e4HX69U//vEPdevWTbVr15bNZivwvcTK16SoN5M9evSoJk6cqE6dOqlWrVpyOp1q2LChunXrphdeeEF79uzJ9xo2bdrU/7hXr175zrtA89b/8ssv+vOf/6yWLVuqatWqio2N1WWXXaYHH3xQu3btCljbueffgQMH9Kc//UlXXHGFKleuXOC5paSkKDExUb/73e8UFxenqKgo1a5dW1deeaVuu+02zZgxQ6mpqed97QAAQAViAgAAIOSSkpJMSaYkc+fOnebWrVtNwzBMSeZf//rXAu1XrFjhb79w4cIC2xs3bmxKMhMSEoIe19dHUlJS0D7GjBnjb3vux3333Weapmlu2bLFrFu3bqFtqlevbn777beF1pD3OHfddVfA47Rs2dI8fPhwwOcyd+5cs3LlygH3l2ROmjSp0H1HjhxpSjJ79OhhTp8+3bTb7fn2a9y4cdDX8Vwul8scOnRo0FqaNGli7ty5M99+CQkJQfeRZO7du7fIdeR9XufK+55LTk4269evH/CYL774YsBjpKSkmDfeeON5696yZUuRa/O9Dud73YP1YZqmuW7dOrN69eqF1mO3280ZM2aYPXr0MCWZI0eOLLSP/fv3m23atAn63Dp06GAePXq00P2PHDliXn311QH3HTFiRJGfbyChOId8bf7xj3+YvXr1KrBv3u8lVr8meb//BTof5s6da1apUiVojQMHDizwGgb7WLFiRb5jfPzxx2ZMTEzA9na73fz73/9eaH15z7+vv/7arFGjRsBzPTk52bz44ovPW9+6desKPRYAAKiYGFEPAAAQBtdcc40GDx4sSXr11Vd18uRJy2r54IMP9H//93968MEHtWXLFh0/flxbt27V73//e0nSO++8o08//VS33HKLYmNj9a9//UsHDx7UoUOHlJSUpCpVqujUqVMaM2ZM0OPMnj1bH3zwgYYMGaINGzbo2LFj2rZtm3+/HTt2aPDgwflG8PssWLBAd9xxh9LT09WuXTvNnTtXv/zyi1JSUvTNN99o5MiRkrKnFUpKSgpYw65duzR27Fj97ne/08KFC3X48GEdOHCg2FMQjRs3TnPmzJEk9evXT19++aWOHTum3bt3KyEhQdHR0dq3b59uuOGGfF/bp59+WqmpqVqwYIF/3Y4dO5Samur/aNy4cbFqKYqbb75ZNptN77//vn7++WcdO3ZMixYtUosWLSRJzz77bKGjgzMzM9W/f38tWrRIkjR48GAtXbpUv/32m44dO6ZNmzbptdde0zXXXBPyms/n6NGjuvnmm3Xq1CnFxsbq5Zdf1p49e3TkyBEtXLhQV199tR5++GH9+OOPAftITU1V7969tXnzZlWvXl0vvPCCtm/frpSUFO3Zs0fTpk1TXFyc1q9fryFDhsjr9ebb3zRNDRkyRNu3b5ckPfDAA9q6dauOHTumDRs26Pbbb9fs2bM1e/bskDznkpxDPpMnT9aqVav0pz/9SVu3btXx48e1Y8cO9e/fv9y8JvPnz9cdd9yhtLQ0XXzxxXrjjTe0c+dOpaSk6Oeff9Znn32mu+++W7Gxsf59kpOTtWPHDv/jBQsW5DvvUlNT1a1bN//2tWvX6g9/+IMyMjJUr149JSUl6cCBAzp06JA++eQTXXbZZfJ4PHr44Yc1b968oPUOHjxYsbGxev/99/XLL7/oyJEjWrp0qeLj4yVJ999/vw4dOuR/H3/33Xc6evSo9u3bp6+++kpvvPGG2rVr5x+dDwAAIoS11wkAAAAqpnNH1Jtm9ihKm81mSjKfffbZfO3DOaJekvn8888X2O5yucymTZuakkyHw2E2bNiw0BG077zzjr+fXbt2BT3O6NGjC63z2Wef9bf56KOP8m07e/asWadOHVOSefPNN5tZWVmF9vHUU0+ZkszatWubZ8+ezbfNNzJbktm1a1fT5XIV2kdRbN261d/Xrbfeanq93gJt5s6d62/z2GOPFdhelBHDRVHUEfV169Y1Dx48WKDNL7/84h8xPGHChALbp0yZ4u/jhRdeCFrLuV+X0h5R/8gjj/hrW7RoUYHtp0+fNq+88kp/m8JG1I8bN86UZMbHxxf46wefbdu2mU6n05RkfvLJJ/m2/fvf//b3/9RTTxW6f94R8CUdUX+h55Bp5n4vkGROnz494LHKwmsS7PxIT083a9WqZUoymzZtav76668Bn8u578m9e/cGHD1/rtatW/tfh8LO0SNHjvi/LnXr1jUzMzPzbc97/tWsWdP85ZdfCj3OqVOn/O3efPPNoDUBAIDIwoh6AACAMGnRooWGDh0qSXrzzTd17NgxS+po2LChnnzyyQLro6Ojdeutt0qS3G63nnvuOdWqVatAuyFDhvhHegabJ97pdOrVV18tdNtf/vIXXXzxxZKk9957L9+2jz76SIcPH5bD4dDbb78th8MRsI/KlSvr6NGjWrJkScA6Xn31VUVHRwfcfj7vvvuuJMnhcGjatGmFjnK9/fbb1adPH0nS+++/X2DUcbglJCSobt26BdY3bNjQX2dhX7s333xTktShQwc99dRTQY8R6OtSGnzzp0vZfy3Qt2/fAm2qVq2ql156KWAf6enp/q/lU089pebNmxfarlWrVv7z9J///Ge+be+//74kqXbt2kpISCh0/9dff71E77e8LvQcyqtFixYB//qlPLwmH374of975VtvvaV69eoFbHuh78lNmzZpy5YtkqQJEyYUei+F2rVr6/nnn5ck/fbbb/rvf/8bsL/HH39cDRs2LHSbx+PxLxd2jgIAgMhFUA8AABBGCQkJcjgcSk1N1csvv2xJDddff73sdnuh2y655BL/cmFhqCRVq1ZNtWvXlpQdWAXSs2dP1ahRo9Bt0dHR/hvsrlu3Ll+wvXTpUknZ0wVVrVpVaWlphX54PB5/sPjNN98UepyaNWuqQ4cOAWssitWrV0uSOnfuHDQkvOOOOyRJJ06c0HfffVeiY5ZUv379Am7zTX9z6NChfOuTk5N18OBBSfJPLVRWbN++XadOnZIk/8WkwvTr1y/f9Cd5rV27Vunp6ZKk3r17B3xfpaWl6eqrr5aU/31lmqb/hrU33XSTnE5nocepVauWevToUfwnWYgLPYfyuummmwL2Xx5eky+++EKSVKdOHd14440X1Mf5+M5xKfuiWyC33nqr/2JA3n3O5ZtWqDDx8fH+6a6efvpprVq1KujURQAAIHIQ1AMAAITRpZde6g9B33rrrQJhaTgEC5srVapUrHZnz54N2MYXCAdy5ZVXSpLS0tLy/XXB7t27JWWPcq1atWrQj02bNknKnr+8MM2aNQtaQ1H8/PPP+eoNpGXLlv7lffv2lfi4JRHsa+cLss+cOZNv/U8//eRfvvbaa0ulrguV9/UM9r5yOBy67LLLCt3me19JUrt27YK+r/785z9Lyv++OnXqlP/+A0V9b5fUhZ5DeQU7B8rDa+J7X15zzTWlNme77xyPiYlR06ZNA7arVKmS//UMdo6f7/vOG2+8IZvNph9//FE9e/ZU3bp1NWTIEL3++uv69ttvi/8EAABAhUBQDwAAEGbPPfecoqOjdebMGb3wwgthP36g0fQX0i7YSNAqVaoE3Tfv9tTUVP+yb+R0cWRkZBS6PtDo6uLw1Xa+51O1atUC+1ilKFOAnPu1O336tH8573MpC9LS0vzLxXlf5XUh7yuXyxXSGorrQs+hvIKdA+XhNfG9L0vzPVnUczxvHcHO8fN93xk0aJBWrlypvn37yuFw6PDhw/r444/12GOP6ZprrlGrVq3y3YAaAABEBoJ6AACAMGvUqJHuu+8+SdKMGTN04MCB8+5TlJGkbre7xLWFUt4Q73zb84ZwvrBs4MCBMk2zSB8zZ84sleeQt7YLfT7lRbVq1fzLob7QUNSR0IHew3kD1OJ8HQL1ceLEiSK/t0JZQ3GV9nuuPLwmvvdlaV78Kuo5nrdNSc/xbt26adGiRUpJSdHSpUs1adIkde3aVYZhaPv27erfv7/mzp1bomMAAIDyhaAeAADAAs8884wqVaokl8ulyZMnn7d9Uaaa+fXXX0NWXyjs3Lkz6Pbk5GRJ2WFf3pvW+ubJ993c0Wq+G0vu2LEjaLu889IXdjPKsu7SSy/1L2/dujWkfRfl/SsFfg/nfT2Dva/cbrd++OGHQrflvf/C5s2bg9ZRmOrVqysuLu68NUi57+2SutBzqKjKw2vie19u27at1OZy972/MjIytGfPnoDtMjIy/FPxhOocr1q1qvr06aO//OUvWr16tbZu3er/Wga6OS8AAKiYCOoBAAAsULduXY0ZM0aSlJSUFDQc8rWXpF27dgVss3DhwtAVGAKrVq1SSkpKodsyMzP1+eefS5I6deokmy33n6U33HCDJOmXX37x30jSSt26dZOUfeNN381WC/Pxxx9Lyr5Z5FVXXRWW2kKpRYsWatCggSRp9uzZIe3b9/49cuRIwPdESkqK1q9fX+i2q6++WtWrV5ckzZs3L+BxFi5cWGDufZ/u3bv7b3b6/vvvF7l2H8Mw1KVLF0nSggUL8k0Bk9exY8f05ZdfFrv/wlzoOVRU5eE1uf766yVJhw8f1uLFi4u1b1RUlH/Z4/EEbOc7xyXpk08+CdjuP//5j/+vPvLuE0qtWrXS0KFDJWXfQyDQTYIBAEDFQ1APAABgkQkTJqhKlSrKyso671z1HTp0kCQtXbq00FHHv/32myZNmlQqdV6ojIwMjR8/vtBtf/3rX/030r3nnnvybRs+fLjq1KkjSbr//vuDhuNS9k0dAwWEoeCrz+PxaOzYsYWO6p03b56WLFnib38hoWlZMG7cOEnS119/rZdffjlo22DB57l8719JAacpGj9+fMAR93a7XSNGjJAkff7554UGtmlpaZowYULAGqpVq+afcmrOnDmaM2dO0JozMjL8Nxn1ufvuuyVl31B14sSJhe735z//OWTvxws9h4qqPLwmQ4cOVe3atSVJDz30UNAbcJ87dVKNGjX80y4F+z7Spk0btW7dWpL00ksvFXqj2OPHj+vpp5+WlH3h6fe//32xnofPsWPHAt741+fHH3+UlH3Rr7x+LwEAAMXHT30AAACL1K5dW4888ogk+adTCGTUqFFyOBw6e/asbrzxRi1dulQpKSnav3+/Zs6cqQ4dOoTkxqmh1KRJEyUlJekPf/iDNm7cqJSUFG3fvl0PPfSQf7qfrl27asiQIfn2i42N1cyZM2W327V3715de+21mjJlir799ludOHFCR44c0datW/Xuu+/q5ptv1qWXXlqq81dfc801evDBByVJ//73v3XzzTdrzZo1SklJ0Q8//KBJkyb5R8A2bNhQzzzzTKnVUtrGjRunTp06SZKefPJJDRkyRMuXL9fhw4eVkpKibdu2adq0aWrbtq22b99e5H4vv/xy/wjkp59+Wn/729904MABHT9+XF9++aVuvvlmzZw5U02bNg3Yx1/+8hf/lCCDBw/Wq6++qn379unYsWNatGiRunfvrh9//FH169cP2Mfzzz+vFi1ayDRNDR8+XHfddZeWLVumQ4cO6cSJE9qzZ48+//xzPfLII2rUqJH/ryR8Bg0apJ49e0qSXnzxRY0ZM0bffvutUlJStHHjRt1xxx364IMPgj6P4rjQc6g4yvprEhsbq/fee0+GYWjPnj1q06aNpk6dqu+//14nT57U/v379b///U8PPPCARo4cmW/fSpUqqWXLlpKkt956S8nJyXK5XHK73XK73fkuuv3973+X3W7XiRMn1LVrV82ePVsHDx7U4cOHNW/ePHXp0sUf4P/973/PN1q/OL777js1bNjQ/7rs2LFDx48f16FDh7RmzRqNGDHCfyNZ3/cVAAAQIUwAAACEXFJSkinJlGTu3LkzYLuUlBSzevXq/raSzIULFxba9uWXX87XLu9HgwYNzJ07d/ofJyUlFdi/cePGpiQzISGhSHUHE6yvvNuGDx8esOaWLVuahw4dCniM//73v2aNGjUC7u/7sNvtZkpKSr59R44caUoye/ToEfR5FJXL5TKHDh0atI4mTZoE/FqvWLHC327v3r0XXEew51XUr11CQoIpyWzcuHGh21NSUsw+ffqc93XfsmVLkWszTdNMTk42a9WqVWhfNpvN/Nvf/nbePtatW1fgfMnbx9tvv2326NHDlGSOHDmy0D4OHTrkb3O+j6lTpxbY/8iRI+ZVV10VcJ/hw4ef9zU+n1CcQ8G+F5S116Qo58dHH31kxsbGBq1t4MCBBfbLe16c+7FixYp8befOnWvGxMQE/V7z97//vdD6inr+5X2uwT769OljpqamBu0LAABULIyoBwAAsFB8fLz+/Oc/F6nt448/rs8//1y9e/dWXFycYmJidNlll+nxxx/X1q1b1bx581Kutvg++OADJSUlqUuXLoqPj/ePcJ08ebK++eYb/xQ3henfv7/27NmjV155Rb169VLt2rXlcDgUGxurSy65RIMGDVJSUpIOHz6s+Pj4Un0e0dHR+uc//6kFCxbo1ltvVb169RQVFaW4uDh16tRJL7/8snbs2FEmvwbFFR8fr6VLl+rTTz/V4MGD1aBBA0VHRys+Pl4tW7bUiBEj9Pnnnxd7Hv4WLVpo48aNuvfee9WwYUNFRUWpTp06GjRokL788kv/tDvBdOzYUTt27NCYMWPUuHFjRUdH6+KLL9Ytt9yilStX6v777z9vH3Xq1NHKlSv13//+V3feeaeaNGmiSpUqKSoqShdddJG6du2qxMREbdu2zf8XL3nVrl1b33zzjZ5//nldddVVqlSpkuLj49WlSxclJSXpgw8+KNbrcj4lOYeKqjy8JnfccYd++uknPfPMM2rTpo2qV6+u6OhoNWrUSN26ddNLL72kN998s8B+o0aN0scff6zrrrtONWvWlN1uD3iM22+/Xbt379ajjz6qFi1aqHLlyqpUqZIuvfRS3X///f6/ZiiJzp07a9myZXr66afVvXt3NW3aVLGxsXI6nWrYsKFuueUWzZ07V0uWLFGVKlVKdCwAAFC+GKZZyCSbAAAAAABLNGnSRD///LMSEhKUmJhodTkAAAAIA0bUAwAAAAAAAABgIYJ6AAAAAAAAAAAsRFAPAAAAAAAAAICFCOoBAAAAAAAAALAQQT0AAAAAAAAAABYyTNM0rS4CAAAAAAAAAIBIxYh6AAAAAAAAAAAsRFAPAAAAAAAAAICFCOoBAAAAAAAAALAQQT0AAAAAAAAAABYiqAcAAAAAAAAAwEIE9QAAAAAAAAAAWIigHgAAAAAAAAAACxHUAwAAAAAAAABgIYJ6AAAAAAAAAAAsRFAPAAAAAAAAAICFCOoBAAAAAAAAALAQQT0AAAAAAAAAABYiqAcAAAAAAAAAwEIE9QAAAAAAAAAAWIigHgAAAAAAAAAACxHUAwAAAAAAAABgIYJ6AAAAAAAAAAAsRFAPAAAAAAAAAICF/j/KQ3cCFu24iQAAAABJRU5ErkJggg==" width="757" height="392">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-auto-subset-cv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure 5: Ten-fold CV error for the three subset-selection procedures, with subset search repeated within each training fold.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>For each method, choose the size with the smallest CV error and run the subset selection again on the complete sample.</p>
+<div id="3ca509b1" class="cell" data-execution_count="14">
+<details open class="code-fold">
+<summary>Python code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href aria-label="1"></a>subset_results <span class="op">=</span> []</span>
+<span id="cb14-2"><a href aria-label="2"></a>selected_subsets <span class="op">=</span> {}</span>
+<span id="cb14-3"><a href aria-label="3"></a><span class="cf">for</span> method <span class="kw">in</span> methods:</span>
+<span id="cb14-4"><a href aria-label="4"></a>    s_hat <span class="op">=</span> <span class="bu">int</span>(np.argmin(cv_subset[method]))</span>
+<span id="cb14-5"><a href aria-label="5"></a>    S_hat <span class="op">=</span> subset_path(X_auto, y_auto, method)[s_hat]</span>
+<span id="cb14-6"><a href aria-label="6"></a>    beta_hat <span class="op">=</span> fit_subset(X_auto, y_auto, S_hat)</span>
+<span id="cb14-7"><a href aria-label="7"></a>    selected_subsets[method] <span class="op">=</span> (S_hat, beta_hat)</span>
+<span id="cb14-8"><a href aria-label="8"></a>    subset_results.append({</span>
+<span id="cb14-9"><a href aria-label="9"></a>        <span class="st">&quot;Method&quot;</span>: method,</span>
+<span id="cb14-10"><a href aria-label="10"></a>        <span class="st">&quot;Selected size&quot;</span>: s_hat,</span>
+<span id="cb14-11"><a href aria-label="11"></a>        <span class="st">&quot;Predictors&quot;</span>: <span class="st">&quot;, &quot;</span>.join(predictor_names[j] <span class="cf">for</span> j <span class="kw">in</span> S_hat)</span>
+<span id="cb14-12"><a href aria-label="12"></a>                      <span class="kw">or</span> <span class="st">&quot;Intercept only&quot;</span>,</span>
+<span id="cb14-13"><a href aria-label="13"></a>        <span class="st">&quot;Minimum CV MSE&quot;</span>: cv_subset[method][s_hat]</span>
+<span id="cb14-14"><a href aria-label="14"></a>    })</span>
+<span id="cb14-15"><a href aria-label="15"></a></span>
+<span id="cb14-16"><a href aria-label="16"></a>pd.DataFrame(subset_results).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="14">
+<div>
+<style scoped>
+.dataframe tbody tr th:only-of-type {
+vertical-align: middle;
+}
+.dataframe tbody tr th {
+vertical-align: top;
+}
+.dataframe thead th {
+text-align: right;
+}
+</style>
+
+<table class="dataframe caption-top" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Method</th>
+<th data-quarto-table-cell-role="th">Selected size</th>
+<th data-quarto-table-cell-role="th">Predictors</th>
+<th data-quarto-table-cell-role="th">Minimum CV MSE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>best</td>
+<td>2</td>
+<td>weight, year</td>
+<td>11.818</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>forward</td>
+<td>2</td>
+<td>weight, year</td>
+<td>11.818</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>backward</td>
+<td>2</td>
+<td>weight, year</td>
+<td>11.818</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="subset-selection-ctn.-11" class="slide level2 center">
+<h2>Subset selection (ctn.)</h2>
+<h3 id="choosing-the-number-of-predictors-by-cross-validation-ctn.-2">Choosing the number of predictors by cross-validation (ctn.)</h3>
+<div title="Exercise">
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Exercise</strong></p>
+</div>
+<div class="callout-content">
+<p>Why can best subset selection achieve a smaller training RSS than forward selection at a given size, even if its CV error is larger? Explain why it would be incorrect to interpret the smallest CV error in the table as an independent estimate of the error of the final selected model.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="subset-selection-ctn.-12" class="slide level2 center">
+<h2>Subset selection (ctn.)</h2>
+<h3 id="choosing-the-number-of-predictors-by-cross-validation-ctn.-3">Choosing the number of predictors by cross-validation (ctn.)</h3>
+<div title="Remark: Alternative model selection criteria">
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Remark: Alternative model selection criteria</strong></p>
+</div>
+<div class="callout-content">
+<p>Instead of cross-validation, one can also compare models using criteria that adjust the training fit for model complexity. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mi>s</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q=s+1</annotation></semantics></math> denote the number of estimated regression coefficients, and let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mover><mi>σ</mi><mo accent="true">̂</mo></mover><mn>2</mn></msup><annotation encoding="application/x-tex">\widehat\sigma^2</annotation></semantics></math> be a common estimate of the error variance from the full model.</p>
+<p>The familiar adjusted <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math> from Chapter 3 is maximized. Mallows’ <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>p</mi></msub><annotation encoding="application/x-tex">C_p</annotation></semantics></math>, AIC and BIC are minimized; under the usual Gaussian regression assumptions their model-dependent terms can be written as</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>C</mi><mi>p</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">RSS</mi><mo>⁡</mo></mrow><mo>+</mo><mn>2</mn><mi>q</mi><msup><mover><mi>σ</mi><mo accent="true">̂</mo></mover><mn>2</mn></msup></mrow><mi>n</mi></mfrac><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi mathvariant="normal">AIC</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>n</mi><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">RSS</mi><mo>⁡</mo></mrow><mi>/</mi><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>2</mn><mi>q</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi mathvariant="normal">BIC</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>n</mi><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">RSS</mi><mo>⁡</mo></mrow><mi>/</mi><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>q</mi><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi>n</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+C_p&amp;=\frac{\operatorname{RSS}+2q\widehat\sigma^2}{n},\\
+\operatorname{AIC}&amp;=n\log(\operatorname{RSS}/n)+2q,\\
+\operatorname{BIC}&amp;=n\log(\operatorname{RSS}/n)+q\log n.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>These expressions use equivalent conventions up to common constants or positive scaling; the variance parameter in Gaussian AIC and BIC adds the same penalty to every model here. The BIC penalizes an additional coefficient more strongly than AIC when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> is sufficiently large. See ISLP, Section 6.1.3, for a more detailed discussion. In this lecture, we concentrate on CV because it can evaluate many different prediction procedures with the same loss function.</p>
+</div>
+</div>
+</div>
+</div>
+<!--
+
+## Regularization
+
+Subset selection either estimates a coefficient freely or sets it exactly to zero. We now consider a different approach: keep the full set of potential predictors, but restrict the magnitude of the coefficients.
+
+Recall the OLS covariance matrix from Chapter 3,
+
+$$
+\operatorname{Var}(\widehat\beta\mid\mathbf X)
+=\sigma^2(\mathbf X^\top\mathbf X)^{-1}.
+$$
+
+If the columns of $\mathbf X$ are nearly collinear, the coefficient estimates may be highly variable. This problem is particularly relevant in the Auto example: horsepower, displacement, weight and the number of cylinders are not independent characteristics of a vehicle.
+
+Regularization modifies the OLS optimization problem by penalizing large estimated coefficients. It generally introduces bias relative to the OLS estimand, but may substantially reduce variance and hence improve predictive performance.
+
+### **Why standardize the explanatory variables?**
+
+A penalty on the size of regression coefficients depends on the units in which the regressors are measured. For example, converting vehicle weight from pounds to kilograms changes the corresponding coefficient without changing the predictions of an unpenalized linear regression.
+
+For this reason, we usually standardize the explanatory variables before regularization. Within a training sample of size $t$, put
+
+$$
+Z_{ij}=\frac{X_{ij}-\overline X_j}{s_j},
+\qquad
+s_j^2=\frac1t\sum_{i=1}^t(X_{ij}-\overline X_j)^2.
+$$
+
+Write $\mathbf Z$ for the resulting $t\times p$ centered and standardized design matrix, without the intercept column, and $b\in\mathbb R^p$ for the slope coefficients in these new units. In this section, $b$ denotes the slopes only, so that the intercept can remain unpenalized. The response is still measured in its original units. Since every column of $\mathbf Z$ has mean zero, the fitted intercept in standardized coordinates is $\overline Y_t$.
+
+For CV, the means and standard deviations must be estimated from the training observations only and then applied to the validation observations.
+
+### **Ridge regression**
+
+::: {.callout-note title="Definition: Ridge regression"}
+For a regularization parameter $\lambda\geq0$, the ridge estimator of the standardized slopes is
+
+$$
+\boxed{
+\widehat b_\lambda^{\mathrm{ridge}}
+\in\underset{b\in\mathbb R^p}{\arg\min}
+\left\{
+\frac1{2t}\|\mathbf Y-\overline Y_t\mathbf 1-\mathbf Zb\|_2^2
++\frac\lambda2\|b\|_2^2
+\right\}.
+}
+$$
+
+Here $\|b\|_2^2=\sum_{j=1}^p b_j^2$. The intercept is not penalized.
+:::
+
+We divide the RSS by $2t$ so that the loss is an average and the scale of $\lambda$ does not change mechanically with the training sample size. 
+
+Let $\mathbf Y_c=\mathbf Y-\overline Y_t\mathbf 1$. Differentiating the objective function with respect to $b$ yields
+
+$$
+-\frac1t\mathbf Z^\top(\mathbf Y_c-\mathbf Zb)+\lambda b=0.
+$$
+
+Therefore,
+
+$$
+\boxed{
+\widehat b_\lambda^{\mathrm{ridge}}
+=(\mathbf Z^\top\mathbf Z+t\lambda I_p)^{-1}
+\mathbf Z^\top\mathbf Y_c.
+}
+$$
+
+For $\lambda=0$ we recover OLS, provided the columns have full rank. For $\lambda>0$, the matrix to be inverted is positive definite even when $\mathbf Z^\top\mathbf Z$ is singular. As $\lambda\to\infty$, the slopes converge to zero and the predictor approaches the intercept-only prediction.
+
+#### Why does ridge regression reduce variance?
+
+Consider the eigenvalue decomposition of the standardized empirical second-moment matrix,
+
+$$
+G=\frac1t\mathbf Z^\top\mathbf Z
+=U\operatorname{diag}(d_1,\ldots,d_p)U^\top,
+$$
+
+where $U=(u_1,\ldots,u_p)$ is an orthogonal matrix whose columns are the eigenvectors of $G$, and $d_j\geq0$ are the corresponding eigenvalues.
+
+If OLS exists uniquely,
+
+$$
+\widehat b_\lambda^{\mathrm{ridge}}
+=(G+\lambda I_p)^{-1}G\widehat b_{\mathrm{OLS}}.
+$$
+
+Substituting the eigenvalue decomposition and using $U^\top U=I_p$, we obtain
+
+$$
+\widehat b_\lambda^{\mathrm{ridge}}
+=U\operatorname{diag}\left(
+\frac{d_1}{d_1+\lambda},\ldots,
+\frac{d_p}{d_p+\lambda}
+\right)U^\top\widehat b_{\mathrm{OLS}}.
+$$
+
+Multiplying both sides by $U^\top$ therefore gives
+
+$$
+\boxed{
+u_j^\top\widehat b_\lambda^{\mathrm{ridge}}
+=\frac{d_j}{d_j+\lambda}
+u_j^\top\widehat b_{\mathrm{OLS}}.
+}
+$$
+
+The quantity $u_j^\top\widehat b_{\mathrm{OLS}}$ is the projection of the estimated coefficient vector onto the eigenvector $u_j$. The corresponding eigenvalue $d_j$ measures the empirical variation of the linear combination $\mathbf Zu_j$ of the explanatory variables.
+
+Thus, directions with small eigenvalues are shrunk particularly strongly. These are precisely the directions in which OLS can be unstable.
+
+Under the correctly specified homoskedastic linear model, conditional on the observed design,
+
+$$
+\begin{aligned}
+\operatorname{Var}(u_j^\top\widehat b_{\mathrm{OLS}}\mid\mathbf X)
+&=\frac{\sigma^2}{t}u_j^\top G^{-1}u_j\\
+&=\frac{\sigma^2}{td_j}.
+\end{aligned}
+$$
+
+Using the shrinkage factor derived above, we therefore obtain
+
+$$
+\begin{aligned}
+\operatorname{Var}(u_j^\top\widehat b_\lambda^{\mathrm{ridge}}\mid\mathbf X)
+&=\left(\frac{d_j}{d_j+\lambda}\right)^2
+\frac{\sigma^2}{td_j}\\
+&=\boxed{\frac{\sigma^2}{t}\frac{d_j}{(d_j+\lambda)^2}}.
+\end{aligned}
+$$
+
+If $b_{\mathrm{true}}$ denotes the true slope vector in standardized coordinates, the corresponding conditional bias is
+
+$$
+\mathbb E[u_j^\top\widehat b_\lambda^{\mathrm{ridge}}\mid\mathbf X]
+-u_j^\top b_{\mathrm{true}}
+=-\frac{\lambda}{d_j+\lambda}u_j^\top b_{\mathrm{true}}.
+$$
+
+The ridge variance decreases with $\lambda$, but the magnitude of the conditional bias increases in directions with a nonzero true coefficient.
+
+This is the bias--variance trade-off for the **fitted regression estimator** (not for the CV estimator discussed in the previous section). Our aim is to choose a shrinkage level that produces good predictions rather than necessarily unbiased coefficient estimates.
+
+### The LASSO
+
+Ridge regression generally shrinks coefficients without setting them exactly to zero. If we also wish to select explanatory variables, a different penalty is useful.
+
+::: {.callout-note title="Definition: The LASSO"}
+The least absolute shrinkage and selection operator (LASSO) estimates the standardized slopes by
+
+$$
+\boxed{
+\widehat b_\lambda^{\mathrm{lasso}}
+\in\underset{b\in\mathbb R^p}{\arg\min}
+\left\{
+\frac1{2t}\|\mathbf Y_c-\mathbf Zb\|_2^2
++\lambda\|b\|_1
+\right\},
+}
+$$
+
+where $\|b\|_1=\sum_{j=1}^p|b_j|$.
+:::
+
+The LASSO replaces the squared penalty by the sum of absolute values. In general there is no simple closed-form solution, but the optimization problem is convex. In contrast to ridge regression, the LASSO can set some coefficients exactly to zero even for finite $\lambda>0$.
+
+#### A simple mathematical example
+
+Assume for illustration that the standardized columns are orthogonal, so that
+
+$$
+\frac1t\mathbf Z^\top\mathbf Z=I_p.
+$$
+
+Under this assumption, the OLS slope estimates are
+$\widehat b_{\mathrm{OLS}}=\mathbf Z^\top\mathbf Y_c/t$. Ignoring a constant that does not depend on $b$, the LASSO criterion becomes
+
+$$
+\sum_{j=1}^p
+\left\{\frac12(b_j-\widehat b_{\mathrm{OLS},j})^2
++\lambda|b_j|\right\}.
+$$
+
+We can therefore minimize separately for every coefficient. For $b_j>0$, setting the derivative to zero gives $b_j=\widehat b_{\mathrm{OLS},j}-\lambda$. For $b_j<0$, it gives $b_j=\widehat b_{\mathrm{OLS},j}+\lambda$. If neither solution has the required sign, the minimum occurs at zero.
+
+Consequently,
+
+$$
+\boxed{
+\widehat b_{\lambda,j}^{\mathrm{lasso}}
+=\operatorname{sign}(\widehat b_{\mathrm{OLS},j})
+\max\{|\widehat b_{\mathrm{OLS},j}|-\lambda,0\}.
+}
+$$
+
+This is called **soft thresholding**. Under the same orthogonality assumption, ridge regression gives
+
+$$
+\widehat b_{\lambda,j}^{\mathrm{ridge}}
+=\frac{\widehat b_{\mathrm{OLS},j}}{1+\lambda}.
+$$
+
+::: {#cell-fig-soft-thresholding .cell fig-height='4' fig-width='7' execution_count=15}
+``` {.python .cell-code}
+b_ols_grid = np.linspace(-3, 3, 401)
+lambda_example = 0.8
+
+fig, ax = plt.subplots(figsize=(7, 4))
+ax.plot(b_ols_grid, b_ols_grid, "--", color="gray", label="OLS")
+ax.plot(b_ols_grid, b_ols_grid / (1 + lambda_example), label="Ridge")
+ax.plot(b_ols_grid,
+        np.sign(b_ols_grid) * np.maximum(np.abs(b_ols_grid)-lambda_example, 0),
+        label="LASSO")
+ax.axhline(0, color="black", lw=0.6)
+ax.axvline(0, color="black", lw=0.6)
+ax.set(xlabel="OLS coefficient", ylabel="Regularized coefficient")
+ax.legend()
+fig.tight_layout()
+plt.show()
+```
+
+::: {.cell-output .cell-output-display}
+![Ridge shrinkage and LASSO soft thresholding in the orthogonal-design example.](Slide_CH4_files/figure-revealjs/fig-soft-thresholding-output-1.png){#fig-soft-thresholding width=661 height=372}
+:::
+:::
+
+
+The penalties can also be interpreted as constraints on model flexibility. For a corresponding nonnegative bound $c$, a penalized solution minimizes the RSS subject to $\|b\|_2^2\leq c$ (ridge) or $\|b\|_1\leq c$ (LASSO). 
+
+In particular, the LASSO produces exactly zero whenever
+$|\widehat b_{\mathrm{OLS},j}|\leq\lambda$ in this example. In the general correlated design, coefficients are no longer optimized independently, but the tendency to produce sparse solutions remains.
+
+### Choosing the regularization parameter by cross-validation
+
+Neither ridge nor the LASSO guarantees that larger $\lambda$ leads to better prediction. We must choose the amount of regularization.
+
+For each candidate $\lambda$, we estimate the prediction error by
+
+$$
+\widehat{\mathrm{CV}}_K(\lambda)
+=\frac1n\sum_{k=1}^K\sum_{i\in I_k}
+\left(Y_i-\widehat g_\lambda^{(-k)}(X_i)\right)^2,
+$$
+
+and select
+
+$$
+\boxed{\widehat\lambda
+\in\underset{\lambda\in\Lambda}{\arg\min}\;
+\widehat{\mathrm{CV}}_K(\lambda),}
+$$
+
+where $\Lambda$ is a suitable grid of nonnegative candidate values.
+
+We illustrate this using the same six Auto predictors and the same ten-fold partition. The following code uses the standard Python package `scikit-learn` (if not already installed, run `python -m pip install scikit-learn` in your Python environment). No ISLP-specific package is required.
+
+::: {#cell-fig-auto-regularization-cv .cell fig-height='4' fig-width='10' execution_count=16}
+``` {.python .cell-code}
+from sklearn.linear_model import Ridge, Lasso, LinearRegression
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+
+lambda_grids = {
+    "Ridge": np.logspace(-4, 2, 60),
+    "LASSO": np.logspace(-3, 1, 60)
+}
+
+def regularized_model(method, lam, t):
+    # Ridge in sklearn minimizes RSS + alpha * ||b||_2^2.
+    # Lasso minimizes RSS/(2*t) + alpha * ||b||_1.
+    estimator = (Ridge(alpha=t * lam) if method == "Ridge"
+                 else Lasso(alpha=lam, max_iter=50000, tol=1e-6))
+    # Scaling and regression are fitted together on training data.
+    return make_pipeline(StandardScaler(), estimator)
+
+def cv_prediction_mse(make_model):
+    # make_model(t) constructs a fresh model for each training fold.
+    squared_error = 0.0
+    for train_idx, valid_idx in splits_select:
+        model = make_model(len(train_idx))
+        model.fit(X_auto[train_idx], y_auto[train_idx])
+        prediction = model.predict(X_auto[valid_idx]).ravel()
+        squared_error += np.sum((y_auto[valid_idx] - prediction)**2)
+    return squared_error / n_auto
+
+cv_regularized = {}
+fig, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
+
+for ax, (method, grid) in zip(axes, lambda_grids.items()):
+    errors = np.array([
+        cv_prediction_mse(lambda t: regularized_model(method, lam, t))
+        for lam in grid
+    ])
+    cv_regularized[method] = errors
+    best = np.argmin(errors)
+    ax.semilogx(grid, errors, "o-", ms=3)
+    ax.axvline(grid[best], color="black", ls="--", label="CV minimum")
+    ax.set(title=method, xlabel="Regularization parameter")
+    ax.legend()
+
+axes[0].set_ylabel("CV MSE")
+fig.tight_layout()
+plt.show()
+```
+
+::: {.cell-output .cell-output-display}
+![Cross-validation curves for ridge and LASSO regression on the Auto data.](Slide_CH4_files/figure-revealjs/fig-auto-regularization-cv-output-1.png){#fig-auto-regularization-cv width=949 height=371}
+:::
+:::
+
+
+We now refit each regularized model using all observations at the selected $\lambda$. If the minimum occurs at the edge of a grid, one should also investigate values outside that grid.
+
+::: {#fig-auto-coefficient-paths .cell fig-height='4.5' fig-width='10' execution_count=17}
+``` {.python .cell-code}
+regularization_results = []
+selected_regularized = {}
+fig, axes = plt.subplots(1, 2, figsize=(10, 4.5), sharey=True)
+
+for ax, (method, grid) in zip(axes, lambda_grids.items()):
+    best = int(np.argmin(cv_regularized[method]))
+    lam_hat = grid[best]
+    final_model = regularized_model(method, lam_hat, n_auto)
+    final_model.fit(X_auto, y_auto)
+    selected_regularized[method] = final_model
+    coefficient_path = []
+
+    for lam in grid:
+        model = regularized_model(method, lam, n_auto)
+        model.fit(X_auto, y_auto)
+        coefficient_path.append(model.steps[-1][1].coef_)
+
+    coefficient_path = np.array(coefficient_path)
+    for j, name in enumerate(predictor_names):
+        ax.semilogx(grid, coefficient_path[:, j], label=name)
+    ax.axvline(lam_hat, color="black", ls="--")
+    ax.set(title=method, xlabel="Regularization parameter")
+
+    regularization_results.append({
+        "Method": method,
+        "Selected lambda": lam_hat,
+        "Nonzero slopes": np.count_nonzero(coefficient_path[best]),
+        "Minimum CV MSE": cv_regularized[method][best]
+    })
+
+axes[0].set_ylabel("Standardized slope coefficient")
+axes[1].legend(fontsize=8, loc="best")
+fig.tight_layout()
+plt.show()
+
+pd.DataFrame(regularization_results).round(4)
+```
+
+::: {.cell-output .cell-output-display}
+![Standardized slope coefficients along the ridge and LASSO regularization paths. Dashed black lines indicate the CV-selected regularization parameters.](Slide_CH4_files/figure-revealjs/fig-auto-coefficient-paths-output-1.png){#fig-auto-coefficient-paths-1 width=949 height=419}
+:::
+
+::: {#fig-auto-coefficient-paths-2 .cell-output .cell-output-display execution_count=17}
+```{=html}
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Method</th>
+<th data-quarto-table-cell-role="th">Selected lambda</th>
+<th data-quarto-table-cell-role="th">Nonzero slopes</th>
+<th data-quarto-table-cell-role="th">Minimum CV MSE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Ridge</td>
+<td>0.0021</td>
+<td>6</td>
+<td>12.0200</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>LASSO</td>
+<td>0.0310</td>
+<td>4</td>
+<td>11.9948</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+```
+:::
+:::
+
+
+The coefficient paths illustrate the different behavior of the two penalties. Both methods shrink the slopes as regularization becomes stronger; the LASSO can additionally remove variables altogether. Ridge may be attractive when several correlated explanatory variables carry related information, whereas the LASSO can be useful when a smaller set of explanatory variables is desirable. Neither method uniformly dominates the other.
+
+::: {.callout-tip title="Exercise"}
+Examine the CV curves and the coefficient paths. Does the CV-selected LASSO model use all six predictors? How similar are the estimated prediction errors of the selected models? Explain why a zero LASSO coefficient should not be interpreted as proof that the corresponding population coefficient is zero.
+:::
+
+
+## Dimension reduction methods
+
+So far, we have controlled model flexibility either by selecting original predictors or by shrinking their coefficients. A third approach is to construct a smaller number of new explanatory variables.
+
+Starting with the standardized predictors $Z_i=(Z_{i1},\ldots,Z_{ip})^\top$, consider $M\leq p$ linear combinations
+
+$$
+T_{im}=w_m^\top Z_i,
+\qquad m=1,\ldots,M.
+$$
+
+We then fit the regression model
+
+$$
+Y_i=\beta_0+\sum_{m=1}^M\theta_m T_{im}+\varepsilon_i.
+$$
+
+This is still linear regression in the original predictors, since
+
+$$
+\sum_{m=1}^M\theta_m w_m^\top Z_i
+=\left(\sum_{m=1}^M\theta_m w_m\right)^\top Z_i.
+$$
+
+However, the slope vector is restricted to the subspace generated by $w_1,\ldots,w_M$. The key question is how to choose these directions.
+
+### **Principal components regression (PCR)**
+
+Principal component analysis chooses directions along which the predictors have the greatest empirical variation. For the centered standardized design matrix $\mathbf Z$ and $G=\mathbf Z^\top\mathbf Z/t$, the first principal component direction is
+
+$$
+w_1\in\underset{\|w\|_2=1}{\arg\max}\;
+\frac1t\|\mathbf Zw\|_2^2
+=\underset{\|w\|_2=1}{\arg\max}\;w^\top Gw.
+$$
+
+It is therefore an eigenvector of $G$ corresponding to its largest eigenvalue. The remaining directions are chosen orthogonal to the preceding directions and ordered by decreasing eigenvalue.
+
+In principal components regression, we regress the response on the first $M$ principal component scores. Thus PCR estimates only $M$ slope coefficients in the new coordinates. With $M=p$ and full column rank, we recover OLS.
+
+PCR can be particularly useful when the original predictors are strongly correlated. By omitting directions of small predictor variation, it avoids estimating coefficients in precisely those directions where OLS is potentially unstable. Observe, however, that PCA does not use the response $Y$: a direction of small predictor variation may still be important for predicting the response.
+
+### **Partial least squares (PLS)**
+
+Partial least squares also constructs linear combinations, but it takes the response into account when choosing the directions. For centered data, the first direction of the standard single-response PLS procedure can be obtained by maximizing the squared empirical covariance between the score and the response:
+
+$$
+w_1\in\underset{\|w\|_2=1}{\arg\max}\;
+\left(\frac1t w^\top\mathbf Z^\top\mathbf Y_c\right)^2.
+$$
+
+If $\mathbf Z^\top\mathbf Y_c\neq0$, a maximizing direction is
+
+$$
+w_1=\frac{\mathbf Z^\top\mathbf Y_c}
+{\|\mathbf Z^\top\mathbf Y_c\|_2},
+$$
+
+up to its sign. Subsequent PLS components are constructed after removing the variation explained by previous components from the predictor and response matrices. We do not study the full algorithm here.
+
+The main distinction is that PCR selects directions based on the variation in $X$, whereas PLS also uses information about the relationship between $X$ and $Y$. In both cases, the number of components $M$ controls the flexibility and can be selected by cross-validation.
+
+### **Example: Selecting the number of components for the Auto data**
+
+For this example, we compare PCR and PLS using the same data and folds as above. Both the standardization and the computation of principal or partial least squares components must be repeated within each training fold.
+
+::: {#cell-fig-auto-dimension-reduction .cell execution_count=18}
+``` {.python .cell-code}
+from sklearn.decomposition import PCA
+from sklearn.cross_decomposition import PLSRegression
+
+component_grid = np.arange(1, p_auto + 1)
+
+def component_model(method, M):
+    if method == "PCR":
+        return make_pipeline(StandardScaler(), PCA(n_components=M),
+                             LinearRegression())
+    return make_pipeline(StandardScaler(),
+                         PLSRegression(n_components=M, scale=False))
+
+cv_components = {}
+fig, ax = plt.subplots(figsize=(7, 4))
+for method in ["PCR", "PLS"]:
+    errors = np.array([
+        cv_prediction_mse(lambda t: component_model(method, int(M)))
+        for M in component_grid
+    ])
+    cv_components[method] = errors
+    ax.plot(component_grid, errors, "o-", label=method)
+
+# Common benchmarks: 0 components (intercept only), full OLS.
+ax.axhline(cv_subset["best"][0], color="gray", ls=":",
+           label="Intercept only")
+ax.axhline(cv_subset["best"][-1], color="black", ls="--",
+           label="Full OLS")
+ax.set(xlabel="Number of components", ylabel="CV MSE",
+       xticks=component_grid)
+ax.legend()
+fig.tight_layout()
+plt.show()
+```
+
+::: {.cell-output .cell-output-display}
+![CV error as a function of the number of components in PCR and PLS.](Slide_CH4_files/figure-revealjs/fig-auto-dimension-reduction-output-1.png){#fig-auto-dimension-reduction width=661 height=372}
+:::
+:::
+
+
+For this example, one can choose the number of components with the smallest CV MSE, also allowing the intercept-only predictor ($M=0$) as a candidate. The selected directions and the regression coefficients must then be estimated again on the full sample.
+
+::: {#67941054 .cell execution_count=19}
+``` {.python .cell-code}
+component_results = []
+selected_components = {}
+for method in ["PCR", "PLS"]:
+    errors = np.r_[cv_subset["best"][0], cv_components[method]]
+    M_hat = int(np.argmin(errors))
+    if M_hat > 0:
+        model = component_model(method, M_hat)
+        model.fit(X_auto, y_auto)
+        selected_components[method] = model
+    else:
+        selected_components[method] = y_auto.mean()
+    component_results.append({
+        "Method": method,
+        "Selected components": M_hat,
+        "Minimum CV MSE": errors[M_hat]
+    })
+
+pd.DataFrame(component_results).round(3)
+```
+
+::: {.cell-output .cell-output-display execution_count=19}
+```{=html}
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Method</th>
+<th data-quarto-table-cell-role="th">Selected components</th>
+<th data-quarto-table-cell-role="th">Minimum CV MSE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>PCR</td>
+<td>6</td>
+<td>12.023</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>PLS</td>
+<td>6</td>
+<td>12.023</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+```
+:::
+:::
+
+
+## **Comparing the model selection procedures**
+
+We now have several ways of estimating a linear regression. For the Auto example, we have used the same response, the same six potential predictors and the same ten-fold partition. This allows us to compare the estimated prediction errors on a common scale.
+
+::: {#tbl-auto-method-comparison .cell tbl-cap='Model selection scores from ten-fold cross-validation on the Auto data. These are tuning scores, not independent test errors.' execution_count=20}
+``` {.python .cell-code}
+comparison = [
+    {"Procedure": "OLS (all predictors)",
+     "CV MSE": cv_subset["best"][-1]}
+]
+
+for row in subset_results:
+    comparison.append({
+        "Procedure": row["Method"] + " subset selection",
+        "CV MSE": row["Minimum CV MSE"]
+    })
+
+for row in regularization_results + component_results:
+    comparison.append({
+        "Procedure": row["Method"],
+        "CV MSE": row["Minimum CV MSE"]
+    })
+
+pd.DataFrame(comparison).sort_values("CV MSE").round(3)
+```
+
+::: {.cell-output .cell-output-display execution_count=20}
+```{=html}
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Procedure</th>
+<th data-quarto-table-cell-role="th">CV MSE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">1</td>
+<td>best subset selection</td>
+<td>11.818</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">2</td>
+<td>forward subset selection</td>
+<td>11.818</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">3</td>
+<td>backward subset selection</td>
+<td>11.818</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">5</td>
+<td>LASSO</td>
+<td>11.995</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Ridge</td>
+<td>12.020</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">0</td>
+<td>OLS (all predictors)</td>
+<td>12.023</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">6</td>
+<td>PCR</td>
+<td>12.023</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">7</td>
+<td>PLS</td>
+<td>12.023</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+```
+:::
+:::
+
+
+The table does not establish that the procedure at the top necessarily has the smallest population prediction risk. The CV scores are random and have already been used to choose the model sizes and tuning parameters. In particular, when the differences are small, interpretability, stability and computational cost may also guide our choice.
+
+### **Considerations in high-dimensional regression**
+
+Recall from the preceding section that the number of coefficients relative to the training sample size in $K$-fold CV is
+
+$$
+\frac{p+1}{n(1-1/K)}.
+$$
+
+If this ratio is close to one, OLS may be unstable. If $p+1$ exceeds the number of training observations, the OLS coefficients cannot be uniquely identified without further restrictions. Standard results for OLS inference and the fixed-$p$ asymptotic approximations discussed above then need to be reconsidered.
+
+The methods introduced in this section address this problem in different ways:
+
+- subset selection reduces the number of estimated coefficients;
+- ridge regression makes the penalized slope problem uniquely solvable for $\lambda>0$ even under exact collinearity;
+- LASSO constrains the magnitude of the coefficients and can produce sparse estimates (the coefficients need not be unique in a rank-deficient design);
+- dimension reduction restricts estimation to a smaller number of directions.
+
+The Auto data have relatively few original predictors compared with the number of observations. Thus they illustrate the methods, but not a genuinely high-dimensional problem. More elaborate sets of basis functions, interactions or additional predictors can rapidly increase model dimension even when the original number of variables is modest.
+
+::: {.callout-note title="Key takeaway"}
+In all these methods, the training fit alone cannot tell us how much model flexibility is appropriate. Cross-validation offers a common approach to choosing a subset size, a regularization parameter or a number of components by evaluating predictions on observations that were excluded from the complete fitting procedure.
+
+After selecting a specification, we refit on all available data. If we want an independent estimate of its performance, the selection itself must be included in the fitting procedure evaluated on an outer validation set or an independent test set.
+:::
+
+-->
+</section></section>
 <section id="coding-lab-exercise" class="title-slide slide level1 center">
 <h1>Coding Lab exercise</h1>
 
