@@ -359,9 +359,10 @@ window.Quarto = {
 </div>
 <div class="callout-body-container callout-body">
 <p><strong>This week’s classes will be held ONLINE via Zoom.</strong></p>
-<p>The Zoom-link will be announced here a few minutes before we start. <!--
-👉 **[Click here to join the online class](https://your-link-here.com)**
---></p>
+<p>The access link will be announced shortly before class begins.</p>
+<!--
+👉 **[Click here to join the online class](https://uni-bonn.zoom-x.de/j/61188852232?pwd=2WqVaGXbykHiirmbSLb9vbLMNGbzKA.1)**
+-->
 </div>
 </div>
 <section id="learning-goals" class="level1 unnumbered">
@@ -478,7 +479,7 @@ R_n=\mathbb E[R(\widehat g_n)]
 </tbody>
 </table>
 <p>We load the data directly from the <a href="https://github.com/intro-stat-learning/ISLP_labs/blob/main/Auto.csv">official ISLP repository</a> using pandas. There is no need to install the ISLP package or download the CSV file manually; an Internet connection is sufficient. We remove any observations with missing horsepower or fuel economy values.</p>
-<div id="14147c20" class="cell" data-execution_count="2">
+<div id="8d78f3cb" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">"https://raw.githubusercontent.com/intro-stat-learning/ISLP_labs/main/Auto.csv"</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>Auto <span class="op">=</span> pd.read_csv(url, na_values<span class="op">=</span><span class="st">"?"</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>Auto <span class="op">=</span> Auto.dropna(subset<span class="op">=</span>[<span class="st">"horsepower"</span>, <span class="st">"mpg"</span>]).reset_index(drop<span class="op">=</span><span class="va">True</span>)</span>
@@ -488,7 +489,7 @@ R_n=\mathbb E[R(\widehat g_n)]
 <div class="cell-output cell-output-stdout">
 <pre><code>(392, 9)</code></pre>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="31">
+<div class="cell-output cell-output-display" data-execution_count="2">
 <div>
 
 
@@ -690,7 +691,7 @@ Figure&nbsp;1: Fuel economy versus horsepower in the Auto data set, with least s
 <section id="example-randomly-splitting-the-auto-data-set" class="level3" data-number="1.1.1">
 <h3 data-number="1.1.1" class="anchored" data-anchor-id="example-randomly-splitting-the-auto-data-set"><span class="header-section-number">1.1.1</span> Example: Randomly splitting the Auto data set</h3>
 <p>As in ISLP, let us use 196 observations to fit the model and the other 196 to evaluate it. We consider polynomial degrees from 1 to 10. For a fair comparison, all degrees are evaluated on the <strong>same</strong> split.</p>
-<div id="861212f7" class="cell" data-execution_count="4">
+<div id="063d7510" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>degrees <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">11</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> validation_errors(train, valid):</span>
@@ -707,7 +708,7 @@ Figure&nbsp;1: Fuel economy versus horsepower in the Auto data set, with least s
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({<span class="st">"Degree"</span>: degrees,</span>
 <span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>              <span class="st">"Validation MSE"</span>: val_errors}).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="33">
+<div class="cell-output cell-output-display" data-execution_count="4">
 <div>
 
 
@@ -997,7 +998,7 @@ Y_n
 </section>
 <section id="example-loocv-for-the-auto-data-set" class="level3" data-number="1.2.3">
 <h3 data-number="1.2.3" class="anchored" data-anchor-id="example-loocv-for-the-auto-data-set"><span class="header-section-number">1.2.3</span> Example: LOOCV for the Auto data set</h3>
-<div id="55167424" class="cell" data-execution_count="6">
+<div id="60943eb9" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> loocv_ols(x, y, d):</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    X <span class="op">=</span> design(x, d)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    beta <span class="op">=</span> fit_polynomial(x, y, d)</span>
@@ -1012,7 +1013,7 @@ Y_n
 <span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>loo_errors <span class="op">=</span> np.array([loocv_ols(x, y, d) <span class="cf">for</span> d <span class="kw">in</span> degrees])</span>
 <span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({<span class="st">"Degree"</span>: degrees, <span class="st">"LOOCV MSE"</span>: loo_errors}).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="35">
+<div class="cell-output cell-output-display" data-execution_count="6">
 <div>
 
 
@@ -1146,7 +1147,7 @@ L_k=\frac{1}{n_k}\sum_{i\in I_k}(Y_i-\widehat g^{(-k)}(X_i))^2
 <section id="example-10-fold-cv-for-the-auto-data-set" class="level3" data-number="1.3.1">
 <h3 data-number="1.3.1" class="anchored" data-anchor-id="example-10-fold-cv-for-the-auto-data-set"><span class="header-section-number">1.3.1</span> Example: 10-fold CV for the Auto data set</h3>
 <p>We implement the algorithm explicitly. In particular, we use the <strong>same folds for all polynomial degrees</strong> so that differences in the CV errors are not attributable to different partitions.</p>
-<div id="b3d774fd" class="cell" data-execution_count="8">
+<div id="248c386f" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> kfold_errors(K, rng):</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    folds <span class="op">=</span> np.array_split(rng.permutation(n), K)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    errors <span class="op">=</span> np.zeros((K, <span class="bu">len</span>(degrees)))</span>
@@ -1163,7 +1164,7 @@ L_k=\frac{1}{n_k}\sum_{i\in I_k}(Y_i-\widehat g^{(-k)}(X_i))^2
 <span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({<span class="st">"Degree"</span>: degrees,</span>
 <span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>              <span class="st">"LOOCV MSE"</span>: loo_errors,</span>
 <span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>              <span class="st">"10-fold CV MSE"</span>: cv10_errors}).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="37">
+<div class="cell-output cell-output-display" data-execution_count="8">
 <div>
 
 
@@ -1508,7 +1509,7 @@ a_n^*\in\underset{a\in\mathcal A}{\arg\min}\;R_n(a).
 \]</span></p>
 <p>For a fixed specification and equal-sized folds, recall that <span class="math inline">\(\mathbb E[\widehat{\mathrm{CV}}_K(a)]=R_{n(1-1/K)}(a)\)</span>, so that the estimate concerns a somewhat smaller training sample. The selected specification <span class="math inline">\(\widehat a\)</span> is itself random, since it depends on the observed data. After choosing it, we refit the corresponding predictor using all available observations.</p>
 <p><strong>Example: polynomial regression.</strong> In the previous section, we evaluated polynomial degrees <span class="math inline">\(d=1,\ldots,10\)</span> for the regression of fuel economy on horsepower. Choosing the degree by ten-fold cross-validation is already an example of model selection.</p>
-<div id="0db254dd" class="cell" data-execution_count="10">
+<div id="aaf0570a" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>selected_degree <span class="op">=</span> degrees[np.argmin(cv10_errors)]</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Polynomial degree selected by CV:"</span>, selected_degree)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1660,7 +1661,7 @@ j^*&amp;\in\underset{j\in\widehat S_{s+1}}{\arg\min}
 <span id="cb11-50"><a href="#cb11-50" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"Unknown selection method"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Let us first examine the subsets found by best subset selection on the full data.</p>
-<div id="7d22d525" class="cell" data-execution_count="12">
+<div id="fe90325d" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>best_path <span class="op">=</span> subset_path(X_auto, y_auto, method<span class="op">=</span><span class="st">"best"</span>)</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({</span>
@@ -1670,7 +1671,7 @@ j^*&amp;\in\underset{j\in\widehat S_{s+1}}{\arg\min}
 <span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Training MSE"</span>: [rss_subset(X_auto, y_auto, S) <span class="op">/</span> n_auto</span>
 <span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>                     <span class="cf">for</span> S <span class="kw">in</span> best_path]</span>
 <span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>}).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="41">
+<div class="cell-output cell-output-display" data-execution_count="12">
 <div>
 
 
@@ -1799,7 +1800,7 @@ Figure&nbsp;5: Ten-fold CV error for the three subset-selection procedures, with
 </div>
 </div>
 <p>For each method, choose the size with the smallest CV error and run the subset selection again on the complete sample.</p>
-<div id="6a0471b8" class="cell" data-execution_count="14">
+<div id="d271b8e5" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>subset_results <span class="op">=</span> []</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>selected_subsets <span class="op">=</span> {}</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> method <span class="kw">in</span> methods:</span>
@@ -1816,7 +1817,7 @@ Figure&nbsp;5: Ten-fold CV error for the three subset-selection procedures, with
 <span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>    })</span>
 <span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(subset_results).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="43">
+<div class="cell-output cell-output-display" data-execution_count="14">
 <div>
 
 
@@ -2216,7 +2217,7 @@ Figure&nbsp;7: Cross-validation curves for ridge and LASSO regression on the Aut
 <span id="cb17-34"><a href="#cb17-34" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
 <span id="cb17-35"><a href="#cb17-35" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-36"><a href="#cb17-36" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(regularization_results).<span class="bu">round</span>(<span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="fig-auto-coefficient-paths" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-fig-height="4.5" data-execution_count="17" data-fig-width="10">
+<div id="fig-auto-coefficient-paths" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-fig-height="4.5" data-fig-width="10" data-execution_count="17">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-auto-coefficient-paths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output cell-output-display">
@@ -2231,7 +2232,7 @@ Figure&nbsp;7: Cross-validation curves for ridge and LASSO regression on the Aut
 </figure>
 </div>
 </div>
-<div id="fig-auto-coefficient-paths-2" class="cell-output cell-output-display quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="46">
+<div id="fig-auto-coefficient-paths-2" class="cell-output cell-output-display quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="17">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-auto-coefficient-paths-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div>
@@ -2390,7 +2391,7 @@ Figure&nbsp;9: CV error as a function of the number of components in PCR and PLS
 </div>
 </div>
 <p>For this example, one can choose the number of components with the smallest CV MSE, also allowing the intercept-only predictor (<span class="math inline">\(M=0\)</span>) as a candidate. The selected directions and the regression coefficients must then be estimated again on the full sample.</p>
-<div id="106d5a69" class="cell" data-execution_count="19">
+<div id="5c391f4d" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>component_results <span class="op">=</span> []</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>selected_components <span class="op">=</span> {}</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> method <span class="kw">in</span> [<span class="st">"PCR"</span>, <span class="st">"PLS"</span>]:</span>
@@ -2409,7 +2410,7 @@ Figure&nbsp;9: CV error as a function of the number of components in PCR and PLS
 <span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>    })</span>
 <span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(component_results).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="48">
+<div class="cell-output cell-output-display" data-execution_count="19">
 <div>
 
 
@@ -2471,7 +2472,7 @@ Figure&nbsp;9: CV error as a function of the number of components in PCR and PLS
 Table&nbsp;1: Model selection scores from ten-fold cross-validation on the Auto data. These are tuning scores, not independent test errors.
 </figcaption>
 <div aria-describedby="tbl-auto-method-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="49">
+<div class="cell-output cell-output-display" data-execution_count="20">
 <div>
 
 
@@ -2574,7 +2575,7 @@ Table&nbsp;1: Model selection scores from ten-fold cross-validation on the Auto 
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>Hitters <span class="op">=</span> load_data(<span class="st">"Hitters"</span>).dropna()</span>
 <span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>Hitters.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="hitters-data" class="cell-output cell-output-display" data-execution_count="50">
+<div id="hitters-data" class="cell-output cell-output-display" data-execution_count="21">
 <div>
 
 
@@ -2727,7 +2728,7 @@ Table&nbsp;1: Model selection scores from ten-fold cross-validation on the Auto 
 </div>
 </div>
 <p>After removing observations with missing values and representing categorical variables by dummy variables, we obtain <span class="math inline">\(n=263\)</span> observations and <span class="math inline">\(p=19\)</span> explanatory variables.</p>
-<div id="512a60d4" class="cell" data-execution_count="22">
+<div id="f5c2761c" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>y_hitters <span class="op">=</span> Hitters[<span class="st">"Salary"</span>].to_numpy()</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>X_hitters <span class="op">=</span> pd.get_dummies(</span>
@@ -2851,7 +2852,7 @@ p_{\mathrm{ext}}
 Table&nbsp;2: Ten-fold cross-validation results for the original and extended Hitters models.
 </figcaption>
 <div aria-describedby="tbl-hitters-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="54">
+<div class="cell-output cell-output-display" data-execution_count="25">
 <div>
 
 
@@ -3071,7 +3072,7 @@ Figure&nbsp;10: Ten-fold CV RMSE on the extended Hitters design. Dots mark the m
 Table&nbsp;3: Selected tuning parameters and minimum CV RMSE in thousands of US dollars.
 </figcaption>
 <div aria-describedby="tbl-hitters-race-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="57">
+<div class="cell-output cell-output-display" data-execution_count="28">
 <div>
 
 

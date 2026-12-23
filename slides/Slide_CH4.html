@@ -1309,7 +1309,7 @@ R_n=\mathbb E[R(\widehat g_n)]
 <section id="idea-of-cross-validation-ctn.-3" class="slide level2 center">
 <h2>Idea of Cross-Validation (ctn.)</h2>
 <h3 id="example-the-auto-data-set-ctn.-2">Example: The Auto data set (ctn.)</h3>
-<div id="1d65beb6" class="cell" data-execution_count="2">
+<div id="343ba780" class="cell" data-execution_count="2">
 <details open class="code-fold">
 <summary>Python code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href aria-label="1"></a>url <span class="op">=</span> <span class="st">&quot;https://raw.githubusercontent.com/intro-stat-learning/ISLP_labs/main/Auto.csv&quot;</span></span>
@@ -1322,7 +1322,7 @@ R_n=\mathbb E[R(\widehat g_n)]
 <div class="cell-output cell-output-stdout">
 <pre><code>(392, 9)</code></pre>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="2">
+<div class="cell-output cell-output-display" data-execution_count="189">
 <div>
 <style scoped>
 .dataframe tbody tr th:only-of-type {
@@ -1574,7 +1574,7 @@ Figure 1: Fuel economy versus horsepower in the Auto data set, with least squar
 <section id="validation-set-approach-ctn.-4" class="slide level2 center">
 <h2>Validation set approach (ctn.)</h2>
 <h3 id="example-randomly-splitting-the-auto-data-set-ctn.">Example: Randomly splitting the Auto data set (ctn.)</h3>
-<div id="c6393d01" class="cell" data-execution_count="4">
+<div id="7a882e5d" class="cell" data-execution_count="4">
 <details open class="code-fold">
 <summary>Python code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href aria-label="1"></a>degrees <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">11</span>)</span>
@@ -1594,7 +1594,7 @@ Figure 1: Fuel economy versus horsepower in the Auto data set, with least squar
 <span id="cb4-15"><a href aria-label="15"></a>pd.DataFrame({<span class="st">&quot;Degree&quot;</span>: degrees,</span>
 <span id="cb4-16"><a href aria-label="16"></a>              <span class="st">&quot;Validation MSE&quot;</span>: val_errors}).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="191">
 <div>
 <style scoped>
 .dataframe tbody tr th:only-of-type {
@@ -1847,7 +1847,7 @@ e_i
 <section id="loocv-ctn.-5" class="slide level2 center">
 <h2>LOOCV (ctn.)</h2>
 <h3 id="example-loocv-for-the-auto-data-set">Example: LOOCV for the Auto data set</h3>
-<div id="1f46d4f9" class="cell" data-execution_count="6">
+<div id="e93c12b3" class="cell" data-execution_count="6">
 <details open class="code-fold">
 <summary>Python code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href aria-label="1"></a><span class="kw">def</span> loocv_ols(x, y, d):</span>
@@ -1865,7 +1865,7 @@ e_i
 <span id="cb6-13"><a href aria-label="13"></a></span>
 <span id="cb6-14"><a href aria-label="14"></a>pd.DataFrame({<span class="st">&quot;Degree&quot;</span>: degrees, <span class="st">&quot;LOOCV MSE&quot;</span>: loo_errors}).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="6">
+<div class="cell-output cell-output-display" data-execution_count="193">
 <div>
 <style scoped>
 .dataframe tbody tr th:only-of-type {
@@ -2022,7 +2022,7 @@ L_k=\frac{1}{n_k}\sum_{i\in I_k}(Y_i-\widehat g^{(-k)}(X_i))^2
 <section id="k-fold-cv-ctn.-3" class="slide level2 center">
 <h2>K-fold CV (ctn.)</h2>
 <h3 id="example-10-fold-cv-for-the-auto-data-set-ctn.">Example: 10-fold CV for the Auto data set (ctn.)</h3>
-<div id="807f3c24" class="cell" data-execution_count="8">
+<div id="1c73e506" class="cell" data-execution_count="8">
 <details open class="code-fold">
 <summary>Python code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href aria-label="1"></a><span class="kw">def</span> kfold_errors(K, rng):</span>
@@ -2042,7 +2042,7 @@ L_k=\frac{1}{n_k}\sum_{i\in I_k}(Y_i-\widehat g^{(-k)}(X_i))^2
 <span id="cb7-15"><a href aria-label="15"></a>              <span class="st">&quot;LOOCV MSE&quot;</span>: loo_errors,</span>
 <span id="cb7-16"><a href aria-label="16"></a>              <span class="st">&quot;10-fold CV MSE&quot;</span>: cv10_errors}).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="8">
+<div class="cell-output cell-output-display" data-execution_count="195">
 <div>
 <style scoped>
 .dataframe tbody tr th:only-of-type {
@@ -2493,7 +2493,7 @@ a_n^*\in\underset{a\in\mathcal A}{\arg\min}\;R_n(a).
 <section id="model-selection-as-a-statistical-problem-ctn.-1" class="slide level2 center">
 <h2>Model selection as a statistical problem (ctn.)</h2>
 <p><strong>Example: polynomial regression.</strong> In the previous section, we evaluated polynomial degrees <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">d=1,\ldots,10</annotation></semantics></math> for the regression of fuel economy on horsepower. Choosing the degree by ten-fold cross-validation is already an example of model selection.</p>
-<div id="e161598e" class="cell" data-execution_count="10">
+<div id="de00a872" class="cell" data-execution_count="10">
 <details open class="code-fold">
 <summary>Python code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href aria-label="1"></a>selected_degree <span class="op">=</span> degrees[np.argmin(cv10_errors)]</span>
@@ -2625,7 +2625,7 @@ j^*&amp;\in\underset{j\in\widehat S_{s+1}}{\arg\min}
 <h2>Subset selection (ctn.)</h2>
 <h3 id="example-predicting-fuel-economy-using-several-variables-ctn.">Example: Predicting fuel economy using several variables (ctn.)</h3>
 <p>Let us first examine the subsets found by best subset selection on the full data.</p>
-<div id="ea5fcd86" class="cell" data-execution_count="12">
+<div id="4fe422aa" class="cell" data-execution_count="12">
 <details open class="code-fold">
 <summary>Python code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href aria-label="1"></a>best_path <span class="op">=</span> subset_path(X_auto, y_auto, method<span class="op">=</span><span class="st">&quot;best&quot;</span>)</span>
@@ -2638,7 +2638,7 @@ j^*&amp;\in\underset{j\in\widehat S_{s+1}}{\arg\min}
 <span id="cb11-8"><a href aria-label="8"></a>                     <span class="cf">for</span> S <span class="kw">in</span> best_path]</span>
 <span id="cb11-9"><a href aria-label="9"></a>}).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="12">
+<div class="cell-output cell-output-display" data-execution_count="199">
 <div>
 <style scoped>
 .dataframe tbody tr th:only-of-type {
@@ -2792,7 +2792,7 @@ Figure 5: Ten-fold CV error for the three subset-selection procedures, with sub
 <h2>Subset selection (ctn.)</h2>
 <h3 id="choosing-the-number-of-predictors-by-cross-validation-ctn.-2">Choosing the number of predictors by cross-validation (ctn.)</h3>
 <p>For each method, choose the size with the smallest CV error and run the subset selection again on the complete sample.</p>
-<div id="408e987f" class="cell" data-execution_count="14">
+<div id="06c9936e" class="cell" data-execution_count="14">
 <details open class="code-fold">
 <summary>Python code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href aria-label="1"></a>subset_results <span class="op">=</span> []</span>
@@ -2812,7 +2812,7 @@ Figure 5: Ten-fold CV error for the three subset-selection procedures, with sub
 <span id="cb13-15"><a href aria-label="15"></a></span>
 <span id="cb13-16"><a href aria-label="16"></a>pd.DataFrame(subset_results).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="14">
+<div class="cell-output cell-output-display" data-execution_count="201">
 <div>
 <style scoped>
 .dataframe tbody tr th:only-of-type {
@@ -3291,7 +3291,7 @@ Figure 6: Cross-validation curves for ridge and LASSO regression on the Auto da
 <span id="cb15-35"><a href aria-label="35"></a></span>
 <span id="cb15-36"><a href aria-label="36"></a>pd.DataFrame(regularization_results).<span class="bu">round</span>(<span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="fig-auto-coefficient-paths" class="cell quarto-float quarto-figure quarto-figure-center" data-fig-height="4.5" data-execution_count="16" data-fig-width="10">
+<div id="fig-auto-coefficient-paths" class="cell quarto-float quarto-figure quarto-figure-center" data-fig-height="4.5" data-fig-width="10" data-execution_count="16">
 <figure class="quarto-float quarto-float-fig">
 <div aria-describedby="fig-auto-coefficient-paths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output cell-output-display">
@@ -3306,7 +3306,7 @@ Figure 6: Cross-validation curves for ridge and LASSO regression on the Auto da
 </figure>
 </div>
 </div>
-<div id="fig-auto-coefficient-paths-2" class="cell-output cell-output-display quarto-float quarto-figure quarto-figure-center" data-execution_count="16">
+<div id="fig-auto-coefficient-paths-2" class="cell-output cell-output-display quarto-float quarto-figure quarto-figure-center" data-execution_count="203">
 <figure class="quarto-float quarto-subfloat-fig">
 <div aria-describedby="fig-auto-coefficient-paths-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div>
@@ -3388,9 +3388,6 @@ Figure 7
 </div>
 </div>
 </div>
-</section>
-<section id="dimension-reduction-methods" class="slide level2 center">
-<h2>Dimension reduction methods</h2>
 <p>So far, we have controlled model flexibility either by selecting original predictors or by shrinking their coefficients. A third approach is to construct a smaller number of new explanatory variables.</p>
 <p>Starting with the standardized predictors <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>i</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>Z</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>Z</mi><mrow><mi>i</mi><mi>p</mi></mrow></msub><msup><mo stretchy="false" form="postfix">)</mo><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">Z_i=(Z_{i1},\ldots,Z_{ip})^\top</annotation></semantics></math>, consider <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>≤</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">M\leq p</annotation></semantics></math> linear combinations</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>i</mi><mi>m</mi></mrow></msub><mo>=</mo><msubsup><mi>w</mi><mi>m</mi><mi>⊤</mi></msubsup><msub><mi>Z</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>m</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>M</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
@@ -3401,6 +3398,9 @@ T_{im}=w_m^\top Z_i,
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>i</mi></msub><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><munderover><mo>∑</mo><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><mi>M</mi></munderover><msub><mi>θ</mi><mi>m</mi></msub><msub><mi>T</mi><mrow><mi>i</mi><mi>m</mi></mrow></msub><mo>+</mo><msub><mi>ε</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
 Y_i=\beta_0+\sum_{m=1}^M\theta_m T_{im}+\varepsilon_i.
 </annotation></semantics></math></p>
+</section>
+<section id="dimension-reduction-methods-ctn." class="slide level2 center">
+<h2>Dimension reduction methods (ctn.)</h2>
 <p>This is still linear regression in the original predictors, since</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><mi>M</mi></munderover><msub><mi>θ</mi><mi>m</mi></msub><msubsup><mi>w</mi><mi>m</mi><mi>⊤</mi></msubsup><msub><mi>Z</mi><mi>i</mi></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><munderover><mo>∑</mo><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><mi>M</mi></munderover><msub><mi>θ</mi><mi>m</mi></msub><msub><mi>w</mi><mi>m</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></msup><msub><mi>Z</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
 \sum_{m=1}^M\theta_m w_m^\top Z_i
@@ -3408,7 +3408,7 @@ Y_i=\beta_0+\sum_{m=1}^M\theta_m T_{im}+\varepsilon_i.
 </annotation></semantics></math></p>
 <p>However, the slope vector is restricted to the subspace generated by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>w</mi><mi>M</mi></msub></mrow><annotation encoding="application/x-tex">w_1,\ldots,w_M</annotation></semantics></math>. The key question is how to choose these directions.</p>
 </section>
-<section id="dimension-reduction-methods-ctn." class="slide level2 center">
+<section id="dimension-reduction-methods-ctn.-1" class="slide level2 center">
 <h2>Dimension reduction methods (ctn.)</h2>
 <h3 id="principal-components-regression-pcr">Principal components regression (PCR)</h3>
 <p>Principal component analysis chooses directions along which the predictors have the greatest empirical variation. For the centered standardized design matrix <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝒁</mi><annotation encoding="application/x-tex">\mathbf Z</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><msup><mi mathvariant="bold-italic">𝒁</mi><mi>⊤</mi></msup><mi mathvariant="bold-italic">𝒁</mi><mi>/</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">G=\mathbf Z^\top\mathbf Z/t</annotation></semantics></math>, the first principal component direction is</p>
@@ -3419,13 +3419,13 @@ w_1\in\underset{\|w\|_2=1}{\arg\max}\;
 </annotation></semantics></math></p>
 <p>It is therefore an eigenvector of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> corresponding to its largest eigenvalue. The remaining directions are chosen orthogonal to the preceding directions and ordered by decreasing eigenvalue.</p>
 </section>
-<section id="dimension-reduction-methods-ctn.-1" class="slide level2 center">
+<section id="dimension-reduction-methods-ctn.-2" class="slide level2 center">
 <h2>Dimension reduction methods (ctn.)</h2>
 <h3 id="principal-components-regression-pcr-ctn.">Principal components regression (PCR) (ctn.)</h3>
 <p>In principal components regression, we regress the response on the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> principal component scores. Thus PCR estimates only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> slope coefficients in the new coordinates. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">M=p</annotation></semantics></math> and full column rank, we recover OLS.</p>
 <p>PCR can be particularly useful when the original predictors are strongly correlated. By omitting directions of small predictor variation, it avoids estimating coefficients in precisely those directions where OLS is potentially unstable. Observe, however, that PCA does not use the response <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>: a direction of small predictor variation may still be important for predicting the response.</p>
 </section>
-<section id="dimension-reduction-methods-ctn.-2" class="slide level2 center">
+<section id="dimension-reduction-methods-ctn.-3" class="slide level2 center">
 <h2>Dimension reduction methods (ctn.)</h2>
 <h3 id="partial-least-squares-pls">Partial least squares (PLS)</h3>
 <p>Partial least squares also constructs linear combinations, but it takes the response into account when choosing the directions. For centered data, the first direction of the standard single-response PLS procedure can be obtained by maximizing the squared empirical covariance between the score and the response:</p>
@@ -3433,6 +3433,10 @@ w_1\in\underset{\|w\|_2=1}{\arg\max}\;
 w_1\in\underset{\|w\|_2=1}{\arg\max}\;
 \left(\frac1t w^\top\mathbf Z^\top\mathbf Y_c\right)^2.
 </annotation></semantics></math></p>
+</section>
+<section id="dimension-reduction-methods-ctn.-4" class="slide level2 center">
+<h2>Dimension reduction methods (ctn.)</h2>
+<h3 id="partial-least-squares-pls-ctn.">Partial least squares (PLS) (ctn.)</h3>
 <p>If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi mathvariant="bold-italic">𝒁</mi><mi>⊤</mi></msup><msub><mi mathvariant="bold-italic">𝒀</mi><mi>c</mi></msub><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mathbf Z^\top\mathbf Y_c\neq0</annotation></semantics></math>, a maximizing direction is</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><msup><mi mathvariant="bold-italic">𝒁</mi><mi>⊤</mi></msup><msub><mi mathvariant="bold-italic">𝒀</mi><mi>c</mi></msub></mrow><mrow><mo stretchy="false" form="postfix">∥</mo><msup><mi mathvariant="bold-italic">𝒁</mi><mi>⊤</mi></msup><msub><mi mathvariant="bold-italic">𝒀</mi><mi>c</mi></msub><msub><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msub></mrow></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">
 w_1=\frac{\mathbf Z^\top\mathbf Y_c}
@@ -3441,7 +3445,7 @@ w_1=\frac{\mathbf Z^\top\mathbf Y_c}
 <p>up to its sign. Subsequent PLS components are constructed after removing the variation explained by previous components from the predictor and response matrices. We do not study the full algorithm here.</p>
 <p>The main distinction is that PCR selects directions based on the variation in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>, whereas PLS also uses information about the relationship between <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>. In both cases, the number of components <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> controls the flexibility and can be selected by cross-validation.</p>
 </section>
-<section id="dimension-reduction-methods-ctn.-3" class="slide level2 center">
+<section id="dimension-reduction-methods-ctn.-5" class="slide level2 center">
 <h2>Dimension reduction methods (ctn.)</h2>
 <h3 id="example-selecting-the-number-of-components-for-the-auto-data">Example: Selecting the number of components for the Auto data</h3>
 <p>For this example, we compare PCR and PLS using the same data and folds as above. Both the standardization and the computation of principal or partial least squares components must be repeated within each training fold.</p>
@@ -3495,11 +3499,11 @@ Figure 8: CV error as a function of the number of components in PCR and PLS.
 </div>
 </div>
 </section>
-<section id="dimension-reduction-methods-ctn.-4" class="slide level2 center">
+<section id="dimension-reduction-methods-ctn.-6" class="slide level2 center">
 <h2>Dimension reduction methods (ctn.)</h2>
 <h3 id="example-selecting-the-number-of-components-for-the-auto-data-ctn.">Example: Selecting the number of components for the Auto data (ctn.)</h3>
 <p>For this example, one can choose the number of components with the smallest CV MSE, also allowing the intercept-only predictor (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">M=0</annotation></semantics></math>) as a candidate. The selected directions and the regression coefficients must then be estimated again on the full sample.</p>
-<div id="ab8d1e5d" class="cell" data-execution_count="18">
+<div id="528fe68d" class="cell" data-execution_count="18">
 <details open class="code-fold">
 <summary>Python code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href aria-label="1"></a>component_results <span class="op">=</span> []</span>
@@ -3521,7 +3525,7 @@ Figure 8: CV error as a function of the number of components in PCR and PLS.
 <span id="cb17-17"><a href aria-label="17"></a></span>
 <span id="cb17-18"><a href aria-label="18"></a>pd.DataFrame(component_results).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="18">
+<div class="cell-output cell-output-display" data-execution_count="205">
 <div>
 <style scoped>
 .dataframe tbody tr th:only-of-type {
@@ -3563,10 +3567,10 @@ text-align: right;
 </div>
 </div>
 </div>
+<p>We now have several ways of estimating a linear regression. For the Auto example, we have used the same response, the same six potential predictors and the same ten-fold partition. This allows us to compare the estimated prediction errors on a common scale.</p>
 </section>
 <section id="comparing-the-model-selection-procedures" class="slide level2 center">
 <h2>Comparing the model selection procedures</h2>
-<p>We now have several ways of estimating a linear regression. For the Auto example, we have used the same response, the same six potential predictors and the same ten-fold partition. This allows us to compare the estimated prediction errors on a common scale.</p>
 <div class="cell" data-execution_count="19">
 <details open class="code-fold">
 <summary>Python code</summary>
@@ -3595,7 +3599,7 @@ text-align: right;
 Table 1: Model selection scores from ten-fold cross-validation on the Auto data. These are tuning scores, not independent test errors.
 </figcaption>
 <div aria-describedby="tbl-auto-method-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="19">
+<div class="cell-output cell-output-display" data-execution_count="206">
 <div>
 <style scoped>
 .dataframe tbody tr th:only-of-type {
@@ -3715,6 +3719,10 @@ text-align: right;
 <h3 id="a-high-dimensional-example-hitters">A high-dimensional example: Hitters</h3>
 <p>So far, we have considered a regression problem with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>392</mn></mrow><annotation encoding="application/x-tex">n=392</annotation></semantics></math> observations and only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">p=6</annotation></semantics></math> explanatory variables. In such a setting, the potential benefits of regularization and dimension reduction may be relatively modest.</p>
 <p>We now consider the <strong>Hitters</strong> data from James et al. (2023), which contain performance statistics and salary information for Major League Baseball players. Our objective is to predict a player’s salary (in thousands of US dollars) from their previous performance and career statistics.</p>
+</section>
+<section id="comparing-the-model-selection-procedures-ctn.-4" class="slide level2 center">
+<h2>Comparing the model selection procedures (ctn.)</h2>
+<h3 id="a-high-dimensional-example-hitters-ctn.">A high-dimensional example: Hitters (ctn.)</h3>
 <div id="cell-hitters-data" class="cell" data-execution_count="20">
 <details open class="code-fold">
 <summary>Python code</summary>
@@ -3724,7 +3732,7 @@ text-align: right;
 <span id="cb19-4"><a href aria-label="4"></a></span>
 <span id="cb19-5"><a href aria-label="5"></a>Hitters.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="hitters-data" class="cell-output cell-output-display" data-execution_count="20">
+<div id="hitters-data" class="cell-output cell-output-display" data-execution_count="207">
 <div>
 <style scoped>
 .dataframe tbody tr th:only-of-type {
@@ -3887,11 +3895,11 @@ text-align: right;
 </div>
 </div>
 </section>
-<section id="comparing-the-model-selection-procedures-ctn.-4" class="slide level2 center">
+<section id="comparing-the-model-selection-procedures-ctn.-5" class="slide level2 center">
 <h2>Comparing the model selection procedures (ctn.)</h2>
-<h3 id="a-high-dimensional-example-hitters-ctn.">A high-dimensional example: Hitters (ctn.)</h3>
+<h3 id="a-high-dimensional-example-hitters-ctn.-1">A high-dimensional example: Hitters (ctn.)</h3>
 <p>After removing observations with missing values and representing categorical variables by dummy variables, we obtain <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>263</mn></mrow><annotation encoding="application/x-tex">n=263</annotation></semantics></math> observations and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>19</mn></mrow><annotation encoding="application/x-tex">p=19</annotation></semantics></math> explanatory variables.</p>
-<div id="36f2f3c2" class="cell" data-execution_count="21">
+<div id="4a1542bb" class="cell" data-execution_count="21">
 <details open class="code-fold">
 <summary>Python code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href aria-label="1"></a>y_hitters <span class="op">=</span> Hitters[<span class="st">&quot;Salary&quot;</span>].to_numpy()</span>
@@ -3908,9 +3916,9 @@ text-align: right;
 </div>
 </div>
 </section>
-<section id="comparing-the-model-selection-procedures-ctn.-5" class="slide level2 center">
+<section id="comparing-the-model-selection-procedures-ctn.-6" class="slide level2 center">
 <h2>Comparing the model selection procedures (ctn.)</h2>
-<h3 id="a-high-dimensional-example-hitters-ctn.-1">A high-dimensional example: Hitters (ctn.)</h3>
+<h3 id="a-high-dimensional-example-hitters-ctn.-2">A high-dimensional example: Hitters (ctn.)</h3>
 <p>There is little reason to assume that the relationship between a player’s performance and salary is necessarily linear and additive. For example, the effect of an additional home run may depend on the player’s experience, and the financial return to additional years of experience may diminish over time.</p>
 <p>We therefore consider a more flexible regression model containing all pairwise interactions and quadratic terms:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>i</mi></msub><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>p</mi></munderover><msub><mi>β</mi><mi>j</mi></msub><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>+</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi mathvariant="script">𝒞</mi></mrow></munder><msub><mi>γ</mi><mi>j</mi></msub><msubsup><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow><mn>2</mn></msubsup><mo>+</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>&lt;</mo><mi>k</mi></mrow></munder><msub><mi>δ</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>X</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>+</mo><msub><mi>ε</mi><mi>i</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">
@@ -3922,6 +3930,10 @@ Y_i
 +\varepsilon_i,
 </annotation></semantics></math></p>
 <p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="script">𝒞</mi><annotation encoding="application/x-tex">\mathcal C</annotation></semantics></math> denotes the set of quantitative predictors. We exclude squared dummy variables because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow><mn>2</mn></msubsup><mo>=</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">X_{ij}^2=X_{ij}</annotation></semantics></math> whenever <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">X_{ij}\in\{0,1\}</annotation></semantics></math>.</p>
+</section>
+<section id="comparing-the-model-selection-procedures-ctn.-7" class="slide level2 center">
+<h2>Comparing the model selection procedures (ctn.)</h2>
+<h3 id="a-high-dimensional-example-hitters-ctn.-3">A high-dimensional example: Hitters (ctn.)</h3>
 <p>Although this model is nonlinear in the original explanatory variables, it remains <strong>linear in its coefficients</strong>. Consequently, we can apply all the estimation methods introduced above.</p>
 <div id="hitters-extended-design" class="cell" data-execution_count="22">
 <details open class="code-fold">
@@ -3948,10 +3960,6 @@ Y_i
 <pre><code>(263, 206)</code></pre>
 </div>
 </div>
-</section>
-<section id="comparing-the-model-selection-procedures-ctn.-6" class="slide level2 center">
-<h2>Comparing the model selection procedures (ctn.)</h2>
-<h3 id="a-high-dimensional-example-hitters-ctn.-2">A high-dimensional example: Hitters (ctn.)</h3>
 <p>The number of explanatory variables has increased considerably:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><munder><munder><mn>19</mn><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">original predictors</mtext></munder><mo>+</mo><munder><munder><mn>16</mn><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">quadratic terms</mtext></munder><mo>+</mo><munder><munder><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>19</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">interactions</mtext></munder><mo>=</mo><mn>206</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
 p_{\mathrm{ext}}
@@ -3960,20 +3968,13 @@ p_{\mathrm{ext}}
 +\underbrace{\binom{19}{2}}_{\text{interactions}}
 =206.
 </annotation></semantics></math></p>
-<p>Recall that in ten-fold cross-validation, each training sample contains approximately <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.9</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">0.9n</annotation></semantics></math> observations. Consequently,</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><msub><mi>p</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>+</mo><mn>1</mn></mrow><mrow><mn>0.9</mn><mi>n</mi></mrow></mfrac><mo>=</mo><mfrac><mn>207</mn><mrow><mn>0.9</mn><mo>⋅</mo><mn>263</mn></mrow></mfrac><mo>≈</mo><mn>0.875</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
-\frac{p_{\mathrm{ext}}+1}{0.9n}
-=\frac{207}{0.9\cdot263}
-\approx 0.875.
-</annotation></semantics></math></p>
-<p>We are now estimating almost as many coefficients as we have training observations. Moreover, many of the newly constructed predictors are highly correlated, and some are linearly dependent within individual training folds.</p>
-<p>This is precisely the setting in which we expect regularization to be particularly useful.</p>
+<p>We are now estimating almost as many coefficients as we have training observations. Moreover, many of the newly constructed predictors are highly correlated, and some are linearly dependent within individual training folds. This is precisely the setting in which we expect regularization to be particularly useful.</p>
 </section>
-<section id="comparing-the-model-selection-procedures-ctn.-7" class="slide level2 center">
+<section id="comparing-the-model-selection-procedures-ctn.-8" class="slide level2 center">
 <h2>Comparing the model selection procedures (ctn.)</h2>
-<h3 id="a-high-dimensional-example-hitters-ctn.-3">A high-dimensional example: Hitters (ctn.)</h3>
+<h3 id="a-high-dimensional-example-hitters-ctn.-4">A high-dimensional example: Hitters (ctn.)</h3>
 <p>We compare OLS and ridge regression using both the original and the extended set of predictors. As before, we use the same ten-fold partition for all specifications and perform standardization separately within each training fold.</p>
-<div id="hitters-cv" class="cell" data-execution_count="23">
+<div class="cell" data-execution_count="23">
 <details open class="code-fold">
 <summary>Python code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href aria-label="1"></a>n_hitters <span class="op">=</span> <span class="bu">len</span>(y_hitters)</span>
@@ -3994,47 +3995,43 @@ p_{\mathrm{ext}}
 <span id="cb24-16"><a href aria-label="16"></a></span>
 <span id="cb24-17"><a href aria-label="17"></a>        predictions[valid] <span class="op">=</span> model.predict(X[valid]).ravel()</span>
 <span id="cb24-18"><a href aria-label="18"></a></span>
-<span id="cb24-19"><a href aria-label="19"></a>    <span class="cf">return</span> np.mean((y_hitters <span class="op">-</span> predictions)<span class="op">**</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb24-19"><a href aria-label="19"></a>    <span class="cf">return</span> np.mean((y_hitters <span class="op">-</span> predictions)<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb24-20"><a href aria-label="20"></a></span>
+<span id="cb24-21"><a href aria-label="21"></a>hitters_results <span class="op">=</span> []</span>
+<span id="cb24-22"><a href aria-label="22"></a></span>
+<span id="cb24-23"><a href aria-label="23"></a><span class="cf">for</span> specification, X <span class="kw">in</span> [</span>
+<span id="cb24-24"><a href aria-label="24"></a>    (<span class="st">&quot;Original&quot;</span>, X_hitters.to_numpy()),</span>
+<span id="cb24-25"><a href aria-label="25"></a>    (<span class="st">&quot;Extended&quot;</span>, X_extended)</span>
+<span id="cb24-26"><a href aria-label="26"></a>]:</span>
+<span id="cb24-27"><a href aria-label="27"></a>    ols_error <span class="op">=</span> hitters_cv_mse(</span>
+<span id="cb24-28"><a href aria-label="28"></a>        X, <span class="kw">lambda</span> t: make_pipeline(</span>
+<span id="cb24-29"><a href aria-label="29"></a>            StandardScaler(), LinearRegression()</span>
+<span id="cb24-30"><a href aria-label="30"></a>        )</span>
+<span id="cb24-31"><a href aria-label="31"></a>    )</span>
+<span id="cb24-32"><a href aria-label="32"></a></span>
+<span id="cb24-33"><a href aria-label="33"></a>    ridge_errors <span class="op">=</span> np.array([</span>
+<span id="cb24-34"><a href aria-label="34"></a>        hitters_cv_mse(</span>
+<span id="cb24-35"><a href aria-label="35"></a>            X, <span class="kw">lambda</span> t: regularized_model(<span class="st">&quot;Ridge&quot;</span>, lam, t)</span>
+<span id="cb24-36"><a href aria-label="36"></a>        )</span>
+<span id="cb24-37"><a href aria-label="37"></a>        <span class="cf">for</span> lam <span class="kw">in</span> lambda_grids[<span class="st">&quot;Ridge&quot;</span>]</span>
+<span id="cb24-38"><a href aria-label="38"></a>    ])</span>
+<span id="cb24-39"><a href aria-label="39"></a></span>
+<span id="cb24-40"><a href aria-label="40"></a>    hitters_results.append({</span>
+<span id="cb24-41"><a href aria-label="41"></a>        <span class="st">&quot;Specification&quot;</span>: specification,</span>
+<span id="cb24-42"><a href aria-label="42"></a>        <span class="st">&quot;Predictors&quot;</span>: X.shape[<span class="dv">1</span>],</span>
+<span id="cb24-43"><a href aria-label="43"></a>        <span class="st">&quot;OLS CV RMSE&quot;</span>: np.sqrt(ols_error),</span>
+<span id="cb24-44"><a href aria-label="44"></a>        <span class="st">&quot;Ridge CV RMSE&quot;</span>: np.sqrt(ridge_errors.<span class="bu">min</span>())</span>
+<span id="cb24-45"><a href aria-label="45"></a>    })</span>
+<span id="cb24-46"><a href aria-label="46"></a></span>
+<span id="cb24-47"><a href aria-label="47"></a>pd.DataFrame(hitters_results).<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-</div>
-<div class="cell" data-execution_count="24">
-<details open class="code-fold">
-<summary>Python code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href aria-label="1"></a>hitters_results <span class="op">=</span> []</span>
-<span id="cb25-2"><a href aria-label="2"></a></span>
-<span id="cb25-3"><a href aria-label="3"></a><span class="cf">for</span> specification, X <span class="kw">in</span> [</span>
-<span id="cb25-4"><a href aria-label="4"></a>    (<span class="st">&quot;Original&quot;</span>, X_hitters.to_numpy()),</span>
-<span id="cb25-5"><a href aria-label="5"></a>    (<span class="st">&quot;Extended&quot;</span>, X_extended)</span>
-<span id="cb25-6"><a href aria-label="6"></a>]:</span>
-<span id="cb25-7"><a href aria-label="7"></a>    ols_error <span class="op">=</span> hitters_cv_mse(</span>
-<span id="cb25-8"><a href aria-label="8"></a>        X, <span class="kw">lambda</span> t: make_pipeline(</span>
-<span id="cb25-9"><a href aria-label="9"></a>            StandardScaler(), LinearRegression()</span>
-<span id="cb25-10"><a href aria-label="10"></a>        )</span>
-<span id="cb25-11"><a href aria-label="11"></a>    )</span>
-<span id="cb25-12"><a href aria-label="12"></a></span>
-<span id="cb25-13"><a href aria-label="13"></a>    ridge_errors <span class="op">=</span> np.array([</span>
-<span id="cb25-14"><a href aria-label="14"></a>        hitters_cv_mse(</span>
-<span id="cb25-15"><a href aria-label="15"></a>            X, <span class="kw">lambda</span> t: regularized_model(<span class="st">&quot;Ridge&quot;</span>, lam, t)</span>
-<span id="cb25-16"><a href aria-label="16"></a>        )</span>
-<span id="cb25-17"><a href aria-label="17"></a>        <span class="cf">for</span> lam <span class="kw">in</span> lambda_grids[<span class="st">&quot;Ridge&quot;</span>]</span>
-<span id="cb25-18"><a href aria-label="18"></a>    ])</span>
-<span id="cb25-19"><a href aria-label="19"></a></span>
-<span id="cb25-20"><a href aria-label="20"></a>    hitters_results.append({</span>
-<span id="cb25-21"><a href aria-label="21"></a>        <span class="st">&quot;Specification&quot;</span>: specification,</span>
-<span id="cb25-22"><a href aria-label="22"></a>        <span class="st">&quot;Predictors&quot;</span>: X.shape[<span class="dv">1</span>],</span>
-<span id="cb25-23"><a href aria-label="23"></a>        <span class="st">&quot;OLS CV RMSE&quot;</span>: np.sqrt(ols_error),</span>
-<span id="cb25-24"><a href aria-label="24"></a>        <span class="st">&quot;Ridge CV RMSE&quot;</span>: np.sqrt(ridge_errors.<span class="bu">min</span>())</span>
-<span id="cb25-25"><a href aria-label="25"></a>    })</span>
-<span id="cb25-26"><a href aria-label="26"></a></span>
-<span id="cb25-27"><a href aria-label="27"></a>pd.DataFrame(hitters_results).<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div id="tbl-hitters-comparison" class="cell quarto-float quarto-figure quarto-figure-center" data-execution_count="24">
+<div id="tbl-hitters-comparison" class="cell quarto-float quarto-figure quarto-figure-center" data-execution_count="23">
 <figure class="quarto-float quarto-float-tbl">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hitters-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table 2: Ten-fold cross-validation results for the original and extended Hitters models.
 </figcaption>
 <div aria-describedby="tbl-hitters-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="24">
+<div class="cell-output cell-output-display" data-execution_count="210">
 <div>
 <style scoped>
 .dataframe tbody tr th:only-of-type {
@@ -4084,9 +4081,9 @@ text-align: right;
 </div>
 <p>Here, we report the root mean squared error (RMSE) so that prediction errors are expressed in the same units as the response. In rank-deficient training samples, <code>LinearRegression()</code> returns the minimum-norm least squares solution for the standardized design.</p>
 </section>
-<section id="comparing-the-model-selection-procedures-ctn.-8" class="slide level2 center">
+<section id="comparing-the-model-selection-procedures-ctn.-9" class="slide level2 center">
 <h2>Comparing the model selection procedures (ctn.)</h2>
-<h3 id="a-high-dimensional-example-hitters-ctn.-4">A high-dimensional example: Hitters (ctn.)</h3>
+<h3 id="a-high-dimensional-example-hitters-ctn.-5">A high-dimensional example: Hitters (ctn.)</h3>
 <p>The results illustrate two important aspects of the <strong>bias–variance tradeoff</strong>.</p>
 <ul>
 <li>For the original specification, ridge regression only slightly improves upon OLS. The number of predictors is relatively small compared with the sample size.</li>
@@ -4094,9 +4091,9 @@ text-align: right;
 </ul>
 <p>The additional explanatory variables potentially allow us to approximate the conditional expectation more accurately. However, estimating their coefficients without restrictions introduces substantial estimation variance. Regularization allows us to exploit the additional flexibility while controlling this variance.</p>
 </section>
-<section id="comparing-the-model-selection-procedures-ctn.-9" class="slide level2 center">
+<section id="comparing-the-model-selection-procedures-ctn.-10" class="slide level2 center">
 <h2>Comparing the model selection procedures (ctn.)</h2>
-<h3 id="a-high-dimensional-example-hitters-ctn.-5">A high-dimensional example: Hitters (ctn.)</h3>
+<h3 id="a-high-dimensional-example-hitters-ctn.-6">A high-dimensional example: Hitters (ctn.)</h3>
 <div class="callout callout-important callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -4112,142 +4109,141 @@ text-align: right;
 </div>
 </div>
 </section>
-<section id="comparing-the-model-selection-procedures-ctn.-10" class="slide level2 center">
-<h2>Comparing the model selection procedures (ctn.)</h2>
-<h3 id="a-high-dimensional-example-hitters-ctn.-6">A high-dimensional example: Hitters (ctn.)</h3>
-<p>Ridge regression substantially improved prediction for the extended model. Could we obtain a similar improvement by selecting only a few of the 206 predictors or by replacing them with a few linear combinations?</p>
-<p><strong>Which subset selection procedures are feasible?</strong> Best subset selection would require examining <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>206</mn></msup><annotation encoding="application/x-tex">2^{206}</annotation></semantics></math> models in each training fold. Forward selection is feasible because it starts with the intercept and adds one predictor at a time. Even a complete forward search considers at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>206</mn><mo>⋅</mo><mn>207</mn><mi>/</mi><mn>2</mn><mo>=</mo><mn>21</mn><mo>,</mo><mn>322</mn></mrow><annotation encoding="application/x-tex">1+206\cdot207/2=21{,}322</annotation></semantics></math> models per fold.</p>
-<p>Backward selection requires a little more care. Each training sample contains 236 or 237 observations, yet the 206 centered predictors have rank only 201 to 205 across the ten folds. Some predictors can therefore be removed without changing the training fit. We use a pivoted QR decomposition within each training fold to retain a linearly independent set spanning the same column space. We then apply backward selection to this set. The choice of which redundant columns to discard can affect subsequent selections and validation predictions.</p>
-<p>We use the same ten folds as before. For both stepwise procedures we compare subsets of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">s=0,\ldots,50</annotation></semantics></math>, and for PCR and PLS we consider <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">M=0,\ldots,50</annotation></semantics></math> components. In each case zero denotes the intercept-only model. Backward selection starts from the full independent set and works down to these sizes. For ridge and LASSO we choose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> separately on logarithmic grids.</p>
-</section>
 <section id="comparing-the-model-selection-procedures-ctn.-11" class="slide level2 center">
 <h2>Comparing the model selection procedures (ctn.)</h2>
 <h3 id="a-high-dimensional-example-hitters-ctn.-7">A high-dimensional example: Hitters (ctn.)</h3>
-<div id="hitters-comparison-paths" class="cell" data-execution_count="25">
-<details class="code-fold">
-<summary>Compute the six cross-validation curves</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb26-2"><a href aria-label="2"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb26-3"><a href aria-label="3"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb26-4"><a href aria-label="4"></a><span class="im">from</span> scipy.linalg <span class="im">import</span> qr</span>
-<span id="cb26-5"><a href aria-label="5"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
-<span id="cb26-6"><a href aria-label="6"></a><span class="im">from</span> sklearn.cross_decomposition <span class="im">import</span> PLSRegression</span>
-<span id="cb26-7"><a href aria-label="7"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> lasso_path</span>
-<span id="cb26-8"><a href aria-label="8"></a><span class="im">from</span> threadpoolctl <span class="im">import</span> threadpool_limits</span>
-<span id="cb26-9"><a href aria-label="9"></a></span>
-<span id="cb26-10"><a href aria-label="10"></a><span class="kw">def</span> forward_predictions(A, B, y, limit):</span>
-<span id="cb26-11"><a href aria-label="11"></a>    <span class="co"># Residualize all remaining columns against the selected ones.</span></span>
-<span id="cb26-12"><a href aria-label="12"></a>    A, B <span class="op">=</span> A.copy(), B.copy()</span>
-<span id="cb26-13"><a href aria-label="13"></a>    fit <span class="op">=</span> np.zeros(<span class="bu">len</span>(B))</span>
-<span id="cb26-14"><a href aria-label="14"></a>    <span class="cf">yield</span> fit.copy()</span>
-<span id="cb26-15"><a href aria-label="15"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(limit):</span>
-<span id="cb26-16"><a href aria-label="16"></a>        norms <span class="op">=</span> np.linalg.norm(A, axis<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb26-17"><a href aria-label="17"></a>        gain <span class="op">=</span> np.<span class="bu">abs</span>(A.T <span class="op">@</span> y) <span class="op">/</span> np.where(norms <span class="op">&gt;</span> <span class="fl">1e-8</span>, norms, np.inf)</span>
-<span id="cb26-18"><a href aria-label="18"></a>        j <span class="op">=</span> gain.argmax()</span>
-<span id="cb26-19"><a href aria-label="19"></a>        q, v <span class="op">=</span> A[:, j] <span class="op">/</span> norms[j], B[:, j] <span class="op">/</span> norms[j]</span>
-<span id="cb26-20"><a href aria-label="20"></a>        fit <span class="op">+=</span> v <span class="op">*</span> (q <span class="op">@</span> y)</span>
-<span id="cb26-21"><a href aria-label="21"></a>        <span class="cf">yield</span> fit.copy()</span>
-<span id="cb26-22"><a href aria-label="22"></a>        weights <span class="op">=</span> q <span class="op">@</span> A</span>
-<span id="cb26-23"><a href aria-label="23"></a>        A <span class="op">-=</span> np.outer(q, weights)</span>
-<span id="cb26-24"><a href aria-label="24"></a>        B <span class="op">-=</span> np.outer(v, weights)</span>
-<span id="cb26-25"><a href aria-label="25"></a></span>
-<span id="cb26-26"><a href aria-label="26"></a><span class="kw">def</span> backward_predictions(A, B, y, limit):</span>
-<span id="cb26-27"><a href aria-label="27"></a>    <span class="co"># Retain independent columns spanning the training design.</span></span>
-<span id="cb26-28"><a href aria-label="28"></a>    _, _, piv <span class="op">=</span> qr(A, pivoting<span class="op">=</span><span class="va">True</span>, mode<span class="op">=</span><span class="st">&quot;economic&quot;</span>)</span>
-<span id="cb26-29"><a href aria-label="29"></a>    keep <span class="op">=</span> piv[:np.linalg.matrix_rank(A)]</span>
-<span id="cb26-30"><a href aria-label="30"></a>    B <span class="op">=</span> B[:, keep]</span>
-<span id="cb26-31"><a href aria-label="31"></a>    D <span class="op">=</span> np.linalg.pinv(A[:, keep])</span>
-<span id="cb26-32"><a href aria-label="32"></a>    predictions <span class="op">=</span> np.zeros((<span class="bu">len</span>(B), limit <span class="op">+</span> <span class="dv">1</span>))</span>
-<span id="cb26-33"><a href aria-label="33"></a>    <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(keep), <span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>):</span>
-<span id="cb26-34"><a href aria-label="34"></a>        beta <span class="op">=</span> D <span class="op">@</span> y</span>
-<span id="cb26-35"><a href aria-label="35"></a>        <span class="cf">if</span> k <span class="op">&lt;=</span> limit:</span>
-<span id="cb26-36"><a href aria-label="36"></a>            predictions[:, k] <span class="op">=</span> B <span class="op">@</span> beta</span>
-<span id="cb26-37"><a href aria-label="37"></a>        <span class="co"># Removing j increases RSS by beta[j]**2 / ||D[j]||**2.</span></span>
-<span id="cb26-38"><a href aria-label="38"></a>        j <span class="op">=</span> np.argmin(beta<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> np.<span class="bu">sum</span>(D<span class="op">**</span><span class="dv">2</span>, axis<span class="op">=</span><span class="dv">1</span>))</span>
-<span id="cb26-39"><a href aria-label="39"></a>        u <span class="op">=</span> D[j] <span class="op">/</span> np.linalg.norm(D[j])</span>
-<span id="cb26-40"><a href aria-label="40"></a>        D <span class="op">=</span> np.delete(D, j, axis<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb26-41"><a href aria-label="41"></a>        D <span class="op">-=</span> np.outer(D <span class="op">@</span> u, u)</span>
-<span id="cb26-42"><a href aria-label="42"></a>        B <span class="op">=</span> np.delete(B, j, axis<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb26-43"><a href aria-label="43"></a>    <span class="cf">return</span> predictions</span>
-<span id="cb26-44"><a href aria-label="44"></a></span>
-<span id="cb26-45"><a href aria-label="45"></a>sizes <span class="op">=</span> np.arange(<span class="dv">51</span>)</span>
-<span id="cb26-46"><a href aria-label="46"></a>ridge_grid <span class="op">=</span> np.logspace(<span class="dv">2</span>, <span class="op">-</span><span class="dv">4</span>, <span class="dv">60</span>)</span>
-<span id="cb26-47"><a href aria-label="47"></a>lasso_grid <span class="op">=</span> np.logspace(<span class="fl">2.5</span>, <span class="dv">0</span>, <span class="dv">51</span>)</span>
-<span id="cb26-48"><a href aria-label="48"></a>grids <span class="op">=</span> {<span class="st">&quot;Forward&quot;</span>: sizes, <span class="st">&quot;Backward&quot;</span>: sizes, <span class="st">&quot;PCR&quot;</span>: sizes,</span>
-<span id="cb26-49"><a href aria-label="49"></a>         <span class="st">&quot;PLS&quot;</span>: sizes, <span class="st">&quot;Ridge&quot;</span>: ridge_grid, <span class="st">&quot;LASSO&quot;</span>: lasso_grid}</span>
-<span id="cb26-50"><a href aria-label="50"></a></span>
-<span id="cb26-51"><a href aria-label="51"></a><span class="kw">def</span> fold_paths(A, B, y):</span>
-<span id="cb26-52"><a href aria-label="52"></a>    limit <span class="op">=</span> sizes[<span class="op">-</span><span class="dv">1</span>]</span>
-<span id="cb26-53"><a href aria-label="53"></a>    <span class="cf">yield</span> <span class="st">&quot;Forward&quot;</span>, np.column_stack(<span class="bu">list</span>(forward_predictions(A, B, y, limit)))</span>
-<span id="cb26-54"><a href aria-label="54"></a>    <span class="cf">yield</span> <span class="st">&quot;Backward&quot;</span>, backward_predictions(A, B, y, limit)</span>
-<span id="cb26-55"><a href aria-label="55"></a></span>
-<span id="cb26-56"><a href aria-label="56"></a>    <span class="co"># PCR and ridge share the same singular vectors.</span></span>
-<span id="cb26-57"><a href aria-label="57"></a>    U, d, Vt <span class="op">=</span> np.linalg.svd(A, full_matrices<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb26-58"><a href aria-label="58"></a>    scores <span class="op">=</span> B <span class="op">@</span> Vt.T</span>
-<span id="cb26-59"><a href aria-label="59"></a>    weights <span class="op">=</span> U.T <span class="op">@</span> y</span>
-<span id="cb26-60"><a href aria-label="60"></a>    terms <span class="op">=</span> scores[:, :limit] <span class="op">*</span> (weights[:limit] <span class="op">/</span> d[:limit])</span>
-<span id="cb26-61"><a href aria-label="61"></a>    <span class="cf">yield</span> <span class="st">&quot;PCR&quot;</span>, np.column_stack([np.zeros(<span class="bu">len</span>(B)), terms.cumsum(axis<span class="op">=</span><span class="dv">1</span>)])</span>
-<span id="cb26-62"><a href aria-label="62"></a>    shrink <span class="op">=</span> d[:, <span class="va">None</span>] <span class="op">/</span> (d[:, <span class="va">None</span>]<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> <span class="bu">len</span>(A) <span class="op">*</span> ridge_grid)</span>
-<span id="cb26-63"><a href aria-label="63"></a>    <span class="cf">yield</span> <span class="st">&quot;Ridge&quot;</span>, scores <span class="op">@</span> (weights[:, <span class="va">None</span>] <span class="op">*</span> shrink)</span>
-<span id="cb26-64"><a href aria-label="64"></a></span>
-<span id="cb26-65"><a href aria-label="65"></a>    pls <span class="op">=</span> PLSRegression(n_components<span class="op">=</span>limit, scale<span class="op">=</span><span class="va">False</span>).fit(A, y)</span>
-<span id="cb26-66"><a href aria-label="66"></a>    terms <span class="op">=</span> pls.transform(B) <span class="op">*</span> pls.y_loadings_</span>
-<span id="cb26-67"><a href aria-label="67"></a>    <span class="cf">yield</span> <span class="st">&quot;PLS&quot;</span>, np.column_stack([np.zeros(<span class="bu">len</span>(B)), terms.cumsum(axis<span class="op">=</span><span class="dv">1</span>)])</span>
-<span id="cb26-68"><a href aria-label="68"></a></span>
-<span id="cb26-69"><a href aria-label="69"></a>    _, coef, gap <span class="op">=</span> lasso_path(A, y, alphas<span class="op">=</span>lasso_grid,</span>
-<span id="cb26-70"><a href aria-label="70"></a>                              max_iter<span class="op">=</span><span class="dv">100000</span>, tol<span class="op">=</span><span class="fl">1e-5</span>)</span>
-<span id="cb26-71"><a href aria-label="71"></a>    <span class="cf">yield</span> <span class="st">&quot;LASSO&quot;</span>, B <span class="op">@</span> coef</span>
-<span id="cb26-72"><a href aria-label="72"></a></span>
-<span id="cb26-73"><a href aria-label="73"></a><span class="kw">def</span> compare_hitters(X, y, folds):</span>
-<span id="cb26-74"><a href aria-label="74"></a>    errors <span class="op">=</span> {name: np.zeros(<span class="bu">len</span>(grid)) <span class="cf">for</span> name, grid <span class="kw">in</span> grids.items()}</span>
-<span id="cb26-75"><a href aria-label="75"></a>    <span class="cf">for</span> valid <span class="kw">in</span> folds:</span>
-<span id="cb26-76"><a href aria-label="76"></a>        train <span class="op">=</span> np.setdiff1d(np.arange(<span class="bu">len</span>(y)), valid)</span>
-<span id="cb26-77"><a href aria-label="77"></a>        scaler <span class="op">=</span> StandardScaler().fit(X[train])</span>
-<span id="cb26-78"><a href aria-label="78"></a>        A, B <span class="op">=</span> scaler.transform(X[train]), scaler.transform(X[valid])</span>
-<span id="cb26-79"><a href aria-label="79"></a>        mean <span class="op">=</span> y[train].mean()</span>
-<span id="cb26-80"><a href aria-label="80"></a>        <span class="cf">for</span> name, pred <span class="kw">in</span> fold_paths(A, B, y[train] <span class="op">-</span> mean):</span>
-<span id="cb26-81"><a href aria-label="81"></a>            errors[name] <span class="op">+=</span> ((y[valid, <span class="va">None</span>] <span class="op">-</span> mean <span class="op">-</span> pred)<span class="op">**</span><span class="dv">2</span>).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb26-82"><a href aria-label="82"></a>    <span class="cf">return</span> {name: np.sqrt(err <span class="op">/</span> <span class="bu">len</span>(y)) <span class="cf">for</span> name, err <span class="kw">in</span> errors.items()}</span>
-<span id="cb26-83"><a href aria-label="83"></a></span>
-<span id="cb26-84"><a href aria-label="84"></a><span class="cf">with</span> threadpool_limits(limits<span class="op">=</span><span class="dv">1</span>):</span>
-<span id="cb26-85"><a href aria-label="85"></a>    rmse <span class="op">=</span> compare_hitters(X_extended, y_hitters, folds_hitters)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
+<p>Ridge regression substantially improved prediction for the extended model. Could we obtain a similar improvement by selecting only a few of the 206 predictors or by replacing them with a few linear combinations?</p>
+<p><strong>Which subset selection procedures are feasible?</strong> Best subset selection would require examining <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>206</mn></msup><annotation encoding="application/x-tex">2^{206}</annotation></semantics></math> models in each training fold. Forward selection is feasible because it starts with the intercept and adds one predictor at a time. Even a complete forward search considers at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>206</mn><mo>⋅</mo><mn>207</mn><mi>/</mi><mn>2</mn><mo>=</mo><mn>21</mn><mo>,</mo><mn>322</mn></mrow><annotation encoding="application/x-tex">1+206\cdot207/2=21{,}322</annotation></semantics></math> models per fold.</p>
 </section>
 <section id="comparing-the-model-selection-procedures-ctn.-12" class="slide level2 center">
 <h2>Comparing the model selection procedures (ctn.)</h2>
 <h3 id="a-high-dimensional-example-hitters-ctn.-8">A high-dimensional example: Hitters (ctn.)</h3>
+<p>Backward selection requires a little more care. Each training sample contains 236 or 237 observations, yet the 206 centered predictors have rank only 201 to 205 across the ten folds. Some predictors can therefore be removed without changing the training fit. We use a pivoted QR decomposition within each training fold to retain a linearly independent set spanning the same column space. We then apply backward selection to this set. The choice of which redundant columns to discard can affect subsequent selections and validation predictions.</p>
+</section>
+<section id="comparing-the-model-selection-procedures-ctn.-13" class="slide level2 center">
+<h2>Comparing the model selection procedures (ctn.)</h2>
+<h3 id="a-high-dimensional-example-hitters-ctn.-9">A high-dimensional example: Hitters (ctn.)</h3>
+<p>We use the same ten folds as before. For both stepwise procedures we compare subsets of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">s=0,\ldots,50</annotation></semantics></math>, and for PCR and PLS we consider <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">M=0,\ldots,50</annotation></semantics></math> components. In each case zero denotes the intercept-only model. Backward selection starts from the full independent set and works down to these sizes. For ridge and LASSO we choose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> separately on logarithmic grids.</p>
 <p>Moving from left to right, we allow the fitted model more flexibility by adding predictors or components, or by reducing the penalty. The dashed line gives the CV RMSE of OLS using the original 19 predictors.</p>
-<div id="cell-fig-hitters-comparison" class="cell" data-execution_count="26">
+</section>
+<section id="comparing-the-model-selection-procedures-ctn.-14" class="slide level2 center">
+<h2>Comparing the model selection procedures (ctn.)</h2>
+<h3 id="a-high-dimensional-example-hitters-ctn.-10">A high-dimensional example: Hitters (ctn.)</h3>
+<div id="cell-fig-hitters-comparison" class="cell" data-execution_count="24">
 <details class="code-fold">
 <summary>Python code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href aria-label="1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="fl">6.4</span>), sharey<span class="op">=</span><span class="va">True</span>,</span>
-<span id="cb27-2"><a href aria-label="2"></a>                         layout<span class="op">=</span><span class="st">&quot;constrained&quot;</span>)</span>
-<span id="cb27-3"><a href aria-label="3"></a>panels <span class="op">=</span> [</span>
-<span id="cb27-4"><a href aria-label="4"></a>    ([<span class="st">&quot;Forward&quot;</span>, <span class="st">&quot;Backward&quot;</span>], <span class="st">&quot;Number of predictors&quot;</span>, <span class="st">&quot;Stepwise selection&quot;</span>),</span>
-<span id="cb27-5"><a href aria-label="5"></a>    ([<span class="st">&quot;PCR&quot;</span>, <span class="st">&quot;PLS&quot;</span>], <span class="st">&quot;Number of components&quot;</span>, <span class="st">&quot;Dimension reduction&quot;</span>),</span>
-<span id="cb27-6"><a href aria-label="6"></a>    ([<span class="st">&quot;Ridge&quot;</span>], <span class="vs">r&quot;Penalty </span><span class="dv">$</span><span class="er">\</span><span class="vs">lambda</span><span class="dv">$</span><span class="vs">&quot;</span>, <span class="st">&quot;Ridge&quot;</span>),</span>
-<span id="cb27-7"><a href aria-label="7"></a>    ([<span class="st">&quot;LASSO&quot;</span>], <span class="vs">r&quot;Penalty </span><span class="dv">$</span><span class="er">\</span><span class="vs">lambda</span><span class="dv">$</span><span class="vs">&quot;</span>, <span class="st">&quot;LASSO&quot;</span>)</span>
-<span id="cb27-8"><a href aria-label="8"></a>]</span>
-<span id="cb27-9"><a href aria-label="9"></a>baseline <span class="op">=</span> hitters_results[<span class="dv">0</span>][<span class="st">&quot;OLS CV RMSE&quot;</span>]</span>
-<span id="cb27-10"><a href aria-label="10"></a><span class="cf">for</span> ax, (names, label, title) <span class="kw">in</span> <span class="bu">zip</span>(axes.flat, panels):</span>
-<span id="cb27-11"><a href aria-label="11"></a>    ax.axhline(baseline, color<span class="op">=</span><span class="st">&quot;0.45&quot;</span>, ls<span class="op">=</span><span class="st">&quot;--&quot;</span>, lw<span class="op">=</span><span class="fl">1.2</span>)</span>
-<span id="cb27-12"><a href aria-label="12"></a>    <span class="cf">for</span> name, color <span class="kw">in</span> <span class="bu">zip</span>(names, [<span class="st">&quot;#126587&quot;</span>, <span class="st">&quot;#C34D19&quot;</span>]):</span>
-<span id="cb27-13"><a href aria-label="13"></a>        grid_values, curve <span class="op">=</span> grids[name], rmse[name]</span>
-<span id="cb27-14"><a href aria-label="14"></a>        i <span class="op">=</span> curve.argmin()</span>
-<span id="cb27-15"><a href aria-label="15"></a>        ax.plot(grid_values, curve, color<span class="op">=</span>color, label<span class="op">=</span>name, lw<span class="op">=</span><span class="fl">1.8</span>)</span>
-<span id="cb27-16"><a href aria-label="16"></a>        ax.scatter(grid_values[i], curve[i], color<span class="op">=</span>color, edgecolor<span class="op">=</span><span class="st">&quot;white&quot;</span>, s<span class="op">=</span><span class="dv">65</span>, zorder<span class="op">=</span><span class="dv">3</span>)</span>
-<span id="cb27-17"><a href aria-label="17"></a>    <span class="cf">if</span> <span class="bu">len</span>(names) <span class="op">==</span> <span class="dv">1</span>:</span>
-<span id="cb27-18"><a href aria-label="18"></a>        ax.set_xscale(<span class="st">&quot;log&quot;</span>)</span>
-<span id="cb27-19"><a href aria-label="19"></a>        ax.invert_xaxis()</span>
-<span id="cb27-20"><a href aria-label="20"></a>    <span class="cf">else</span>:</span>
-<span id="cb27-21"><a href aria-label="21"></a>        ax.legend(frameon<span class="op">=</span><span class="va">False</span>, loc<span class="op">=</span><span class="st">&quot;upper left&quot;</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">0.04</span>, <span class="dv">1</span>), ncol<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb27-22"><a href aria-label="22"></a>    ax.<span class="bu">set</span>(xlabel<span class="op">=</span>label, title<span class="op">=</span>title)</span>
-<span id="cb27-23"><a href aria-label="23"></a>    ax.grid(axis<span class="op">=</span><span class="st">&quot;y&quot;</span>, alpha<span class="op">=</span><span class="fl">.15</span>)</span>
-<span id="cb27-24"><a href aria-label="24"></a>    ax.spines[[<span class="st">&quot;top&quot;</span>, <span class="st">&quot;right&quot;</span>]].set_visible(<span class="va">False</span>)</span>
-<span id="cb27-25"><a href aria-label="25"></a><span class="cf">for</span> ax <span class="kw">in</span> axes[:, <span class="dv">0</span>]:</span>
-<span id="cb27-26"><a href aria-label="26"></a>    ax.set_ylabel(<span class="st">&quot;CV RMSE ($1,000)&quot;</span>)</span>
-<span id="cb27-27"><a href aria-label="27"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb25-2"><a href aria-label="2"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb25-3"><a href aria-label="3"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb25-4"><a href aria-label="4"></a><span class="im">from</span> scipy.linalg <span class="im">import</span> qr</span>
+<span id="cb25-5"><a href aria-label="5"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
+<span id="cb25-6"><a href aria-label="6"></a><span class="im">from</span> sklearn.cross_decomposition <span class="im">import</span> PLSRegression</span>
+<span id="cb25-7"><a href aria-label="7"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> lasso_path</span>
+<span id="cb25-8"><a href aria-label="8"></a><span class="im">from</span> threadpoolctl <span class="im">import</span> threadpool_limits</span>
+<span id="cb25-9"><a href aria-label="9"></a></span>
+<span id="cb25-10"><a href aria-label="10"></a><span class="kw">def</span> forward_predictions(A, B, y, limit):</span>
+<span id="cb25-11"><a href aria-label="11"></a>    <span class="co"># Residualize all remaining columns against the selected ones.</span></span>
+<span id="cb25-12"><a href aria-label="12"></a>    A, B <span class="op">=</span> A.copy(), B.copy()</span>
+<span id="cb25-13"><a href aria-label="13"></a>    fit <span class="op">=</span> np.zeros(<span class="bu">len</span>(B))</span>
+<span id="cb25-14"><a href aria-label="14"></a>    <span class="cf">yield</span> fit.copy()</span>
+<span id="cb25-15"><a href aria-label="15"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(limit):</span>
+<span id="cb25-16"><a href aria-label="16"></a>        norms <span class="op">=</span> np.linalg.norm(A, axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb25-17"><a href aria-label="17"></a>        gain <span class="op">=</span> np.<span class="bu">abs</span>(A.T <span class="op">@</span> y) <span class="op">/</span> np.where(norms <span class="op">&gt;</span> <span class="fl">1e-8</span>, norms, np.inf)</span>
+<span id="cb25-18"><a href aria-label="18"></a>        j <span class="op">=</span> gain.argmax()</span>
+<span id="cb25-19"><a href aria-label="19"></a>        q, v <span class="op">=</span> A[:, j] <span class="op">/</span> norms[j], B[:, j] <span class="op">/</span> norms[j]</span>
+<span id="cb25-20"><a href aria-label="20"></a>        fit <span class="op">+=</span> v <span class="op">*</span> (q <span class="op">@</span> y)</span>
+<span id="cb25-21"><a href aria-label="21"></a>        <span class="cf">yield</span> fit.copy()</span>
+<span id="cb25-22"><a href aria-label="22"></a>        weights <span class="op">=</span> q <span class="op">@</span> A</span>
+<span id="cb25-23"><a href aria-label="23"></a>        A <span class="op">-=</span> np.outer(q, weights)</span>
+<span id="cb25-24"><a href aria-label="24"></a>        B <span class="op">-=</span> np.outer(v, weights)</span>
+<span id="cb25-25"><a href aria-label="25"></a></span>
+<span id="cb25-26"><a href aria-label="26"></a><span class="kw">def</span> backward_predictions(A, B, y, limit):</span>
+<span id="cb25-27"><a href aria-label="27"></a>    <span class="co"># Retain independent columns spanning the training design.</span></span>
+<span id="cb25-28"><a href aria-label="28"></a>    _, _, piv <span class="op">=</span> qr(A, pivoting<span class="op">=</span><span class="va">True</span>, mode<span class="op">=</span><span class="st">&quot;economic&quot;</span>)</span>
+<span id="cb25-29"><a href aria-label="29"></a>    keep <span class="op">=</span> piv[:np.linalg.matrix_rank(A)]</span>
+<span id="cb25-30"><a href aria-label="30"></a>    B <span class="op">=</span> B[:, keep]</span>
+<span id="cb25-31"><a href aria-label="31"></a>    D <span class="op">=</span> np.linalg.pinv(A[:, keep])</span>
+<span id="cb25-32"><a href aria-label="32"></a>    predictions <span class="op">=</span> np.zeros((<span class="bu">len</span>(B), limit <span class="op">+</span> <span class="dv">1</span>))</span>
+<span id="cb25-33"><a href aria-label="33"></a>    <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(keep), <span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>):</span>
+<span id="cb25-34"><a href aria-label="34"></a>        beta <span class="op">=</span> D <span class="op">@</span> y</span>
+<span id="cb25-35"><a href aria-label="35"></a>        <span class="cf">if</span> k <span class="op">&lt;=</span> limit:</span>
+<span id="cb25-36"><a href aria-label="36"></a>            predictions[:, k] <span class="op">=</span> B <span class="op">@</span> beta</span>
+<span id="cb25-37"><a href aria-label="37"></a>        <span class="co"># Removing j increases RSS by beta[j]**2 / ||D[j]||**2.</span></span>
+<span id="cb25-38"><a href aria-label="38"></a>        j <span class="op">=</span> np.argmin(beta<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> np.<span class="bu">sum</span>(D<span class="op">**</span><span class="dv">2</span>, axis<span class="op">=</span><span class="dv">1</span>))</span>
+<span id="cb25-39"><a href aria-label="39"></a>        u <span class="op">=</span> D[j] <span class="op">/</span> np.linalg.norm(D[j])</span>
+<span id="cb25-40"><a href aria-label="40"></a>        D <span class="op">=</span> np.delete(D, j, axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb25-41"><a href aria-label="41"></a>        D <span class="op">-=</span> np.outer(D <span class="op">@</span> u, u)</span>
+<span id="cb25-42"><a href aria-label="42"></a>        B <span class="op">=</span> np.delete(B, j, axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb25-43"><a href aria-label="43"></a>    <span class="cf">return</span> predictions</span>
+<span id="cb25-44"><a href aria-label="44"></a></span>
+<span id="cb25-45"><a href aria-label="45"></a>sizes <span class="op">=</span> np.arange(<span class="dv">51</span>)</span>
+<span id="cb25-46"><a href aria-label="46"></a>ridge_grid <span class="op">=</span> np.logspace(<span class="dv">2</span>, <span class="op">-</span><span class="dv">4</span>, <span class="dv">60</span>)</span>
+<span id="cb25-47"><a href aria-label="47"></a>lasso_grid <span class="op">=</span> np.logspace(<span class="fl">2.5</span>, <span class="dv">0</span>, <span class="dv">51</span>)</span>
+<span id="cb25-48"><a href aria-label="48"></a>grids <span class="op">=</span> {<span class="st">&quot;Forward&quot;</span>: sizes, <span class="st">&quot;Backward&quot;</span>: sizes, <span class="st">&quot;PCR&quot;</span>: sizes,</span>
+<span id="cb25-49"><a href aria-label="49"></a>         <span class="st">&quot;PLS&quot;</span>: sizes, <span class="st">&quot;Ridge&quot;</span>: ridge_grid, <span class="st">&quot;LASSO&quot;</span>: lasso_grid}</span>
+<span id="cb25-50"><a href aria-label="50"></a></span>
+<span id="cb25-51"><a href aria-label="51"></a><span class="kw">def</span> fold_paths(A, B, y):</span>
+<span id="cb25-52"><a href aria-label="52"></a>    limit <span class="op">=</span> sizes[<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb25-53"><a href aria-label="53"></a>    <span class="cf">yield</span> <span class="st">&quot;Forward&quot;</span>, np.column_stack(<span class="bu">list</span>(forward_predictions(A, B, y, limit)))</span>
+<span id="cb25-54"><a href aria-label="54"></a>    <span class="cf">yield</span> <span class="st">&quot;Backward&quot;</span>, backward_predictions(A, B, y, limit)</span>
+<span id="cb25-55"><a href aria-label="55"></a></span>
+<span id="cb25-56"><a href aria-label="56"></a>    <span class="co"># PCR and ridge share the same singular vectors.</span></span>
+<span id="cb25-57"><a href aria-label="57"></a>    U, d, Vt <span class="op">=</span> np.linalg.svd(A, full_matrices<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb25-58"><a href aria-label="58"></a>    scores <span class="op">=</span> B <span class="op">@</span> Vt.T</span>
+<span id="cb25-59"><a href aria-label="59"></a>    weights <span class="op">=</span> U.T <span class="op">@</span> y</span>
+<span id="cb25-60"><a href aria-label="60"></a>    terms <span class="op">=</span> scores[:, :limit] <span class="op">*</span> (weights[:limit] <span class="op">/</span> d[:limit])</span>
+<span id="cb25-61"><a href aria-label="61"></a>    <span class="cf">yield</span> <span class="st">&quot;PCR&quot;</span>, np.column_stack([np.zeros(<span class="bu">len</span>(B)), terms.cumsum(axis<span class="op">=</span><span class="dv">1</span>)])</span>
+<span id="cb25-62"><a href aria-label="62"></a>    shrink <span class="op">=</span> d[:, <span class="va">None</span>] <span class="op">/</span> (d[:, <span class="va">None</span>]<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> <span class="bu">len</span>(A) <span class="op">*</span> ridge_grid)</span>
+<span id="cb25-63"><a href aria-label="63"></a>    <span class="cf">yield</span> <span class="st">&quot;Ridge&quot;</span>, scores <span class="op">@</span> (weights[:, <span class="va">None</span>] <span class="op">*</span> shrink)</span>
+<span id="cb25-64"><a href aria-label="64"></a></span>
+<span id="cb25-65"><a href aria-label="65"></a>    pls <span class="op">=</span> PLSRegression(n_components<span class="op">=</span>limit, scale<span class="op">=</span><span class="va">False</span>).fit(A, y)</span>
+<span id="cb25-66"><a href aria-label="66"></a>    terms <span class="op">=</span> pls.transform(B) <span class="op">*</span> pls.y_loadings_</span>
+<span id="cb25-67"><a href aria-label="67"></a>    <span class="cf">yield</span> <span class="st">&quot;PLS&quot;</span>, np.column_stack([np.zeros(<span class="bu">len</span>(B)), terms.cumsum(axis<span class="op">=</span><span class="dv">1</span>)])</span>
+<span id="cb25-68"><a href aria-label="68"></a></span>
+<span id="cb25-69"><a href aria-label="69"></a>    _, coef, gap <span class="op">=</span> lasso_path(A, y, alphas<span class="op">=</span>lasso_grid,</span>
+<span id="cb25-70"><a href aria-label="70"></a>                              max_iter<span class="op">=</span><span class="dv">100000</span>, tol<span class="op">=</span><span class="fl">1e-5</span>)</span>
+<span id="cb25-71"><a href aria-label="71"></a>    <span class="cf">yield</span> <span class="st">&quot;LASSO&quot;</span>, B <span class="op">@</span> coef</span>
+<span id="cb25-72"><a href aria-label="72"></a></span>
+<span id="cb25-73"><a href aria-label="73"></a><span class="kw">def</span> compare_hitters(X, y, folds):</span>
+<span id="cb25-74"><a href aria-label="74"></a>    errors <span class="op">=</span> {name: np.zeros(<span class="bu">len</span>(grid)) <span class="cf">for</span> name, grid <span class="kw">in</span> grids.items()}</span>
+<span id="cb25-75"><a href aria-label="75"></a>    <span class="cf">for</span> valid <span class="kw">in</span> folds:</span>
+<span id="cb25-76"><a href aria-label="76"></a>        train <span class="op">=</span> np.setdiff1d(np.arange(<span class="bu">len</span>(y)), valid)</span>
+<span id="cb25-77"><a href aria-label="77"></a>        scaler <span class="op">=</span> StandardScaler().fit(X[train])</span>
+<span id="cb25-78"><a href aria-label="78"></a>        A, B <span class="op">=</span> scaler.transform(X[train]), scaler.transform(X[valid])</span>
+<span id="cb25-79"><a href aria-label="79"></a>        mean <span class="op">=</span> y[train].mean()</span>
+<span id="cb25-80"><a href aria-label="80"></a>        <span class="cf">for</span> name, pred <span class="kw">in</span> fold_paths(A, B, y[train] <span class="op">-</span> mean):</span>
+<span id="cb25-81"><a href aria-label="81"></a>            errors[name] <span class="op">+=</span> ((y[valid, <span class="va">None</span>] <span class="op">-</span> mean <span class="op">-</span> pred)<span class="op">**</span><span class="dv">2</span>).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb25-82"><a href aria-label="82"></a>    <span class="cf">return</span> {name: np.sqrt(err <span class="op">/</span> <span class="bu">len</span>(y)) <span class="cf">for</span> name, err <span class="kw">in</span> errors.items()}</span>
+<span id="cb25-83"><a href aria-label="83"></a></span>
+<span id="cb25-84"><a href aria-label="84"></a><span class="cf">with</span> threadpool_limits(limits<span class="op">=</span><span class="dv">1</span>):</span>
+<span id="cb25-85"><a href aria-label="85"></a>    rmse <span class="op">=</span> compare_hitters(X_extended, y_hitters, folds_hitters)</span>
+<span id="cb25-86"><a href aria-label="86"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="fl">6.4</span>), sharey<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb25-87"><a href aria-label="87"></a>                         layout<span class="op">=</span><span class="st">&quot;constrained&quot;</span>)</span>
+<span id="cb25-88"><a href aria-label="88"></a>panels <span class="op">=</span> [</span>
+<span id="cb25-89"><a href aria-label="89"></a>    ([<span class="st">&quot;Forward&quot;</span>, <span class="st">&quot;Backward&quot;</span>], <span class="st">&quot;Number of predictors&quot;</span>, <span class="st">&quot;Stepwise selection&quot;</span>),</span>
+<span id="cb25-90"><a href aria-label="90"></a>    ([<span class="st">&quot;PCR&quot;</span>, <span class="st">&quot;PLS&quot;</span>], <span class="st">&quot;Number of components&quot;</span>, <span class="st">&quot;Dimension reduction&quot;</span>),</span>
+<span id="cb25-91"><a href aria-label="91"></a>    ([<span class="st">&quot;Ridge&quot;</span>], <span class="vs">r&quot;Penalty </span><span class="dv">$</span><span class="er">\</span><span class="vs">lambda</span><span class="dv">$</span><span class="vs">&quot;</span>, <span class="st">&quot;Ridge&quot;</span>),</span>
+<span id="cb25-92"><a href aria-label="92"></a>    ([<span class="st">&quot;LASSO&quot;</span>], <span class="vs">r&quot;Penalty </span><span class="dv">$</span><span class="er">\</span><span class="vs">lambda</span><span class="dv">$</span><span class="vs">&quot;</span>, <span class="st">&quot;LASSO&quot;</span>)</span>
+<span id="cb25-93"><a href aria-label="93"></a>]</span>
+<span id="cb25-94"><a href aria-label="94"></a>baseline <span class="op">=</span> hitters_results[<span class="dv">0</span>][<span class="st">&quot;OLS CV RMSE&quot;</span>]</span>
+<span id="cb25-95"><a href aria-label="95"></a><span class="cf">for</span> ax, (names, label, title) <span class="kw">in</span> <span class="bu">zip</span>(axes.flat, panels):</span>
+<span id="cb25-96"><a href aria-label="96"></a>    ax.axhline(baseline, color<span class="op">=</span><span class="st">&quot;0.45&quot;</span>, ls<span class="op">=</span><span class="st">&quot;--&quot;</span>, lw<span class="op">=</span><span class="fl">1.2</span>)</span>
+<span id="cb25-97"><a href aria-label="97"></a>    <span class="cf">for</span> name, color <span class="kw">in</span> <span class="bu">zip</span>(names, [<span class="st">&quot;#126587&quot;</span>, <span class="st">&quot;#C34D19&quot;</span>]):</span>
+<span id="cb25-98"><a href aria-label="98"></a>        grid_values, curve <span class="op">=</span> grids[name], rmse[name]</span>
+<span id="cb25-99"><a href aria-label="99"></a>        i <span class="op">=</span> curve.argmin()</span>
+<span id="cb25-100"><a href aria-label="100"></a>        ax.plot(grid_values, curve, color<span class="op">=</span>color, label<span class="op">=</span>name, lw<span class="op">=</span><span class="fl">1.8</span>)</span>
+<span id="cb25-101"><a href aria-label="101"></a>        ax.scatter(grid_values[i], curve[i], color<span class="op">=</span>color, edgecolor<span class="op">=</span><span class="st">&quot;white&quot;</span>, s<span class="op">=</span><span class="dv">65</span>, zorder<span class="op">=</span><span class="dv">3</span>)</span>
+<span id="cb25-102"><a href aria-label="102"></a>    <span class="cf">if</span> <span class="bu">len</span>(names) <span class="op">==</span> <span class="dv">1</span>:</span>
+<span id="cb25-103"><a href aria-label="103"></a>        ax.set_xscale(<span class="st">&quot;log&quot;</span>)</span>
+<span id="cb25-104"><a href aria-label="104"></a>        ax.invert_xaxis()</span>
+<span id="cb25-105"><a href aria-label="105"></a>    <span class="cf">else</span>:</span>
+<span id="cb25-106"><a href aria-label="106"></a>        ax.legend(frameon<span class="op">=</span><span class="va">False</span>, loc<span class="op">=</span><span class="st">&quot;upper left&quot;</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">0.04</span>, <span class="dv">1</span>), ncol<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb25-107"><a href aria-label="107"></a>    ax.<span class="bu">set</span>(xlabel<span class="op">=</span>label, title<span class="op">=</span>title)</span>
+<span id="cb25-108"><a href aria-label="108"></a>    ax.grid(axis<span class="op">=</span><span class="st">&quot;y&quot;</span>, alpha<span class="op">=</span><span class="fl">.15</span>)</span>
+<span id="cb25-109"><a href aria-label="109"></a>    ax.spines[[<span class="st">&quot;top&quot;</span>, <span class="st">&quot;right&quot;</span>]].set_visible(<span class="va">False</span>)</span>
+<span id="cb25-110"><a href aria-label="110"></a><span class="cf">for</span> ax <span class="kw">in</span> axes[:, <span class="dv">0</span>]:</span>
+<span id="cb25-111"><a href aria-label="111"></a>    ax.set_ylabel(<span class="st">&quot;CV RMSE ($1,000)&quot;</span>)</span>
+<span id="cb25-112"><a href aria-label="112"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div id="fig-hitters-comparison" class="quarto-float quarto-figure quarto-figure-center">
@@ -4262,26 +4258,30 @@ Figure 9: Ten-fold CV RMSE on the extended Hitters design. Dots mark the minimu
 </div>
 </div>
 </div>
-<div class="cell" data-execution_count="27">
+</section>
+<section id="comparing-the-model-selection-procedures-ctn.-15" class="slide level2 center">
+<h2>Comparing the model selection procedures (ctn.)</h2>
+<h3 id="a-high-dimensional-example-hitters-ctn.-11">A high-dimensional example: Hitters (ctn.)</h3>
+<div class="cell" data-execution_count="25">
 <details class="code-fold">
 <summary>Python code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href aria-label="1"></a>rows <span class="op">=</span> []</span>
-<span id="cb28-2"><a href aria-label="2"></a><span class="cf">for</span> name, curve <span class="kw">in</span> rmse.items():</span>
-<span id="cb28-3"><a href aria-label="3"></a>    i <span class="op">=</span> curve.argmin()</span>
-<span id="cb28-4"><a href aria-label="4"></a>    val <span class="op">=</span> grids[name][i]</span>
-<span id="cb28-5"><a href aria-label="5"></a>    tuning <span class="op">=</span> (<span class="ss">f&quot;λ = </span><span class="sc">{</span>val<span class="sc">:.3g}</span><span class="ss">&quot;</span> <span class="cf">if</span> name <span class="kw">in</span> (<span class="st">&quot;Ridge&quot;</span>, <span class="st">&quot;LASSO&quot;</span>)</span>
-<span id="cb28-6"><a href aria-label="6"></a>              <span class="cf">else</span> <span class="ss">f&quot;M = </span><span class="sc">{</span>val<span class="sc">}</span><span class="ss">&quot;</span> <span class="cf">if</span> name <span class="kw">in</span> (<span class="st">&quot;PCR&quot;</span>, <span class="st">&quot;PLS&quot;</span>) <span class="cf">else</span> <span class="ss">f&quot;s = </span><span class="sc">{</span>val<span class="sc">}</span><span class="ss">&quot;</span>)</span>
-<span id="cb28-7"><a href aria-label="7"></a>    rows.append([name, tuning, curve[i]])</span>
-<span id="cb28-8"><a href aria-label="8"></a>results <span class="op">=</span> pd.DataFrame(rows, columns<span class="op">=</span>[<span class="st">&quot;Method&quot;</span>, <span class="st">&quot;CV choice&quot;</span>, <span class="st">&quot;CV RMSE&quot;</span>])</span>
-<span id="cb28-9"><a href aria-label="9"></a>results.sort_values(<span class="st">&quot;CV RMSE&quot;</span>).<span class="bu">round</span>(<span class="dv">2</span>).reset_index(drop<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href aria-label="1"></a>rows <span class="op">=</span> []</span>
+<span id="cb26-2"><a href aria-label="2"></a><span class="cf">for</span> name, curve <span class="kw">in</span> rmse.items():</span>
+<span id="cb26-3"><a href aria-label="3"></a>    i <span class="op">=</span> curve.argmin()</span>
+<span id="cb26-4"><a href aria-label="4"></a>    val <span class="op">=</span> grids[name][i]</span>
+<span id="cb26-5"><a href aria-label="5"></a>    tuning <span class="op">=</span> (<span class="ss">f&quot;λ = </span><span class="sc">{</span>val<span class="sc">:.3g}</span><span class="ss">&quot;</span> <span class="cf">if</span> name <span class="kw">in</span> (<span class="st">&quot;Ridge&quot;</span>, <span class="st">&quot;LASSO&quot;</span>)</span>
+<span id="cb26-6"><a href aria-label="6"></a>              <span class="cf">else</span> <span class="ss">f&quot;M = </span><span class="sc">{</span>val<span class="sc">}</span><span class="ss">&quot;</span> <span class="cf">if</span> name <span class="kw">in</span> (<span class="st">&quot;PCR&quot;</span>, <span class="st">&quot;PLS&quot;</span>) <span class="cf">else</span> <span class="ss">f&quot;s = </span><span class="sc">{</span>val<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb26-7"><a href aria-label="7"></a>    rows.append([name, tuning, curve[i]])</span>
+<span id="cb26-8"><a href aria-label="8"></a>results <span class="op">=</span> pd.DataFrame(rows, columns<span class="op">=</span>[<span class="st">&quot;Method&quot;</span>, <span class="st">&quot;CV choice&quot;</span>, <span class="st">&quot;CV RMSE&quot;</span>])</span>
+<span id="cb26-9"><a href aria-label="9"></a>results.sort_values(<span class="st">&quot;CV RMSE&quot;</span>).<span class="bu">round</span>(<span class="dv">2</span>).reset_index(drop<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="tbl-hitters-race" class="cell quarto-float quarto-figure quarto-figure-center" data-execution_count="27">
+<div id="tbl-hitters-race" class="cell quarto-float quarto-figure quarto-figure-center" data-execution_count="25">
 <figure class="quarto-float quarto-float-tbl">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hitters-race-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table 3: Selected tuning parameters and minimum CV RMSE in thousands of US dollars.
 </figcaption>
 <div aria-describedby="tbl-hitters-race-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="27">
+<div class="cell-output cell-output-display" data-execution_count="212">
 <div>
 <style scoped>
 .dataframe tbody tr th:only-of-type {
@@ -4351,18 +4351,22 @@ text-align: right;
 </div>
 </div>
 </section>
-<section id="comparing-the-model-selection-procedures-ctn.-13" class="slide level2 center">
+<section id="comparing-the-model-selection-procedures-ctn.-16" class="slide level2 center">
 <h2>Comparing the model selection procedures (ctn.)</h2>
-<h3 id="a-high-dimensional-example-hitters-ctn.-9">A high-dimensional example: Hitters (ctn.)</h3>
+<h3 id="a-high-dimensional-example-hitters-ctn.-12">A high-dimensional example: Hitters (ctn.)</h3>
 <p><strong>How many components do we need?</strong> PLS achieves its minimum with just four components. PCR requires 35 components to reach its minimum, but ultimately achieves a slightly lower CV RMSE. Recall that PLS uses the response when constructing its directions. This can help it find useful directions early, even when they explain relatively little variation in the predictors.</p>
+</section>
+<section id="comparing-the-model-selection-procedures-ctn.-17" class="slide level2 center">
+<h2>Comparing the model selection procedures (ctn.)</h2>
+<h3 id="a-high-dimensional-example-hitters-ctn.-13">A high-dimensional example: Hitters (ctn.)</h3>
 <p><strong>How many predictors does the LASSO retain?</strong> The LASSO achieves the lowest CV RMSE in this comparison. To see how sparse the resulting model is, we refit it on all observations using the selected penalty.</p>
-<div id="hitters-lasso-refit" class="cell" data-execution_count="28">
+<div id="hitters-lasso-refit" class="cell" data-execution_count="26">
 <details open class="code-fold">
 <summary>Python code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href aria-label="1"></a>lam_hat <span class="op">=</span> lasso_grid[rmse[<span class="st">&quot;LASSO&quot;</span>].argmin()]</span>
-<span id="cb29-2"><a href aria-label="2"></a>lasso_hitters <span class="op">=</span> regularized_model(<span class="st">&quot;LASSO&quot;</span>, lam_hat, <span class="bu">len</span>(y_hitters))</span>
-<span id="cb29-3"><a href aria-label="3"></a>lasso_hitters.fit(X_extended, y_hitters)</span>
-<span id="cb29-4"><a href aria-label="4"></a><span class="bu">print</span>(<span class="st">&quot;Nonzero slopes:&quot;</span>, np.count_nonzero(lasso_hitters[<span class="op">-</span><span class="dv">1</span>].coef_))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href aria-label="1"></a>lam_hat <span class="op">=</span> lasso_grid[rmse[<span class="st">&quot;LASSO&quot;</span>].argmin()]</span>
+<span id="cb27-2"><a href aria-label="2"></a>lasso_hitters <span class="op">=</span> regularized_model(<span class="st">&quot;LASSO&quot;</span>, lam_hat, <span class="bu">len</span>(y_hitters))</span>
+<span id="cb27-3"><a href aria-label="3"></a>lasso_hitters.fit(X_extended, y_hitters)</span>
+<span id="cb27-4"><a href aria-label="4"></a><span class="bu">print</span>(<span class="st">&quot;Nonzero slopes:&quot;</span>, np.count_nonzero(lasso_hitters[<span class="op">-</span><span class="dv">1</span>].coef_))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Nonzero slopes: 31</code></pre>
@@ -4370,9 +4374,9 @@ text-align: right;
 </div>
 <p>The fitted LASSO retains 31 of the 206 terms. These include transformations and interactions, so the count refers to terms in the extended model. By comparison, backward selection reaches its minimum with just two terms. The two selected terms may differ across training folds.</p>
 </section>
-<section id="comparing-the-model-selection-procedures-ctn.-14" class="slide level2 center">
+<section id="comparing-the-model-selection-procedures-ctn.-18" class="slide level2 center">
 <h2>Comparing the model selection procedures (ctn.)</h2>
-<h3 id="a-high-dimensional-example-hitters-ctn.-10">A high-dimensional example: Hitters (ctn.)</h3>
+<h3 id="a-high-dimensional-example-hitters-ctn.-14">A high-dimensional example: Hitters (ctn.)</h3>
 <div title="Interpreting the comparison">
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">

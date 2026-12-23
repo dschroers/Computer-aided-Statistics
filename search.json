@@ -4,7 +4,7 @@
     "href": "lectures/CH4.html",
     "title": "Model selection, Regularization and Cross-Validation",
     "section": "",
-    "text": "Important🚨 Important announcement\n\n\n\nThis week’s classes will be held ONLINE via Zoom.\nThe Zoom-link will be announced here a few minutes before we start.",
+    "text": "Important🚨 Important announcement\n\n\n\nThis week’s classes will be held ONLINE via Zoom.\nThe access link will be announced shortly before class begins.",
     "crumbs": [
       "Part II — Linear models",
       "Ch. 4 — Model selection, Regularization and Cross-Validation"
@@ -378,7 +378,7 @@
     "href": "index.html",
     "title": "Computer-aided statistical analysis",
     "section": "",
-    "text": "Important🚨 Important announcement\n\n\n\nThis week’s classes will be held ONLINE via Zoom.\n👉 Click here to join the online class\nThis is the course script for Computer-aided statistical analysis.\nThe course introduces essential ideas of modern applied and computational statistics, with particular emphasis on simulation experiments, regression modeling, model assessment, model selection, resampling, and cross-validation.\nWe will mostly study linear and generalized linear regression models, many of which you may already have encountered in earlier statistics courses. The distinguishing feature of this course is that computation is used systematically to investigate how statistical methods work, when approximations are accurate, how procedures behave in finite samples, and where their limitations become visible.\nThroughout the course, we use Python and R as computational tools. In the lecture, examples will mostly be coded in Python.\nThe focus of this course is not on coding (So the Statistic part is much more important than the Computer part of the lecture). However, to follow the course, it is required, that you can at least understand an interpret the provided code.",
+    "text": "Important🚨 Important announcement\n\n\n\nThis week’s classes will be held ONLINE via Zoom.\nThe access link will be announced shortly before class begins.\nThis is the course script for Computer-aided statistical analysis.\nThe course introduces essential ideas of modern applied and computational statistics, with particular emphasis on simulation experiments, regression modeling, model assessment, model selection, resampling, and cross-validation.\nWe will mostly study linear and generalized linear regression models, many of which you may already have encountered in earlier statistics courses. The distinguishing feature of this course is that computation is used systematically to investigate how statistical methods work, when approximations are accurate, how procedures behave in finite samples, and where their limitations become visible.\nThroughout the course, we use Python and R as computational tools. In the lecture, examples will mostly be coded in Python.\nThe focus of this course is not on coding (So the Statistic part is much more important than the Computer part of the lecture). However, to follow the course, it is required, that you can at least understand an interpret the provided code.",
     "crumbs": [
       "Course overview"
     ]
